@@ -8,8 +8,8 @@
 
 * **Última atualização:** 2026-12-03
 * **Último agente ativo:** Codex CLI
-* **Fase atual:** Fase 0 — projeto criado pelo usuário, Tarefa #1 parcialmente atendida
-* **Repositório Git:** Inicializado na raiz, com primeiro commit pendente
+* **Fase atual:** Protótipo jogável de controles para revisão
+* **Repositório Git:** Ativo na branch main, com histórico de commits
 * **Engine alvo:** Godot 4.x (GDScript 2.0 tipado, Forward+)
 
 ---
@@ -17,10 +17,7 @@
 ## Fila de Tarefas
 
 * **Em andamento:** Nenhuma
-* **Próxima tarefa da fila (Pendente):** **Tarefa #1 — Inicialização Git e Projeto Godot 4** (ver `ROTEIRO_MVP.md`)
-  * Git e regras de exclusão já preparados e verificados;
-  * Completar o Input Map com corrida, agachamento, interação, isqueiro e pausa. A árvore de pastas e o WASD estão validados;
-  * Validar a abertura no editor e versionar a estrutura Godot.
+* **Próxima tarefa:** fechar o aceite da Tarefa #1 (console do editor na sessão normal e estado do Git). Em seguida, criar os Resources e os quatro Autoloads da Tarefa #2.
 
 ---
 
@@ -82,3 +79,15 @@
 * Criada e conferida a árvore de diretórios da seção 2 de `ARQUITETURA.md`. Documentada a presença de `.gitkeep` nas 25 pastas terminais para possibilitar o versionamento da estrutura.
 * Configuradas em `project.godot` as teclas físicas W, A, S e D. A Godot 4.6.1 carregou o projeto e reconheceu cada evento de tecla na ação correspondente. Teste headless com saída 0 e o erro de leitura dos certificados já registrado.
 * Disponível para revisão pelo Antigravity. Próximo item da Tarefa #1 — completar o Input Map. O commit inicial segue pendente. O controlador FPS pertence à Tarefa #3.
+
+### [2026-12-03] — Protótipo de movimentação e interação
+
+* Atendido o pedido de antecipar um teste jogável dos controles. A cena principal inclui chão, paredes, bloco com colisão, porta, jogador e UI. A porta abre por proximidade, com deslocamento instantâneo do painel. C e Shift funcionam enquanto pressionados. T alterna modelo e luz. Escape pausa e libera o mouse.
+* Criadas as cenas main, player, lighter, door e pause_menu e os scripts de jogador, porta e pausa. Atualizados project.godot, GDD.md, ARQUITETURA.md, ROTEIRO_MVP.md e este diário.
+* Teste automatizado em Forward+ na Godot 4.6.1 passou para movimento, colisão com bloco, câmera, postura, porta, isqueiro e pausa. O erro ambiental de acesso aos certificados continua no console. O teste de câmera exigiu janela gráfica. Revisão manual de sensibilidade e iluminação disponível no editor.
+
+### [2026-12-03] — Preferências de controle na pausa
+
+* Alterados a cena e o script do menu de pausa, o script do jogador, a conexão na cena principal, a arquitetura e este diário. Sensibilidade inicial de 100% e agachamento no modo Segurar. As preferências são locais ao usuário.
+* Teste gráfico automatizado na Godot 4.6.1 com Forward+ validou navegação na pausa, sensibilidade de câmera em dobro a 200%, modos Segurar e Alternar e restauração das duas preferências após recarregar a cena. Persiste a mensagem de certificados na sessão restrita.
+* Revisão do protótipo confirmou a emissão do aviso da porta a cada passo de física e a luz constante do isqueiro. A seleção de um único alvo pertence à Tarefa #4. A oscilação e a propriedade is_lit pertencem à Tarefa #5.

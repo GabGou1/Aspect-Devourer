@@ -13,7 +13,7 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 - [ ] Inicializar repositório Git (`git init`) na raiz do projeto.
 - [ ] Criar `.gitignore` padrão para Godot 4 (ignorando `.godot/`, arquivos temporários e exports).
 - [ ] Criar `project.godot` (Godot 4, Forward+) e toda a árvore de pastas definida em `ARQUITETURA.md`.
-- [ ] Configurar `Input Map` básico: `move_forward` (`W`), `move_back` (`S`), `move_left` (`A`), `move_right` (`D`), `sprint` (`Shift`), `crouch` (`Ctrl` / `C`), `interact` (`E`), `toggle_lighter` (`F`), `pause` (`Esc`).
+- [ ] Configurar `Input Map` básico: `move_forward` (`W`), `move_back` (`S`), `move_left` (`A`), `move_right` (`D`), `sprint` (`Shift`), `crouch` (`C`), `interact` (`F`), `toggle_lighter` (`T`), `pause` (`Esc`).
 - [ ] Fazer o commit da estrutura Godot após validar o projeto. O planejamento tem um commit anterior próprio.
 - **Critério de Teste / Aceite:** Projeto abre na Godot 4 sem erros ou avisos no console; `git status` está limpo e ignora `.godot/`.
 
@@ -30,21 +30,21 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 ### Tarefa #3: Controlador FPS (`player.tscn`)
 - [ ] Criar `res://scenes/player/player.tscn` (`CharacterBody3D`, `CollisionShape3D`, `Head`, `Camera3D`).
 - [ ] Implementar captura de mouse (`MOUSE_MODE_CAPTURED`) e rotação vertical limitada (`clamp`).
-- [ ] Implementar movimentação `WASD`, corrida (`Shift`), agachamento (`Ctrl` ou `C`) com transição suave da altura da câmera/colisão e verificação de teto ao levantar.
+- [ ] Implementar movimentação `WASD`, corrida (`Shift`), agachamento (`C`) com transição suave da altura da câmera/colisão e verificação de teto ao levantar.
 - [ ] Implementar *head-bob* proporcional ao estado (parado, agachado, andando, correndo).
 - **Critério de Teste / Aceite:** Em cena de teste com chão e teto baixo, o jogador anda, corre, agacha e não consegue levantar se houver obstáculo acima da cabeça.
 
 ### Tarefa #4: Sistema de Interação e Primeira Porta
 - [ ] Criar interface/componente `res://scripts/interactables/interactable.gd` (suportando toque único e ação contínua por *hold*).
-- [ ] Adicionar `InteractionRay` (`RayCast3D`) ao jogador e criar `res://scenes/ui/hud.tscn` exibindo retícula sutil e prompt `[E] <Ação>` + barra de progresso de *hold*.
+- [ ] Adicionar `InteractionRay` (`RayCast3D`) ao jogador e criar `res://scenes/ui/hud.tscn` exibindo retícula sutil e prompt `[F] <Ação>` + barra de progresso de *hold*.
 - [ ] Criar `res://scenes/interactables/door.tscn` (`OPEN`, `CLOSED`, `LOCKED`, com verificação opcional de flag no `GameState`).
-- **Critério de Teste / Aceite:** Mirar na porta exibe o prompt na HUD; apertar `[E]` abre/fecha porta destrancada e mostra feedback de trancada quando bloqueada por flag.
+- **Critério de Teste / Aceite:** Mirar na porta exibe o prompt na HUD; apertar `[F]` abre/fecha porta destrancada e mostra feedback de trancada quando bloqueada por flag.
 
 ### Tarefa #5: Sistema do Isqueiro (`lighter.tscn`)
 - [ ] Criar `res://scenes/player/lighter.tscn` com `OmniLight3D` de alcance curto e modelo simples na mão do jogador.
-- [ ] Implementar toggle `[F]` com flicker suave/instável de luz e gancho para som de clique/chama.
+- [ ] Implementar toggle `[T]` com flicker suave/instável de luz e gancho para som de clique/chama.
 - [ ] Expor estado `is_lit: bool` no jogador para futura integração com sensores e UI.
-- **Critério de Teste / Aceite:** Pressionar `[F]` acende e apaga o isqueiro instantaneamente em ambiente escuro, produzindo iluminação curta com oscilação natural.
+- **Critério de Teste / Aceite:** Pressionar `[T]` acende e apaga o isqueiro instantaneamente em ambiente escuro, produzindo iluminação curta com oscilação natural.
 
 ---
 
@@ -61,9 +61,9 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 ### Tarefa #7: Cutscene Interativa de Abertura (Porta Derrubada)
 - [ ] Criar `res://scenes/interactables/fallen_door_intro.tscn` posicionada sobre o jogador no Quarto do Pai.
 - [ ] Configurar estado inicial: tela abrindo no escuro, som abafado de alarme (`AudioStreamPlayer`), câmera caída no chão sob a porta derrubada e movimentação travada.
-- [ ] Implementar interação contínua: segurar `[E]` exibe progresso na HUD, empurra a porta derrubada com animação/interpolação, levanta a câmera do jogador e libera o controle FPS livre.
+- [ ] Implementar interação contínua: segurar `[F]` exibe progresso na HUD, empurra a porta derrubada com animação/interpolação, levanta a câmera do jogador e libera o controle FPS livre.
 - [ ] Registrar conclusão em `GameState` para não repetir ao reiniciar dentro da mesma sessão de fase (exceto em Game Over/New Game).
-- **Critério de Teste / Aceite:** Ao dar Play, o jogador começa sob a porta no escuro com alarme abafado; ao segurar `[E]` até completar, empurra a porta, levanta-se e passa a explorar o Quarto do Pai normalmente.
+- **Critério de Teste / Aceite:** Ao dar Play, o jogador começa sob a porta no escuro com alarme abafado; ao segurar `[F]` até completar, empurra a porta, levanta-se e passa a explorar o Quarto do Pai normalmente.
 
 ---
 
@@ -72,7 +72,7 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 ### Tarefa #8: Documentos Colecionáveis e Leitura (`document_viewer.tscn`)
 - [ ] Criar `DocumentData` (`.tres`) para 2 a 3 pistas iniciais no Quarto do Pai e no Corredor (ex.: bilhete do pai, registro de incidente).
 - [ ] Criar `res://scenes/interactables/document_pickup.tscn` e `res://scenes/ui/document_viewer.tscn`.
-- [ ] Pausar controle de câmera/movimento ao ler documento, registrar ID em `GameState.discovered_documents` e fechar com `[E]` ou `[Esc]`.
+- [ ] Pausar controle de câmera/movimento ao ler documento, registrar ID em `GameState.discovered_documents` e fechar com `[F]` ou `[Esc]`.
 - **Critério de Teste / Aceite:** Coletar/inspecionar um documento abre o leitor na tela, salva a pista no `GameState` e devolve o controle ao jogador ao fechar.
 
 ### Tarefa #9: Blocagem Greybox — Ala Norte (Passado)
@@ -130,7 +130,7 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 
 ### Tarefa #15: Playtest End-to-End do MVP
 - [ ] Executar fluxo completo do MVP sem atalhos de editor:
-  1. Cutscene inicial sob a porta caída no Quarto do Pai (segurar `[E]`);
+  1. Cutscene inicial sob a porta caída no Quarto do Pai (segurar `[F]`);
   2. Coleta de pista inicial e saída para o Corredor Principal com isqueiro;
   3. Evasão/furtividade contra o Estágio 1 do Devorador usando agachamento e imobilidade;
   4. Entrada na Safe Room (monstro barrado fora);

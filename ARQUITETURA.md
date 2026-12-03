@@ -147,6 +147,10 @@ res://
 
 ## 4. Lista de Cenas Principais e Hierarquia
 
+Para o teste de controles, main.tscn contém sala, bloco central, jogador, porta por proximidade e menu de pausa. A porta emite prompt_changed para o aviso na UI. A hierarquia de produção abaixo será integrada nas etapas do MVP.
+
+O menu de pausa carrega as preferências locais de `user://controls.cfg` e as salva ao sair das configurações. A cena principal conecta o sinal tipado `control_settings_changed` ao jogador para aplicar o multiplicador de sensibilidade e o modo de agachamento.
+
 * **`main.tscn` (`scenes/core/main.tscn`):**
   * Nó raiz do jogo. Instancia o controlador da ala (`wing_north_controller.tscn`), o jogador (`player.tscn`), o monstro (`monster_devourer.tscn`) e a camada de UI (`CanvasLayer` contendo `hud.tscn`, `document_viewer.tscn`, `investigation_ui.tscn`, `timeline_transition.tscn`, `game_over_screen.tscn`, `pause_menu.tscn`).
 * **`player.tscn` (`scenes/player/player.tscn`):**
@@ -161,7 +165,7 @@ res://
   * **Passado:** Mesma planta intacta, tons sépia/âmbar, registros médicos (`document_pickup.tscn`) e puzzle lógico que atualiza flags em `GameState`.
 * **Interativos (`scenes/interactables/`):**
   * `interactable.gd` (classe base ou componente com `prompt_text`, `hold_duration`, `interact(actor: Node3D)`).
-  * `fallen_door_intro.tscn`: porta derrubada inicial que exige segurar `[E]` para empurrar e liberar o controle FPS.
+  * `fallen_door_intro.tscn`: porta derrubada inicial que exige segurar `[F]` para empurrar e liberar o controle FPS.
   * `door.tscn`: porta padrão com estados `OPEN`, `CLOSED`, `LOCKED`, verificando flags em `GameState`.
   * `document_pickup.tscn`: lê `DocumentData` (`.tres`) e dispara `EventBus.document_opened`.
   * `investigation_table.tscn`: na Safe Room; abre `investigation_ui.tscn` ou dispara `TimelineManager.request_timeline_switch(...)`.

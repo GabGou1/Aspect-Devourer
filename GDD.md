@@ -13,10 +13,10 @@
 ## 3. Premissa e Abertura
 * **Protagonista:** Uma jovem que vai até um hospital psiquiátrico isolado visitar seu pai internado.
 * **Incidente Inicial:** Durante a visita, um alarme geral dispara e o caos toma conta do prédio. A porta do quarto do pai é arrebentada de fora para dentro, atingindo a protagonista e deixando-a desacordada.
-* **Início Jogável (Cutscene Interativa):** A tela abre no escuro com som abafado de alarme. A câmera está caída no chão sob a porta derrubada. O jogador segura `[E]` para empurrar a porta, levanta-se e assume o controle livre em primeira pessoa (WASD + Mouse). O pai desapareceu.
+* **Início Jogável (Cutscene Interativa):** A tela abre no escuro com som abafado de alarme. A câmera está caída no chão sob a porta derrubada. O jogador segura `[F]` para empurrar a porta, levanta-se e assume o controle livre em primeira pessoa (WASD + Mouse). O pai desapareceu.
 
 ## 4. Loop Principal de Gameplay
-1. **Exploração no Presente (Tensão):** Navegar pelos corredores escuros usando movimentação livre (`WASD`), agachamento (`Ctrl` ou `C`) para reduzir ruído/vibração e um **isqueiro** como fonte de luz curta e instável.
+1. **Exploração no Presente (Tensão):** Navegar pelos corredores escuros usando movimentação livre (`WASD`), agachamento (`C`) para reduzir ruído/vibração e um **isqueiro** como fonte de luz curta e instável.
 2. **Safe Rooms (Salas Seguras):** Salas trancadas espalhadas pelo hospital onde o monstro não entra. Contêm uma **Mesa de Investigação**.
 3. **Viagem ao Passado (Investigação):** Ao reunir e conectar documentos, fotos e objetos na Mesa de Investigação da Safe Room, a protagonista é transportada para uma versão do **passado** daquela mesma ala do hospital.
    * No passado não há perseguição física.
