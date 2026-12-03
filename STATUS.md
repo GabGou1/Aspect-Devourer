@@ -1,0 +1,84 @@
+# STATUS.md — Diário de Bordo do Projeto (`Aspect-Devourer`)
+
+> **REGRA OBRIGATÓRIA:** Todo agente (**Antigravity** ou **Codex CLI**) deve **ler este arquivo antes de iniciar qualquer tarefa** e **atualizá-lo ao encerrar qualquer tarefa**.
+
+---
+
+## Estado Atual
+
+* **Última atualização:** 2026-12-03
+* **Último agente ativo:** Codex CLI
+* **Fase atual:** Fase 0 — projeto criado pelo usuário, Tarefa #1 parcialmente atendida
+* **Repositório Git:** Inicializado na raiz, com primeiro commit pendente
+* **Engine alvo:** Godot 4.x (GDScript 2.0 tipado, Forward+)
+
+---
+
+## Fila de Tarefas
+
+* **Em andamento:** Nenhuma
+* **Próxima tarefa da fila (Pendente):** **Tarefa #1 — Inicialização Git e Projeto Godot 4** (ver `ROTEIRO_MVP.md`)
+  * Git e regras de exclusão já preparados e verificados;
+  * Completar o Input Map com corrida, agachamento, interação, isqueiro e pausa. A árvore de pastas e o WASD estão validados;
+  * Validar a abertura no editor e versionar a estrutura Godot.
+
+---
+
+## Observações do Ambiente
+
+* O arquivo `project.godot` está na raiz Git. Forward+ validado com D3D12 na GeForce RTX 4060 Ti.
+* Executável localizado em `C:\Users\death\Downloads\Godot_v4.6.1-stable_win64.exe\Godot_v4.6.1-stable_win64.exe`.
+
+---
+
+## Decisões Arquiteturais Firmadas
+
+1. **Autoloads Desacoplados:** `GameState`, `EventBus`, `StimulusBus` e `TimelineManager` coordenam estado causal, UI, estímulos sensoriais e troca de época.
+2. **Dual-Timeline (`remove_child` / `add_child`):** `wing_north_present.tscn` e `wing_north_past.tscn` ficam em cache no `WingController` e são alternadas via árvore de cena com ciclo explícito de ativação e limpeza conforme a seção 6 da arquitetura.
+3. **IA do Monstro Modular:** Máquina de Estados (`Inactive`, `Patrol`, `Investigate`, `Chase`, `Attack`) separada de sensores modulares (`VibrationSensor` no Estágio 1 do MVP; `HearingSensor` e `VisionSensor` nos estágios seguintes).
+4. **Contraste Visual 2.5D:** Shader *noir* aplicado por material nos objetos do cenário (azul-petróleo/preto no Presente; sépia/âmbar no Passado), mantendo o monstro em `StandardMaterial3D` PBR realista.
+5. **Base Multiplayer-Ready:** Sensores e interações operam sobre `Node3D` genéricos e estado centralizado em `GameState` para facilitar P2P / Listen Server (até 4 jogadores) após o MVP.
+
+---
+
+## Diário de Bordo (Histórico de Sessões)
+
+### [2026-12-03] — Fase de Planejamento e Organização (Antigravity)
+* **Resumo:** Leitura completa do `GDD.md` e criação da documentação estrutural do projeto sem gerar código ou cenas da Godot prematuramente.
+* **Arquivos criados:**
+  * `AGENTS.md` — Regras rígidas de colaboração multi-agente (Antigravity ↔ Codex CLI), padrões de GDScript 2.0 tipado, Git e obrigatoriedade de leitura/atualização do `STATUS.md`.
+  * `ARQUITETURA.md` — Árvore de pastas `res://`, contratos dos Autoloads, cenas principais, FSM + sistema sensorial do monstro e fluxo de transição Presente ↔ Passado.
+  * `ROTEIRO_MVP.md` — Checklist em 6 fases e 15 tarefas pequenas e testáveis para construir o MVP completo.
+  * `STATUS.md` — Diário de bordo inicial registrando a Tarefa #1 como pendente na fila.
+* **Bloqueios / Pendências:** Aguardando aprovação do usuário para iniciar a **Tarefa #1**.
+
+### [2026-12-03] — Revisão técnica e preparação do Git (Codex CLI)
+
+* Revisados os cinco documentos. A arquitetura passou a definir reentrada das alas, descarte de sinais pendentes, chegada segura, sincronização da navegação e reinício dos Autoloads. O roteiro inclui a repetição da viagem para validar esses contratos.
+* Inicializado o repositório local e criado o arquivo `.gitignore`. O primeiro commit está pendente porque a sessão permite apenas leitura de `.git` e o Git não conseguiu criar `.git/index.lock` durante o staging. Alterados `ARQUITETURA.md`, `ROTEIRO_MVP.md` e `STATUS.md`. As regras de exclusão foram conferidas com `git check-ignore` para cache, builds, exports e temporários. Os caminhos de projeto, UID e metadados de importação continuam versionáveis.
+* Próxima tarefa após autorização do usuário — localizar o executável Godot 4 e iniciar a parte Godot da Tarefa #1. Os critérios de aceite no editor seguem pendentes.
+
+### [2026-12-03] — Orientação para criação manual (Codex CLI)
+
+* Conferidos o caminho da raiz na Área de Trabalho e o renderizador Forward+ previsto na arquitetura. Apenas este diário foi atualizado. A próxima etapa é o usuário criar o projeto nessa raiz e verificar a localização de `project.godot`. O primeiro commit segue pendente.
+
+### [2026-12-03] — Verificação da criação manual (Codex CLI)
+
+* Conferidos o arquivo de projeto, o ícone, os metadados de importação e a textura gerada no cache. A Godot 4.6.1 importou uma cópia temporária sem cache em modo headless e terminou com código 0. O console registrou falha na leitura dos certificados do Windows e na gravação das preferências globais do editor em AppData.
+* Apenas este diário foi atualizado no repositório. A próxima etapa é alinhar a pasta e o renderizador ao planejamento antes de prosseguir com a estrutura e o Input Map. Primeiro commit pendente.
+
+### [2026-12-03] — Alinhamento do renderizador (Codex CLI)
+
+* Confirmado o caminho corrigido pelo usuário. Alterados `project.godot` e este diário. A Godot 4.6.1 iniciou com Forward+ na GPU e concluiu a verificação com `--import` e código 0. Persiste a mensagem sobre leitura dos certificados do Windows.
+* Próxima etapa da Tarefa #1 — estrutura de pastas e Input Map. Primeiro commit pendente.
+
+### [2026-12-03] — Diagnóstico dos certificados do Windows
+
+* Os repositórios raiz de usuário e máquina abriram em modo de leitura com 60 certificados cada. O serviço CryptSvc está ativo. A chamada usada pela Godot 4.6.1, CertOpenSystemStoreA para ROOT, retornou o erro 5 (acesso negado) nesta sessão restrita. Nenhuma alteração no Windows. Apenas este diário foi atualizado.
+* O aviso permanece nos testes desta sessão. O desenvolvimento local pode prosseguir com a estrutura de pastas e o Input Map da Tarefa #1.
+
+### [2026-12-03] — Estrutura de pastas e WASD (Codex CLI)
+
+* Criada e conferida a árvore de diretórios da seção 2 de `ARQUITETURA.md`. Documentada a presença de `.gitkeep` nas 25 pastas terminais para possibilitar o versionamento da estrutura.
+* Configuradas em `project.godot` as teclas físicas W, A, S e D. A Godot 4.6.1 carregou o projeto e reconheceu cada evento de tecla na ação correspondente. Teste headless com saída 0 e o erro de leitura dos certificados já registrado.
+* Disponível para revisão pelo Antigravity. Próximo item da Tarefa #1 — completar o Input Map. O commit inicial segue pendente. O controlador FPS pertence à Tarefa #3.

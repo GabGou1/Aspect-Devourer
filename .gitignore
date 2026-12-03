@@ -1,0 +1,17 @@
+# Cache e traduções importadas pela Godot
+.godot/
+*.translation
+
+# Destinos locais de build e exportação
+/build/
+/builds/
+/export/
+/exports/
+
+# Temporários de editor e do sistema
+*~
+*.swp
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
