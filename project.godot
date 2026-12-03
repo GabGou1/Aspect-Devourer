@@ -15,6 +15,13 @@ run/main_scene="res://scenes/core/main.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameState="*res://autoload/game_state.gd"
+EventBus="*res://autoload/event_bus.gd"
+StimulusBus="*res://autoload/stimulus_bus.gd"
+TimelineManager="*res://autoload/timeline_manager.gd"
+
 [input]
 
 move_forward={

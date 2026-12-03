@@ -90,7 +90,7 @@ material = SubResource("RightMat")
 [sub_resource type="BoxShape3D" id="RightShape"]
 size = Vector3(1.8, 2.4, 0.32)
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" groups=["world"]]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Room")
@@ -175,7 +175,7 @@ shape = SubResource("RightShape")
 [node name="Door" parent="." instance=ExtResource("Door")]
 position = Vector3(3.1, 0, -2.8)
 
-[node name="Player" parent="." instance=ExtResource("Player")]
+[node name="Player" parent="." groups=["players"] instance=ExtResource("Player")]
 position = Vector3(0, 0.04, 5.2)
 
 [node name="UI" type="CanvasLayer" parent="."]

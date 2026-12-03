@@ -8,7 +8,7 @@
 
 * **Última atualização:** 2026-12-03
 * **Último agente ativo:** Codex CLI
-* **Fase atual:** Protótipo jogável de controles para revisão
+* **Fase atual:** Fase 0 concluída. Próxima validação na Fase 1.
 * **Repositório Git:** Ativo na branch main, com histórico de commits
 * **Engine alvo:** Godot 4.x (GDScript 2.0 tipado, Forward+)
 
@@ -17,7 +17,7 @@
 ## Fila de Tarefas
 
 * **Em andamento:** Nenhuma
-* **Próxima tarefa:** fechar o aceite da Tarefa #1 (console do editor na sessão normal e estado do Git). Em seguida, criar os Resources e os quatro Autoloads da Tarefa #2.
+* **Próxima tarefa:** Tarefa #3 — validar o controlador FPS existente em uma cena com teto baixo, inclusive a tentativa de levantar sob o obstáculo.
 
 ---
 
@@ -91,3 +91,10 @@
 * Alterados a cena e o script do menu de pausa, o script do jogador, a conexão na cena principal, a arquitetura e este diário. Sensibilidade inicial de 100% e agachamento no modo Segurar. As preferências são locais ao usuário.
 * Teste gráfico automatizado na Godot 4.6.1 com Forward+ validou navegação na pausa, sensibilidade de câmera em dobro a 200%, modos Segurar e Alternar e restauração das duas preferências após recarregar a cena. Persiste a mensagem de certificados na sessão restrita.
 * Revisão do protótipo confirmou a emissão do aviso da porta a cada passo de física e a luz constante do isqueiro. A seleção de um único alvo pertence à Tarefa #4. A oscilação e a propriedade is_lit pertencem à Tarefa #5.
+
+### [2026-12-03] — Aceite da Tarefa #1 e conclusão da Tarefa #2
+
+* Tarefa #1 aceita com o F5 validado pelo usuário fora do sandbox, a revisão dos controles pelo Antigravity, o commit `dc7286f` e a árvore de trabalho limpa antes das alterações da Tarefa #2. Conferida a exclusão de `.godot/`.
+* Criados os três scripts de Resource em `scripts/resources/` e os quatro scripts em `autoload/`, com os UIDs gerados pela Godot. Registrados os singletons em `project.godot` e os grupos `world` e `players` na cena principal. Atualizados arquitetura, roteiro e diário.
+* A Godot 4.6.1 iniciou a cena principal com Forward+ e sem erros de script. Em projeto temporário com importação limpa, foram validados os tipos globais, o acesso nominal aos quatro Autoloads, sinais, deduplicação de documentos, ordem das transições e rejeição de callbacks anteriores ao reinício. A sessão restrita continua registrando o erro ambiental de certificados.
+* Tarefas #1 e #2 marcadas no roteiro. Próxima tarefa da fila: #3.

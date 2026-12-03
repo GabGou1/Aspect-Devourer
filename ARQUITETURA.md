@@ -112,6 +112,7 @@ res://
      * `unlocked_clues: Array[String]` (pistas conectadas para liberar viagem ao Passado);
      * `current_monster_stage: int` (1 = Larval, 2 = Assimilado, 3 = Pesadelo).
    * Métodos principais: `set_flag(key: String, value: Variant) -> void`, `has_flag(key: String) -> bool`, `add_document(doc_id: String) -> void`, `reset_state() -> void`.
+   * `has_flag` consulta a presença da chave. O valor causal fica em `flags[key]`. Documentos usam IDs únicos. `DocumentData` expõe `doc_id`, `title` e `body`.
 
 2. **`EventBus` (`res://autoload/event_bus.gd`)**
    * Sinais de desacoplamento entre mundo, jogador e UI:
@@ -142,6 +143,8 @@ res://
      * `timeline_changed(new_timeline: Timeline)`
      * `timeline_transition_finished(new_timeline: Timeline)`
    * Método: `request_timeline_switch(target: Timeline) -> void`
+   * Ao receber o sinal de início, o controlador e a UI guardam o `transition_id` daquele pedido. O controlador chama `confirm_timeline_switch(request_id)` após ativar a ala, e a UI chama `finish_transition(request_id)` ao concluir o fade. O manager ignora confirmações antigas e etapas fora de ordem.
+   * Ao receber `EventBus.game_restart_requested`, o manager invalida o ID, restaura o Presente e reinicia o estado causal antes da recarga da ala. Callbacks de cena pendentes devem verificar o ID antes de alterar nós.
 
 ---
 

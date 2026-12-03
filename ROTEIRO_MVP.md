@@ -9,18 +9,18 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 ## Fase 0 — Setup do Ambiente e Estrutura Base
 
 ### Tarefa #1: Inicialização Git e Projeto Godot 4
-- [ ] Verificar/localizar o executável do Godot 4 no ambiente Windows.
-- [ ] Inicializar repositório Git (`git init`) na raiz do projeto.
-- [ ] Criar `.gitignore` padrão para Godot 4 (ignorando `.godot/`, arquivos temporários e exports).
-- [ ] Criar `project.godot` (Godot 4, Forward+) e toda a árvore de pastas definida em `ARQUITETURA.md`.
-- [ ] Configurar `Input Map` básico: `move_forward` (`W`), `move_back` (`S`), `move_left` (`A`), `move_right` (`D`), `sprint` (`Shift`), `crouch` (`C`), `interact` (`F`), `toggle_lighter` (`T`), `pause` (`Esc`).
-- [ ] Fazer o commit da estrutura Godot após validar o projeto. O planejamento tem um commit anterior próprio.
+- [x] Verificar/localizar o executável do Godot 4 no ambiente Windows.
+- [x] Inicializar repositório Git (`git init`) na raiz do projeto.
+- [x] Criar `.gitignore` padrão para Godot 4 (ignorando `.godot/`, arquivos temporários e exports).
+- [x] Criar `project.godot` (Godot 4, Forward+) e toda a árvore de pastas definida em `ARQUITETURA.md`.
+- [x] Configurar `Input Map` básico: `move_forward` (`W`), `move_back` (`S`), `move_left` (`A`), `move_right` (`D`), `sprint` (`Shift`), `crouch` (`C`), `interact` (`F`), `toggle_lighter` (`T`), `pause` (`Esc`).
+- [x] Fazer o commit da estrutura Godot após validar o projeto. O planejamento tem um commit anterior próprio.
 - **Critério de Teste / Aceite:** Projeto abre na Godot 4 sem erros ou avisos no console; `git status` está limpo e ignora `.godot/`.
 
 ### Tarefa #2: Autoloads Base e Cena Raiz (`main.tscn`)
-- [ ] Criar `res://scripts/resources/stimulus_event.gd`, `document_data.gd` e `monster_stage_config.gd`.
-- [ ] Criar os Autoloads tipados em `res://autoload/`: `game_state.gd`, `event_bus.gd`, `stimulus_bus.gd` e `timeline_manager.gd`, registrando-os em `project.godot`.
-- [ ] Criar cena raiz `res://scenes/core/main.tscn` com grupos de mundo e `CanvasLayer` para UI.
+- [x] Criar `res://scripts/resources/stimulus_event.gd`, `document_data.gd` e `monster_stage_config.gd`.
+- [x] Criar os Autoloads tipados em `res://autoload/`: `game_state.gd`, `event_bus.gd`, `stimulus_bus.gd` e `timeline_manager.gd`, registrando-os em `project.godot`.
+- [x] Criar cena raiz `res://scenes/core/main.tscn` com grupos de mundo e `CanvasLayer` para UI.
 - **Critério de Teste / Aceite:** Executar `main.tscn` (F5) inicia sem erros de script, e os 4 singletons são acessíveis globalmente.
 
 ---
