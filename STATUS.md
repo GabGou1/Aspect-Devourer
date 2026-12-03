@@ -7,8 +7,8 @@
 ## Estado Atual
 
 * **Última atualização:** 2026-12-03
-* **Último agente ativo:** Codex CLI
-* **Fase atual:** Fase 0 concluída. Próxima validação na Fase 1.
+* **Último agente ativo:** Antigravity
+* **Fase atual:** Fase 0 concluída (documentação realinhada). Próxima validação na Fase 1.
 * **Repositório Git:** Ativo na branch main, com histórico de commits
 * **Engine alvo:** Godot 4.x (GDScript 2.0 tipado, Forward+)
 
@@ -35,6 +35,7 @@
 3. **IA do Monstro Modular:** Máquina de Estados (`Inactive`, `Patrol`, `Investigate`, `Chase`, `Attack`) separada de sensores modulares (`VibrationSensor` no Estágio 1 do MVP; `HearingSensor` e `VisionSensor` nos estágios seguintes).
 4. **Contraste Visual 2.5D:** Shader *noir* aplicado por material nos objetos do cenário (azul-petróleo/preto no Presente; sépia/âmbar no Passado), mantendo o monstro em `StandardMaterial3D` PBR realista.
 5. **Base Multiplayer-Ready:** Sensores e interações operam sobre `Node3D` genéricos e estado centralizado em `GameState` para facilitar P2P / Listen Server (até 4 jogadores) após o MVP.
+6. **Gameplay Enxuta e Modular:** Interação padrão por toque único (`[F]`), luz portátil (`lighter.tscn` / lanterna), inventário simples compartilhado entre Presente e Passado com comportamento de itens (inclusive futuros itens defensivos) definido no próprio item (`ItemData`) e não em `player.gd`, esconderijos como objetos de cenário (`hiding_spot.tscn` pós-MVP) e cutscene da porta derrubada tratada como QTE único adiado para a **Tarefa #14 (Fase 5)**.
 
 ---
 
@@ -98,3 +99,12 @@
 * Criados os três scripts de Resource em `scripts/resources/` e os quatro scripts em `autoload/`, com os UIDs gerados pela Godot. Registrados os singletons em `project.godot` e os grupos `world` e `players` na cena principal. Atualizados arquitetura, roteiro e diário.
 * A Godot 4.6.1 iniciou a cena principal com Forward+ e sem erros de script. Em projeto temporário com importação limpa, foram validados os tipos globais, o acesso nominal aos quatro Autoloads, sinais, deduplicação de documentos, ordem das transições e rejeição de callbacks anteriores ao reinício. A sessão restrita continua registrando o erro ambiental de certificados.
 * Tarefas #1 e #2 marcadas no roteiro. Próxima tarefa da fila: #3.
+
+### [2026-12-03] — Alinhamento de escopo de gameplay e reordenação da cutscene (Antigravity)
+* **Resumo:** Documentação ajustada a pedido do usuário para manter a gameplay enxuta (movimentação, luz portátil, inventário simples compartilhado entre Presente/Passado, esconderijos no mapa e futuros itens defensivos configurados no próprio item, sem acoplamento em `player.gd`).
+* **Ajustes realizados:**
+  * `GDD.md` — Explicita que a porta derrubada é um QTE/cutscene único de abertura e inclui o inventário simples, esconderijos e itens defensivos configuráveis por item.
+  * `ARQUITETURA.md` — Remove `hold_duration` do `interactable.gd` (interação padrão por toque único `[F]`), reserva `hold_interaction_progress` apenas para a cutscene única da Fase 5 e documenta `ItemData`, `inventory_ui.tscn` e `hiding_spot.tscn`.
+  * `ROTEIRO_MVP.md` — Simplifica a Tarefa #4 para toque único `[F]`, inclui o inventário simples na Tarefa #7 (Fase 3) e move a cutscene da porta derrubada para a Tarefa #14 (Fase 5).
+  * `STATUS.md` — Registra a decisão arquitetural #6 e mantém a **Tarefa #3** (teto baixo do controlador FPS) como próxima da fila.
+* **Pendência local:** Fazer `git commit` das alterações de documentação antes/junto ao próximo passo.

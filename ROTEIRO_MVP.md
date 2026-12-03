@@ -35,8 +35,8 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 - **Critério de Teste / Aceite:** Em cena de teste com chão e teto baixo, o jogador anda, corre, agacha e não consegue levantar se houver obstáculo acima da cabeça.
 
 ### Tarefa #4: Sistema de Interação e Primeira Porta
-- [ ] Criar interface/componente `res://scripts/interactables/interactable.gd` (suportando toque único e ação contínua por *hold*).
-- [ ] Adicionar `InteractionRay` (`RayCast3D`) ao jogador e criar `res://scenes/ui/hud.tscn` exibindo retícula sutil e prompt `[F] <Ação>` + barra de progresso de *hold*.
+- [ ] Criar interface/componente `res://scripts/interactables/interactable.gd` com interação simples por **toque único (`[F]`)**.
+- [ ] Adicionar `InteractionRay` (`RayCast3D`) ao jogador e criar `res://scenes/ui/hud.tscn` exibindo retícula sutil e prompt `[F] <Ação>` via `EventBus` (apenas quando o alvo ou texto mudar).
 - [ ] Criar `res://scenes/interactables/door.tscn` (`OPEN`, `CLOSED`, `LOCKED`, com verificação opcional de flag no `GameState`).
 - **Critério de Teste / Aceite:** Mirar na porta exibe o prompt na HUD; apertar `[F]` abre/fecha porta destrancada e mostra feedback de trancada quando bloqueada por flag.
 
@@ -48,7 +48,7 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 
 ---
 
-## Fase 2 — Blocagem da Ala Norte (Presente) e Cutscene Inicial
+## Fase 2 — Blocagem da Ala Norte (Presente)
 
 ### Tarefa #6: Blocagem Greybox — Ala Norte (Presente)
 - [ ] Criar `res://scenes/levels/wing_north/wing_north_controller.tscn` e `wing_north_present.tscn`.
@@ -58,32 +58,26 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 - [ ] Configurar `WorldEnvironment` sombrio (preto e azul-petróleo escuro) para o Presente.
 - **Critério de Teste / Aceite:** É possível caminhar do Quarto do Pai pelo corredor até entrar na Safe Room; `NavigationRegion3D` compila sem erros e não gera malha navegável dentro da Safe Room.
 
-### Tarefa #7: Cutscene Interativa de Abertura (Porta Derrubada)
-- [ ] Criar `res://scenes/interactables/fallen_door_intro.tscn` posicionada sobre o jogador no Quarto do Pai.
-- [ ] Configurar estado inicial: tela abrindo no escuro, som abafado de alarme (`AudioStreamPlayer`), câmera caída no chão sob a porta derrubada e movimentação travada.
-- [ ] Implementar interação contínua: segurar `[F]` exibe progresso na HUD, empurra a porta derrubada com animação/interpolação, levanta a câmera do jogador e libera o controle FPS livre.
-- [ ] Registrar conclusão em `GameState` para não repetir ao reiniciar dentro da mesma sessão de fase (exceto em Game Over/New Game).
-- **Critério de Teste / Aceite:** Ao dar Play, o jogador começa sob a porta no escuro com alarme abafado; ao segurar `[F]` até completar, empurra a porta, levanta-se e passa a explorar o Quarto do Pai normalmente.
-
 ---
 
-## Fase 3 — Investigação e Troca Presente ↔ Passado
+## Fase 3 — Investigação, Inventário Simples e Troca Presente ↔ Passado
 
-### Tarefa #8: Documentos Colecionáveis e Leitura (`document_viewer.tscn`)
+### Tarefa #7: Documentos, Inventário Simples e Leitura (`document_viewer.tscn` / `inventory_ui.tscn`)
 - [ ] Criar `DocumentData` (`.tres`) para 2 a 3 pistas iniciais no Quarto do Pai e no Corredor (ex.: bilhete do pai, registro de incidente).
+- [ ] Criar `res://scripts/resources/item_data.gd` e suporte a inventário simples em `GameState` + `res://scenes/ui/inventory_ui.tscn` para itens de investigação compartilhados entre Presente e Passado (com lógica definida no próprio item, preparando a base para futuros itens defensivos sem acoplar ao `player.gd`).
 - [ ] Criar `res://scenes/interactables/document_pickup.tscn` e `res://scenes/ui/document_viewer.tscn`.
-- [ ] Pausar controle de câmera/movimento ao ler documento, registrar ID em `GameState.discovered_documents` e fechar com `[F]` ou `[Esc]`.
-- **Critério de Teste / Aceite:** Coletar/inspecionar um documento abre o leitor na tela, salva a pista no `GameState` e devolve o controle ao jogador ao fechar.
+- [ ] Pausar controle de câmera/movimento ao ler documento/abrir inventário, registrar ID em `GameState` e fechar com `[F]` ou `[Esc]`.
+- **Critério de Teste / Aceite:** Coletar/inspecionar um documento ou item abre o leitor/inventário na tela, salva no `GameState`, persiste entre Presente e Passado e devolve o controle ao jogador ao fechar.
 
-### Tarefa #9: Blocagem Greybox — Ala Norte (Passado)
+### Tarefa #8: Blocagem Greybox — Ala Norte (Passado)
 - [ ] Criar `res://scenes/levels/wing_north/wing_north_past.tscn` alinhada exatamente às mesmas coordenadas de `wing_north_present.tscn`.
 - [ ] Configurar estética do Passado: iluminação estável em tons sépia/âmbar quente e corredor/quartos intactos (sem porta arrebentada).
 - [ ] Adicionar registros médicos legíveis e um **puzzle lógico simples no Passado** (ex.: sequência/código de prontuário ou chave de acesso da ala) que grava uma flag de desbloqueio no `GameState`.
 - [ ] Adicionar ponto de retorno na Safe Room do Passado para voltar ao Presente.
 - **Critério de Teste / Aceite:** A cena `wing_north_past.tscn` possui geometria alinhada ao Presente, iluminação sépia/âmbar distinta e o puzzle atualiza a flag correta no `GameState`.
 
-### Tarefa #10: Mesa de Investigação e Troca Presente ↔ Passado
-- [ ] Criar `res://scenes/interactables/investigation_table.tscn` dentro da Safe Room e `res://scenes/ui/investigation_ui.tscn` (conexão simples das pistas coletadas no MVP).
+### Tarefa #9: Mesa de Investigação e Troca Presente ↔ Passado
+- [ ] Criar `res://scenes/interactables/investigation_table.tscn` dentro da Safe Room e `res://scenes/ui/investigation_ui.tscn` (conexão simples das pistas/itens coletados no MVP).
 - [ ] Criar `res://scenes/ui/timeline_transition.tscn` (efeito visual + áudio de transição entre épocas).
 - [ ] Implementar troca no `wing_controller.gd` usando `remove_child()` / `add_child()` controlada pelo `TimelineManager`.
 - [ ] Conectar persistência causal: resolver o puzzle no Passado destranca uma porta/caminho chave no Presente.
@@ -94,7 +88,7 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 
 ## Fase 4 — O Devorador de Conceitos (Estágio 1: Larval)
 
-### Tarefa #11: Emissor de Vibração do Jogador
+### Tarefa #10: Emissor de Vibração do Jogador
 - [ ] Implementar componente `VibrationEmitter` em `player.tscn` emitindo `StimulusEvent` (`VIBRATION`) no `StimulusBus`.
 - [ ] Calibrar emissão conforme GDD:
   - Parado: sem emissão;
@@ -105,14 +99,14 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 - [ ] Adicionar flag opcional de debug (gizmo/log) para visualizar raios de vibração.
 - **Critério de Teste / Aceite:** Alternar entre parado, agachado, andando e correndo emite eventos no `StimulusBus` com raios e intensidades distintos e previsíveis.
 
-### Tarefa #12: IA do Monstro — Estágio 1 (Larval)
+### Tarefa #11: IA do Monstro — Estágio 1 (Larval)
 - [ ] Criar `MonsterStageConfig` para o Estágio 1 (`Larval`: apenas `VibrationSensor` ativo).
 - [ ] Criar `res://scenes/monster/monster_devourer.tscn` com `NavigationAgent3D`, `PerceptionSystem` e `MonsterStateMachine` (`Inactive`, `Patrol`, `Investigate`, `Chase`, `Attack`).
 - [ ] Implementar reação ao `TimelineManager`: `Inactive` no Passado; ativo em `Patrol` no Presente.
 - [ ] Validar regra da Safe Room: o monstro não entra na Safe Room e abandona perseguição se o jogador entrar nela.
 - **Critério de Teste / Aceite:** No Presente, o monstro patrulha o corredor, ignora o jogador parado ou andando agachado a média/curta distância segura, investiga quando o jogador anda próximo, persegue ao correr e desiste ao jogador entrar na Safe Room; no Passado, desaparece.
 
-### Tarefa #13: Captura, Game Over e Reinício Limpo
+### Tarefa #12: Captura, Game Over e Reinício Limpo
 - [ ] Implementar estado `Attack` ao alcançar o jogador fora da Safe Room, emitindo `EventBus.player_caught`.
 - [ ] Criar `res://scenes/ui/game_over_screen.tscn` com feedback breve de captura e botão **Tentar Novamente**.
 - [ ] Garantir reset completo (`GameState.reset_state()`, posição do jogador/monstro, timeline em `PRESENT`, abertura ou checkpoint definido).
@@ -120,13 +114,20 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 
 ---
 
-## Fase 5 — Polimento 2.5D, Áudio Essencial e Playtest End-to-End
+## Fase 5 — Polimento 2.5D, Cutscene Interativa e Playtest End-to-End
 
-### Tarefa #14: Contraste Visual 2.5D e Áudio Base
+### Tarefa #13: Contraste Visual 2.5D e Áudio Base
 - [ ] Criar `res://shaders/noir_world.gdshader` (contraste *noir*, sombras pesadas/hachura) e aplicar aos materiais do cenário (azul-petróleo/preto no Presente; sépia/âmbar no Passado).
 - [ ] Configurar `StandardMaterial3D` PBR realista no monstro para garantir o contraste visual de "anomalia 3D rasgando o mundo 2D/ilustrado".
 - [ ] Integrar SFX/ambientes essenciais (alarme abafado da intro, passos do jogador, clique do isqueiro, passos/respiração 3D do monstro, som da transição temporal).
 - **Critério de Teste / Aceite:** O cenário apresenta estética *noir* distinta entre Presente e Passado enquanto o monstro se destaca com iluminação 3D realista; áudios principais tocam sem clipping ou erros.
+
+### Tarefa #14: Cutscene Interativa de Abertura (Porta Derrubada — QTE Único)
+- [ ] Criar `res://scenes/interactables/fallen_door_intro.tscn` posicionada sobre o jogador no Quarto do Pai como **sequência narrativa única** (não como mecânica geral do jogo).
+- [ ] Configurar estado inicial: tela abrindo no escuro, som abafado de alarme (`AudioStreamPlayer`), câmera caída no chão sob a porta derrubada e movimentação travada.
+- [ ] Implementar QTE único da cena: segurar `[F]` exibe progresso pontual na HUD, empurra a porta derrubada com animação/interpolação, levanta a câmera do jogador e libera o controle FPS livre.
+- [ ] Registrar conclusão em `GameState` para não repetir ao reiniciar dentro da mesma sessão de fase (exceto em Game Over/New Game).
+- **Critério de Teste / Aceite:** Ao dar Play, o jogador começa sob a porta no escuro com alarme abafado; ao segurar `[F]` até completar, empurra a porta, levanta-se e passa a explorar o Quarto do Pai normalmente.
 
 ### Tarefa #15: Playtest End-to-End do MVP
 - [ ] Executar fluxo completo do MVP sem atalhos de editor:
