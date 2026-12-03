@@ -30,6 +30,13 @@ material = SubResource("BlockMat")
 [sub_resource type="BoxShape3D" id="BlockShape"]
 size = Vector3(2.2, 1.6, 2.2)
 
+[sub_resource type="BoxMesh" id="LowCeilingMesh"]
+size = Vector3(4, 0.3, 3)
+material = SubResource("BlockMat")
+
+[sub_resource type="BoxShape3D" id="LowCeilingShape"]
+size = Vector3(4, 0.3, 3)
+
 [sub_resource type="StandardMaterial3D" id="NorthMat"]
 albedo_color = Color(0.28, 0.36, 0.37, 1)
 
@@ -117,6 +124,15 @@ mesh = SubResource("BlockMesh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Block"]
 shape = SubResource("BlockShape")
+
+[node name="LowCeiling" type="StaticBody3D" parent="."]
+position = Vector3(-6, 1.45, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LowCeiling"]
+mesh = SubResource("LowCeilingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LowCeiling"]
+shape = SubResource("LowCeilingShape")
 
 [node name="North" type="StaticBody3D" parent="."]
 position = Vector3(0, 1.5, -9)

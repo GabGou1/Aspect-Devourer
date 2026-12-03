@@ -7,9 +7,9 @@
 ## Estado Atual
 
 * **Última atualização:** 2026-12-03
-* **Último agente ativo:** Antigravity
-* **Fase atual:** Fase 0 concluída (documentação realinhada). Próxima validação na Fase 1.
-* **Repositório Git:** Ativo na branch main, com histórico de commits
+* **Último agente ativo:** Codex CLI
+* **Fase atual:** Fase 1 — Tarefa #3 concluída.
+* **Repositório Git:** Ativo na branch dev
 * **Engine alvo:** Godot 4.x (GDScript 2.0 tipado, Forward+)
 
 ---
@@ -17,7 +17,7 @@
 ## Fila de Tarefas
 
 * **Em andamento:** Nenhuma
-* **Próxima tarefa:** Tarefa #3 — validar o controlador FPS existente em uma cena com teto baixo, inclusive a tentativa de levantar sob o obstáculo.
+* **Próxima tarefa:** Tarefa #4 — interação por toque único com RayCast3D e HUD.
 
 ---
 
@@ -108,3 +108,10 @@
   * `ROTEIRO_MVP.md` — Simplifica a Tarefa #4 para toque único `[F]`, inclui o inventário simples na Tarefa #7 (Fase 3) e move a cutscene da porta derrubada para a Tarefa #14 (Fase 5).
   * `STATUS.md` — Registra a decisão arquitetural #6 e mantém a **Tarefa #3** (teto baixo do controlador FPS) como próxima da fila.
 * **Pendência local:** Fazer `git commit` das alterações de documentação antes/junto ao próximo passo.
+
+### [2026-12-03] — Aceite da Tarefa #3 (Codex CLI)
+
+* Em `scenes/core/main.tscn`, adicionado um teto com colisão preso à parede esquerda, com vão livre de 1,30 m e percurso de 3 m. Marcados os quatro itens da Tarefa #3 em `ROTEIRO_MVP.md` e atualizado este diário.
+* Validação automatizada na cena principal, com física Jolt e Forward+ na Godot 4.6.1. Em Segurar e Alternar, o personagem caminhou a 3,4 m/s, correu a 5,8 m/s, parou na entrada em pé e atravessou agachado. A tentativa de levantar dentro da passagem manteve a cápsula a 1,10 m, inclusive parado. Após sair, a cápsula voltou a 1,80 m.
+* Conferidas a captura do mouse, a limitação de rotação vertical e a estabilidade da câmera ao parar sob o teto. O balanço durante o movimento foi menor ao agachar e maior ao correr. Os dois percursos passaram sem erro de script. Persiste a mensagem ambiental de certificados no sandbox.
+* Próxima tarefa da fila — #4, interação por toque único e HUD.

@@ -28,10 +28,10 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 ## Fase 1 — Controlador FPS, Interação e Isqueiro
 
 ### Tarefa #3: Controlador FPS (`player.tscn`)
-- [ ] Criar `res://scenes/player/player.tscn` (`CharacterBody3D`, `CollisionShape3D`, `Head`, `Camera3D`).
-- [ ] Implementar captura de mouse (`MOUSE_MODE_CAPTURED`) e rotação vertical limitada (`clamp`).
-- [ ] Implementar movimentação `WASD`, corrida (`Shift`), agachamento (`C`) com transição suave da altura da câmera/colisão e verificação de teto ao levantar.
-- [ ] Implementar *head-bob* proporcional ao estado (parado, agachado, andando, correndo).
+- [x] Criar `res://scenes/player/player.tscn` (`CharacterBody3D`, `CollisionShape3D`, `Head`, `Camera3D`).
+- [x] Implementar captura de mouse (`MOUSE_MODE_CAPTURED`) e rotação vertical limitada (`clamp`).
+- [x] Implementar movimentação `WASD`, corrida (`Shift`), agachamento (`C`) com transição suave da altura da câmera/colisão e verificação de teto ao levantar.
+- [x] Implementar *head-bob* proporcional ao estado (parado, agachado, andando, correndo).
 - **Critério de Teste / Aceite:** Em cena de teste com chão e teto baixo, o jogador anda, corre, agacha e não consegue levantar se houver obstáculo acima da cabeça.
 
 ### Tarefa #4: Sistema de Interação e Primeira Porta
