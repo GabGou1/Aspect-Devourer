@@ -41,6 +41,8 @@ func _exit_tree() -> void:
 		_emit_prompt_if_changed("", false)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_echo():
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var motion: InputEventMouseMotion = event as InputEventMouseMotion
 		rotate_y(-motion.screen_relative.x * _mouse_sensitivity)
@@ -49,7 +51,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_crouch_latched = not _crouch_latched
 	if event.is_action_pressed("toggle_lighter"):
 		_lighter.toggle()
-	if event.is_action_pressed("interact") and not event.is_echo():
+	if event.is_action_pressed("interact"):
 		_try_interact()
 
 func _physics_process(delta: float) -> void:
@@ -75,8 +77,9 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	move_and_slide()
 	var travel_speed: float = get_real_velocity().slide(Vector3.UP).length() if is_on_floor() else 0.0
-	if travel_speed > 0.05 and not axes.is_zero_approx():
-		_lighter.advance_movement(delta, mode)
+	if travel_speed <= 0.05 or axes.is_zero_approx():
+		mode = Lighter.MovementMode.IDLE
+	_lighter.advance_time(delta, mode)
 	_step_phase += travel_speed * delta * 2.6
 	_head.position.y = _capsule.height - 0.16 + sin(_step_phase) * minf(travel_speed, 5.0) * 0.004
 	_update_interaction_target()

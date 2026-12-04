@@ -162,3 +162,16 @@
 * Em `scripts/interactables/door_interactable.gd`, aplicada ao fechamento a mesma suspensão de colisão durante o giro. A soleira deve estar livre para iniciar o fechamento. Se o jogador entrar durante o giro, a folha espera o espaço ficar livre antes de recuperar a colisão.
 * Em `scripts/player/lighter.gd`, somados 20 pontos percentuais à chance de apagar por verificação: 35% agachado, 50% andando e 80% correndo. Atualizados GDD, arquitetura e roteiro.
 * Teste da cena principal na Godot 4.6.1 headless/Jolt confirmou os três valores, seleção por movimento, ausência de empurrão nos dois sentidos e colisão após desocupar a posição final. Saída 0; apenas a restrição ambiental de certificados já registrada. Sem bloqueios. Próxima tarefa: #6, blocagem da Ala Norte.
+
+### [2026-12-04] — Regressão de interação da porta e cadência do isqueiro (Codex CLI)
+
+* Em `door_interactable.gd`, `door.tscn` e `player.tscn`, a folha permanece na camada 3 para interação. Só a camada física 1 é suspensa durante o giro. A mira também detecta a folha por dentro. Destrancar a porta já fechada dispensa o tween.
+* Em `player.gd`, o tratamento de comandos descarta a repetição automática da tecla. Em `lighter.gd`, a primeira verificação ocorre aos 45 s de movimento desde a ignição e as seguintes a cada 10 s de movimento. Atualizados `GDD.md`, `ROTEIRO_MVP.md`, `ARQUITETURA.md` e este diário, inclusive as chances de ignição de 30%, 70% e 100% e a árvore de scripts.
+* Três verificações na cena principal com Godot 4.6.1 headless passaram com saída 0. Confirmados desbloqueio sob a mira, uma emissão da HUD por giro mantendo a mira na folha, interação de dentro do painel, ausência de empurrão e recuperação da colisão. Verificados echo de T/C, tentativas de ignição, repouso e novo sorteio 10 s após sobreviver ao primeiro. O console final registrou apenas a restrição ambiental de certificados do Windows.
+* Sem bloqueios. Próxima tarefa da fila — #6, blocagem da Ala Norte no Presente.
+
+### [2026-12-04] — Isqueiro em repouso (Codex CLI)
+
+* Ajustados `scripts/player/player.gd` e `scripts/player/lighter.gd` para contar tempo de jogo mesmo parado. A chance por sorteio em repouso é 15%, inclusive agachado sem andar. Sincronizados GDD, roteiro e arquitetura.
+* Teste headless da cena principal na Godot 4.6.1 confirmou o padrão de 15% e, com sorteios controlados, a primeira verificação aos 45 s em pé e a segunda aos 55 s agachado sem deslocamento. Saída 0. O console registrou a restrição conhecida de certificados do Windows.
+* Sem bloqueios. Próxima tarefa — #6, blocagem da Ala Norte no Presente.

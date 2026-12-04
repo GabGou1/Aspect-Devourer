@@ -1,6 +1,8 @@
 class_name DoorInteractable
 extends Interactable
 
+const PHYSICAL_LAYER: int = 1
+
 enum DoorState { CLOSED, OPEN, LOCKED }
 
 signal state_changed(new_state: DoorState)
@@ -32,9 +34,9 @@ func _ready() -> void:
 	refresh_lock_state(true)
 
 func _physics_process(delta: float) -> void:
-	if _collider.disabled and (_motion_tween == null or not _motion_tween.is_running()):
+	if not _hinge.get_collision_layer_value(PHYSICAL_LAYER) and (_motion_tween == null or not _motion_tween.is_running()):
 		if not _panel_occupied_at(_collider.global_transform):
-			_collider.disabled = false
+			_hinge.set_collision_layer_value(PHYSICAL_LAYER, true)
 	if _feedback_timer > 0.0:
 		_feedback_timer = maxf(0.0, _feedback_timer - delta)
 		if _feedback_timer <= 0.0:
@@ -132,8 +134,10 @@ func _apply_door_angle(instant: bool) -> void:
 	if _motion_tween != null and _motion_tween.is_valid():
 		_motion_tween.kill()
 	var target_rad: float = deg_to_rad(open_angle_degrees) if state == DoorState.OPEN else 0.0
+	if is_equal_approx(_hinge.rotation.y, target_rad):
+		return
 	if not instant:
-		_collider.disabled = true
+		_hinge.set_collision_layer_value(PHYSICAL_LAYER, false)
 	if instant or swing_duration <= 0.0:
 		_hinge.rotation.y = target_rad
 		return
