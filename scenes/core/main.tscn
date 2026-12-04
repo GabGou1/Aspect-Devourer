@@ -1,38 +1,33 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
+[gd_scene format=3 uid="uid://cin8s1c8r8c55"]
+
 [ext_resource type="PackedScene" path="res://scenes/interactables/door.tscn" id="Door"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="HUD"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="Pause"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
 
 [sub_resource type="Environment" id="Room"]
 background_mode = 1
 background_color = Color(0.16, 0.22, 0.25, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.70, 0.78, 0.82, 1)
+ambient_light_color = Color(0.7, 0.78, 0.82, 1)
 ambient_light_energy = 0.5
 
 [sub_resource type="StandardMaterial3D" id="FloorMat"]
 albedo_color = Color(0.22, 0.28, 0.29, 1)
 
 [sub_resource type="BoxMesh" id="FloorMesh"]
-size = Vector3(16, 0.4, 18)
 material = SubResource("FloorMat")
+size = Vector3(16, 0.4, 18)
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
 size = Vector3(16, 0.4, 18)
 
-[sub_resource type="StandardMaterial3D" id="BlockMat"]
+[sub_resource type="StandardMaterial3D" id="LowCeilingMat"]
 albedo_color = Color(0.48, 0.58, 0.57, 1)
 
-[sub_resource type="BoxMesh" id="BlockMesh"]
-size = Vector3(2.2, 1.6, 2.2)
-material = SubResource("BlockMat")
-
-[sub_resource type="BoxShape3D" id="BlockShape"]
-size = Vector3(2.2, 1.6, 2.2)
-
 [sub_resource type="BoxMesh" id="LowCeilingMesh"]
+material = SubResource("LowCeilingMat")
 size = Vector3(4, 0.3, 3)
-material = SubResource("BlockMat")
 
 [sub_resource type="BoxShape3D" id="LowCeilingShape"]
 size = Vector3(4, 0.3, 3)
@@ -41,8 +36,8 @@ size = Vector3(4, 0.3, 3)
 albedo_color = Color(0.28, 0.36, 0.37, 1)
 
 [sub_resource type="BoxMesh" id="NorthMesh"]
-size = Vector3(16, 3, 0.35)
 material = SubResource("NorthMat")
+size = Vector3(16, 3, 0.35)
 
 [sub_resource type="BoxShape3D" id="NorthShape"]
 size = Vector3(16, 3, 0.35)
@@ -51,8 +46,8 @@ size = Vector3(16, 3, 0.35)
 albedo_color = Color(0.28, 0.36, 0.37, 1)
 
 [sub_resource type="BoxMesh" id="SouthMesh"]
-size = Vector3(16, 3, 0.35)
 material = SubResource("SouthMat")
+size = Vector3(16, 3, 0.35)
 
 [sub_resource type="BoxShape3D" id="SouthShape"]
 size = Vector3(16, 3, 0.35)
@@ -61,8 +56,8 @@ size = Vector3(16, 3, 0.35)
 albedo_color = Color(0.28, 0.36, 0.37, 1)
 
 [sub_resource type="BoxMesh" id="WestMesh"]
-size = Vector3(0.35, 3, 18)
 material = SubResource("WestMat")
+size = Vector3(0.35, 3, 18)
 
 [sub_resource type="BoxShape3D" id="WestShape"]
 size = Vector3(0.35, 3, 18)
@@ -71,8 +66,8 @@ size = Vector3(0.35, 3, 18)
 albedo_color = Color(0.28, 0.36, 0.37, 1)
 
 [sub_resource type="BoxMesh" id="EastMesh"]
-size = Vector3(0.35, 3, 18)
 material = SubResource("EastMat")
+size = Vector3(0.35, 3, 18)
 
 [sub_resource type="BoxShape3D" id="EastShape"]
 size = Vector3(0.35, 3, 18)
@@ -81,8 +76,8 @@ size = Vector3(0.35, 3, 18)
 albedo_color = Color(0.34, 0.42, 0.43, 1)
 
 [sub_resource type="BoxMesh" id="LeftMesh"]
-size = Vector3(1.8, 2.4, 0.32)
 material = SubResource("LeftMat")
+size = Vector3(1.8, 2.4, 0.32)
 
 [sub_resource type="BoxShape3D" id="LeftShape"]
 size = Vector3(1.8, 2.4, 0.32)
@@ -91,119 +86,110 @@ size = Vector3(1.8, 2.4, 0.32)
 albedo_color = Color(0.34, 0.42, 0.43, 1)
 
 [sub_resource type="BoxMesh" id="RightMesh"]
-size = Vector3(1.8, 2.4, 0.32)
 material = SubResource("RightMat")
+size = Vector3(1.8, 2.4, 0.32)
 
 [sub_resource type="BoxShape3D" id="RightShape"]
 size = Vector3(1.8, 2.4, 0.32)
 
-[node name="Main" type="Node3D" groups=["world"]]
+[node name="Main" type="Node3D" unique_id=252955803 groups=["world"]]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=386180902]
 environment = SubResource("Room")
 
-[node name="Daylight" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-55, -28, 0)
+[node name="Daylight" type="DirectionalLight3D" parent="." unique_id=1265830433]
+transform = Transform3D(0.88294756, 0.3845686, -0.26927784, 0, 0.57357645, 0.81915206, 0.46947157, -0.72326833, 0.50643796, 0, 0, 0)
 light_energy = 0.95
 shadow_enabled = true
 
-[node name="Floor" type="StaticBody3D" parent="."]
-position = Vector3(0, -0.2, 0)
+[node name="Floor" type="StaticBody3D" parent="." unique_id=2084139864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=1896396154]
 mesh = SubResource("FloorMesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1964848914]
 shape = SubResource("FloorShape")
 
-[node name="Block" type="StaticBody3D" parent="."]
-position = Vector3(0, 0.8, 0)
+[node name="LowCeiling" type="StaticBody3D" parent="." unique_id=525792981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.45, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="Block"]
-mesh = SubResource("BlockMesh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Block"]
-shape = SubResource("BlockShape")
-
-[node name="LowCeiling" type="StaticBody3D" parent="."]
-position = Vector3(-6, 1.45, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="LowCeiling"]
+[node name="Mesh" type="MeshInstance3D" parent="LowCeiling" unique_id=1175165351]
 mesh = SubResource("LowCeilingMesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LowCeiling"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LowCeiling" unique_id=1288676196]
 shape = SubResource("LowCeilingShape")
 
-[node name="North" type="StaticBody3D" parent="."]
-position = Vector3(0, 1.5, -9)
+[node name="North" type="StaticBody3D" parent="." unique_id=89441999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -9)
 
-[node name="Mesh" type="MeshInstance3D" parent="North"]
+[node name="Mesh" type="MeshInstance3D" parent="North" unique_id=397053800]
 mesh = SubResource("NorthMesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="North"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="North" unique_id=1277731206]
 shape = SubResource("NorthShape")
 
-[node name="South" type="StaticBody3D" parent="."]
-position = Vector3(0, 1.5, 9)
+[node name="South" type="StaticBody3D" parent="." unique_id=1628236217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 9)
 
-[node name="Mesh" type="MeshInstance3D" parent="South"]
+[node name="Mesh" type="MeshInstance3D" parent="South" unique_id=1924566843]
 mesh = SubResource("SouthMesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="South"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="South" unique_id=934233309]
 shape = SubResource("SouthShape")
 
-[node name="West" type="StaticBody3D" parent="."]
-position = Vector3(-8, 1.5, 0)
+[node name="West" type="StaticBody3D" parent="." unique_id=1928753992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="West"]
+[node name="Mesh" type="MeshInstance3D" parent="West" unique_id=954654432]
 mesh = SubResource("WestMesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="West"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="West" unique_id=1302581578]
 shape = SubResource("WestShape")
 
-[node name="East" type="StaticBody3D" parent="."]
-position = Vector3(8, 1.5, 0)
+[node name="East" type="StaticBody3D" parent="." unique_id=2046022065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 0)
 
-[node name="Mesh" type="MeshInstance3D" parent="East"]
+[node name="Mesh" type="MeshInstance3D" parent="East" unique_id=762527008]
 mesh = SubResource("EastMesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="East"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="East" unique_id=674349347]
 shape = SubResource("EastShape")
 
-[node name="Left" type="StaticBody3D" parent="."]
-position = Vector3(1.2, 1.2, -2.8)
+[node name="Left" type="StaticBody3D" parent="." unique_id=661133801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.2, -2.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="Left"]
+[node name="Mesh" type="MeshInstance3D" parent="Left" unique_id=1311550485]
 mesh = SubResource("LeftMesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Left"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left" unique_id=761030513]
 shape = SubResource("LeftShape")
 
-[node name="Right" type="StaticBody3D" parent="."]
-position = Vector3(5, 1.2, -2.8)
+[node name="Right" type="StaticBody3D" parent="." unique_id=152935638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.2, -2.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="Right"]
+[node name="Mesh" type="MeshInstance3D" parent="Right" unique_id=2107581710]
 mesh = SubResource("RightMesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Right"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right" unique_id=52869200]
 shape = SubResource("RightShape")
 
-[node name="Door" parent="." instance=ExtResource("Door")]
-position = Vector3(3.1, 0, -2.8)
+[node name="Door" parent="." unique_id=102343337 instance=ExtResource("Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0, -2.8)
 
-[node name="Player" parent="." groups=["players"] instance=ExtResource("Player")]
-position = Vector3(0, 0.04, 5.2)
+[node name="LockedDoor" parent="." unique_id=900949240 instance=ExtResource("Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 0, -2.8)
+initial_state = 2
+required_flag = "test_door_unlocked"
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="Player" parent="." unique_id=1736634922 groups=["players"] instance=ExtResource("Player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 5.2)
 
-[node name="Prompt" type="Label" parent="UI"]
-anchor_right = 1.0
-anchor_top = 0.7
-anchor_bottom = 0.7
-horizontal_alignment = 1
-theme_override_constants/outline_size = 5
+[node name="UI" type="CanvasLayer" parent="." unique_id=1167948532]
 
-[node name="PauseMenu" parent="UI" instance=ExtResource("Pause")]
+[node name="HUD" parent="UI" unique_id=1380914122 instance=ExtResource("HUD")]
 
-[connection signal="prompt_changed" from="Door" to="UI/Prompt" method="set_text"]
+[node name="PauseMenu" parent="UI" unique_id=1970923048 instance=ExtResource("Pause")]
+anchors_preset = 15
+
 [connection signal="control_settings_changed" from="UI/PauseMenu" to="Player" method="apply_control_settings"]

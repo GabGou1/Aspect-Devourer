@@ -82,6 +82,8 @@ res://
 │   │   ├── document_pickup.gd
 │   │   └── investigation_table.gd
 │   ├── ui/
+│   │   ├── hud.gd
+│   │   └── pause_menu.gd
 │   └── resources/
 │       ├── stimulus_event.gd
 │       ├── document_data.gd
@@ -154,14 +156,14 @@ res://
 
 ## 4. Lista de Cenas Principais e Hierarquia
 
-Para o teste de controles, main.tscn contém sala, bloco central, jogador, porta por proximidade e menu de pausa. A porta emite prompt_changed para o aviso na UI. A hierarquia de produção abaixo será integrada nas etapas do MVP.
+Na cena de testes atual, `main.tscn` contém sala, teto baixo, jogador com `InteractionRay` (`RayCast3D`), porta destrancada (`Door`), porta trancada por flag (`LockedDoor`), `HUD` conectada ao `EventBus.interaction_prompt_changed` e menu de pausa. O painel da porta suspende sua colisão durante a abertura e o fechamento e recupera a solidez quando termina o giro e o volume final está livre de corpos da máscara de ocupação. A hierarquia de produção completa abaixo será integrada nas próximas etapas do MVP.
 
 O menu de pausa carrega as preferências locais de `user://controls.cfg` e as salva ao sair das configurações. A cena principal conecta o sinal tipado `control_settings_changed` ao jogador para aplicar o multiplicador de sensibilidade e o modo de agachamento.
 
 * **`main.tscn` (`scenes/core/main.tscn`):**
   * Nó raiz do jogo. Instancia o controlador da ala (`wing_north_controller.tscn`), o jogador (`player.tscn`), o monstro (`monster_devourer.tscn`) e a camada de UI (`CanvasLayer` contendo `hud.tscn`, `document_viewer.tscn`, `investigation_ui.tscn`, `timeline_transition.tscn`, `game_over_screen.tscn`, `pause_menu.tscn`).
 * **`player.tscn` (`scenes/player/player.tscn`):**
-  * `CharacterBody3D` com `CollisionShape3D` dinâmica (em pé vs agachado), `Head` (`Node3D` para altura e *head-bob*), `Camera3D`, `InteractionRay` (`RayCast3D`), `Lighter` (`lighter.tscn` com `OmniLight3D` curta + flicker) e módulos de movimento, postura e emissão de vibração (`VibrationEmitter`).
+  * `CharacterBody3D` com `CollisionShape3D` dinâmica (em pé vs agachado), `Head` (`Node3D` para altura e *head-bob*), `Camera3D`, `InteractionRay` (`RayCast3D`), `Lighter` (`lighter.tscn` com `OmniLight3D` curta + flicker) e módulos de movimento, postura e emissão de vibração (`VibrationEmitter`). O jogador expõe `is_lit: bool` para consulta. O componente `Lighter` controla as tentativas e emite os sinais locais `struck` ao riscar e `lit_changed(is_lit: bool)` quando a chama muda de estado. O jogador chama `advance_movement(delta, mode)` durante a locomoção efetiva no chão. As probabilidades e os intervalos ficam no Inspetor do isqueiro.
 * **`monster_devourer.tscn` (`scenes/monster/monster_devourer.tscn`):**
   * `CharacterBody3D` com `NavigationAgent3D`, malha 3D realista (com material PBR orgânico), `AudioStreamPlayer3D` (passos/respiração), `PerceptionSystem` e `MonsterStateMachine`.
 * **`wing_north_controller.tscn` (`scenes/levels/wing_north/wing_north_controller.tscn`):**

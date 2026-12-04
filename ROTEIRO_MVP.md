@@ -35,16 +35,28 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 - **Critério de Teste / Aceite:** Em cena de teste com chão e teto baixo, o jogador anda, corre, agacha e não consegue levantar se houver obstáculo acima da cabeça.
 
 ### Tarefa #4: Sistema de Interação e Primeira Porta
-- [ ] Criar interface/componente `res://scripts/interactables/interactable.gd` com interação simples por **toque único (`[F]`)**.
-- [ ] Adicionar `InteractionRay` (`RayCast3D`) ao jogador e criar `res://scenes/ui/hud.tscn` exibindo retícula sutil e prompt `[F] <Ação>` via `EventBus` (apenas quando o alvo ou texto mudar).
-- [ ] Criar `res://scenes/interactables/door.tscn` (`OPEN`, `CLOSED`, `LOCKED`, com verificação opcional de flag no `GameState`).
+- [x] Criar interface/componente `res://scripts/interactables/interactable.gd` com interação simples por **toque único (`[F]`)**.
+- [x] Adicionar `InteractionRay` (`RayCast3D`) ao jogador e criar `res://scenes/ui/hud.tscn` exibindo retícula sutil e prompt `[F] <Ação>` via `EventBus` (apenas quando o alvo ou texto mudar).
+- [x] Criar `res://scenes/interactables/door.tscn` (`OPEN`, `CLOSED`, `LOCKED`, com verificação opcional de flag no `GameState`).
 - **Critério de Teste / Aceite:** Mirar na porta exibe o prompt na HUD; apertar `[F]` abre/fecha porta destrancada e mostra feedback de trancada quando bloqueada por flag.
 
 ### Tarefa #5: Sistema do Isqueiro (`lighter.tscn`)
-- [ ] Criar `res://scenes/player/lighter.tscn` com `OmniLight3D` de alcance curto e modelo simples na mão do jogador.
-- [ ] Implementar toggle `[T]` com flicker suave/instável de luz e gancho para som de clique/chama.
-- [ ] Expor estado `is_lit: bool` no jogador para futura integração com sensores e UI.
-- **Critério de Teste / Aceite:** Pressionar `[T]` acende e apaga o isqueiro instantaneamente em ambiente escuro, produzindo iluminação curta com oscilação natural.
+- [x] Criar `res://scenes/player/lighter.tscn` com `OmniLight3D` de alcance curto e modelo simples na mão do jogador.
+- [x] Implementar toggle `[T]` com flicker suave/instável de luz e gancho para som de clique/chama.
+- [x] Expor estado `is_lit: bool` no jogador para futura integração com sensores e UI.
+- **Critério de Teste / Aceite:** O protótipo inicial alterna a iluminação curta e oscilante em ambiente escuro com `T`. A tarefa #5.1 detalha a ignição usada na versão jogável.
+
+### Tarefa #5.1 — Tentativas de ignição e perda da chama
+- [x] Animar o gesto e a faísca a cada novo toque em `T`. Chances de acender por tentativa: 35%, 75% e 100%.
+- [x] Ao acender, proteger a chama por 30 s de movimento e depois verificar a chama a cada 15 s adicionais de movimento. A chance de apagar depende da postura no instante da verificação: 35% agachado, 50% andando e 80% correndo. Expor os ajustes no Inspetor.
+- **Critério de teste e aceite:** Verificar sucesso na primeira e segunda tentativas e ignição garantida após duas falhas. Toques durante o gesto não acumulam tentativas. Parar suspende o contador. Andar pode apagar a chama, e apagar manualmente ou por movimento reinicia a sequência.
+
+---
+
+### Tarefa #5.2 — Colisão da porta ao abrir e fechar
+
+- [x] Permitir que o painel atravesse o jogador enquanto abre ou fecha. Restaurar a colisão na posição final assim que o espaço do painel estiver livre.
+- **Critério de aceite:** Abrir a porta por dentro com o jogador no arco de abertura e verificar que ele mantém a posição. Repetir ocupando a posição final do painel, sair e confirmar que a porta aberta bloqueia a passagem através da folha e que a soleira ocupada impede iniciar o fechamento. Com o fechamento já iniciado, entrar no arco e na posição final, verificar ausência de empurrão e confirmar a colisão da folha fechada após sair.
 
 ---
 
