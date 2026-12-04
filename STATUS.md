@@ -6,9 +6,9 @@
 
 ## Estado Atual
 
-* **Última atualização:** 2026-12-03
+* **Última atualização:** 2026-12-04
 * **Último agente ativo:** Codex CLI
-* **Fase atual:** Fase 1 — Tarefa #3 concluída.
+* **Fase atual:** Fase 1 concluída. Próxima fase — Fase 2.
 * **Repositório Git:** Ativo na branch dev
 * **Engine alvo:** Godot 4.x (GDScript 2.0 tipado, Forward+)
 
@@ -17,7 +17,7 @@
 ## Fila de Tarefas
 
 * **Em andamento:** Nenhuma
-* **Próxima tarefa:** Tarefa #4 — interação por toque único com RayCast3D e HUD.
+* **Próxima tarefa:** Tarefa #6 — Blocagem Greybox da Ala Norte (Presente).
 
 ---
 
@@ -115,3 +115,50 @@
 * Validação automatizada na cena principal, com física Jolt e Forward+ na Godot 4.6.1. Em Segurar e Alternar, o personagem caminhou a 3,4 m/s, correu a 5,8 m/s, parou na entrada em pé e atravessou agachado. A tentativa de levantar dentro da passagem manteve a cápsula a 1,10 m, inclusive parado. Após sair, a cápsula voltou a 1,80 m.
 * Conferidas a captura do mouse, a limitação de rotação vertical e a estabilidade da câmera ao parar sob o teto. O balanço durante o movimento foi menor ao agachar e maior ao correr. Os dois percursos passaram sem erro de script. Persiste a mensagem ambiental de certificados no sandbox.
 * Próxima tarefa da fila — #4, interação por toque único e HUD.
+
+### [2026-12-04] — Aceite da Tarefa #4: Sistema de Interação e Primeira Porta (Antigravity)
+
+* **Resumo:** Implementada a base de interação por toque único (`[F]`) com `Interactable`, `InteractionRay` (`RayCast3D`) no jogador, `HUD` desacoplada via `EventBus.interaction_prompt_changed` e `DoorInteractable` com estados `CLOSED`, `OPEN` e `LOCKED` ligados ao `GameState`.
+* **Arquivos criados:**
+  * `scripts/interactables/interactable.gd` (e `.uid`) — componente/classe base `Interactable` com `can_interact(actor: Node3D)`, `get_prompt_text(actor: Node3D)` e `interact(actor: Node3D)`.
+  * `scripts/ui/hud.gd` (e `.uid`) e `scenes/ui/hud.tscn` — retícula central sutil e `PromptLabel` atualizado exclusivamente por `EventBus.interaction_prompt_changed`.
+* **Arquivos modificados:**
+  * `scripts/interactables/door_interactable.gd` e `scenes/interactables/door.tscn` — substituída a abertura por proximidade por `DoorInteractable` com dobradiça (`Hinge` / `AnimatableBody3D`), rotação suave de 90°, trava opcional via `required_flag` no `GameState`, feedback `"Porta trancada"` com tremor curto e proteção contra fechar com corpo ocupando a soleira.
+  * `scenes/player/player.tscn` e `scripts/player/player.gd` — adicionado `InteractionRay` (`target_position = (0, 0, -2.6)`), detecção por toque único (`not event.is_echo()`) e emissão de `EventBus.interaction_prompt_changed` apenas quando o texto ou a visibilidade mudam.
+  * `scenes/core/main.tscn` — integrada a `HUD` e adicionada uma instância `LockedDoor` (`required_flag = "test_door_unlocked"`) ao lado da `Door` destrancada para testes.
+  * `ARQUITETURA.md`, `ROTEIRO_MVP.md` e `STATUS.md` — atualizados para refletir `HUD`, `InteractionRay` e conclusão da Tarefa #4.
+* **Validação executada (Godot 4.6.1, Forward+ / D3D12 / Jolt):**
+  * `--headless --import` concluído com saída `0` e registro das classes globais `Interactable` e `DoorInteractable`.
+  * Script automatizado de verificação (`verify_task4.gd`, executado em `--headless`) validou com saída `0` e `ALL_TASK4_CHECKS_PASSED`: prompt oculto ao iniciar, exibição única sem spam ao mirar, abertura/fechamento suaves a 90° em toque único, descarte de `echo`, bloqueio na soleira e retorno imediato ao sair da soleira, ocultação ao desviar a mira, oclusão por parede (`Left`), feedback `"Porta trancada"` sem a flag e desbloqueio/abertura após `GameState.set_flag("test_door_unlocked", true)`.
+  * Teste gráfico em janela (`--quit-after 30` em Forward+ / D3D12 na GeForce RTX 4060 Ti) iniciou e encerrou com código `0` e zero erros/avisos de script ou cena.
+* **Observação / Próxima tarefa:** Alterações locais ainda não commitadas na branch `dev` (aguardando revisão/commit conforme preferência do usuário). Próxima tarefa da fila: **Tarefa #5 — Sistema do Isqueiro (`lighter.tscn`)**.
+
+### [2026-12-04] — Conferência da fila (Codex CLI)
+
+* Conferidos os documentos de projeto e o estado do Git na branch `dev`. As alterações da Tarefa #4 aguardam revisão e commit. Apenas este diário foi atualizado nesta consulta.
+* Nenhuma tarefa em andamento. A próxima é a #5, Sistema do Isqueiro.
+
+### [2026-12-04] — Aceite da Tarefa #5 (Codex CLI)
+
+* Criados `scripts/player/lighter.gd` e seu UID. Atualizados `scenes/player/lighter.tscn` e `scripts/player/player.gd` para oscilar a energia enquanto aceso, expor `is_lit` e emitir um sinal local para o áudio. Removidos o bloco central e sua colisão em `scenes/core/main.tscn`. Atualizados arquitetura, roteiro e diário.
+* Teste gráfico na Godot 4.6.1 (Forward+/D3D12), com a sala escurecida durante o teste. Dois toques na tecla física T alternaram modelo e luz imediatamente, com um sinal por toque. A energia variou entre 2,20 e 2,75 nas amostras, com alcance de 4 m. A leitura dos pixels do piso confirmou a iluminação. Teste encerrado com código 0 e console gráfico sem erros. Na importação headless, o sandbox registrou as restrições conhecidas de certificados e gravação das preferências do editor.
+* Sem bloqueios. As tarefas #4 e #5 aguardam o commit conjunto pelo usuário. Próxima tarefa da fila — #6, blocagem da Ala Norte no Presente.
+
+### [2026-12-04] — Aceite da Tarefa #5.1 (Codex CLI)
+
+* Alterados `scripts/player/lighter.gd`, `scripts/player/player.gd` e `scenes/player/lighter.tscn`. O jogador risca o isqueiro com T; o gesto mostra uma faísca. Cada tentativa tem chance crescente e a terceira sempre acende. A chama pode apagar após movimento acumulado. GDD, arquitetura e roteiro registram o comportamento e os parâmetros iniciais.
+* Teste automatizado da cena principal na Godot 4.6.1 em headless e Forward+/D3D12. Probabilidades controladas reproduziram acerto na primeira, segunda e terceira tentativas, bloqueio de toques sobrepostos, gesto e faísca, proteção inicial, pausa do contador em repouso, perda ao andar, ciclo de reacendimento e extinção manual. Ambos passaram; o console gráfico saiu sem erros, e o headless registrou a restrição de certificados já conhecida.
+* As probabilidades podem ser refinadas durante o playtest da Ala Norte. Sem bloqueios; próxima tarefa #6. O commit conjunto das tarefas #4, #5 e #5.1 fica com o usuário.
+
+### [2026-12-04] — Ajuste da chama e aceite da Tarefa #5.2 (Codex CLI)
+
+* Atualizados `scripts/player/player.gd` e `scripts/player/lighter.gd`. Cada verificação usa o modo de movimento atual: 15% agachado, 30% andando e 60% correndo. Mantidos os intervalos da #5.1.
+* Em `scripts/interactables/door_interactable.gd`, o painel atravessa o jogador durante a abertura e só recupera a colisão quando o giro termina e sua posição final fica livre. Atualizados GDD, arquitetura, roteiro e diário.
+* Teste na cena principal em Godot 4.6.1 headless/Jolt: conferidos os três valores padrão e a seleção por movimento com probabilidades controladas. Abrir por dentro preservou a posição do jogador no arco e no destino da folha. Verificados o bloqueio físico com a porta aberta e fechada e a proteção da soleira. Teste final com saída 0, sem erros de script. Persiste o erro ambiental de certificados do sandbox.
+* Sem bloqueios. Próxima tarefa da fila: #6, blocagem da Ala Norte no Presente.
+
+### [2026-12-04] — Fechamento da porta e ajuste de probabilidades
+
+* Em `scripts/interactables/door_interactable.gd`, aplicada ao fechamento a mesma suspensão de colisão durante o giro. A soleira deve estar livre para iniciar o fechamento. Se o jogador entrar durante o giro, a folha espera o espaço ficar livre antes de recuperar a colisão.
+* Em `scripts/player/lighter.gd`, somados 20 pontos percentuais à chance de apagar por verificação: 35% agachado, 50% andando e 80% correndo. Atualizados GDD, arquitetura e roteiro.
+* Teste da cena principal na Godot 4.6.1 headless/Jolt confirmou os três valores, seleção por movimento, ausência de empurrão nos dois sentidos e colisão após desocupar a posição final. Saída 0; apenas a restrição ambiental de certificados já registrada. Sem bloqueios. Próxima tarefa: #6, blocagem da Ala Norte.
