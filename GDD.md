@@ -13,12 +13,13 @@
 ## 3. Premissa e Abertura
 * **Protagonista:** Uma jovem que vai até um hospital psiquiátrico isolado visitar seu pai internado.
 * **Incidente Inicial:** Durante a visita, um alarme geral dispara e o caos toma conta do prédio. A porta do quarto do pai é arrebentada de fora para dentro, atingindo a protagonista e deixando-a desacordada.
-* **Início Jogável (Cutscene Interativa):** A tela abre no escuro com som abafado de alarme. A câmera está caída no chão sob a porta derrubada. O jogador segura `[E]` para empurrar a porta, levanta-se e assume o controle livre em primeira pessoa (WASD + Mouse). O pai desapareceu.
+* **Início Jogável (Cutscene Interativa / QTE Único):** A tela abre no escuro com som abafado de alarme. A câmera está caída no chão sob a porta derrubada. O jogador segura `[F]` para empurrar a porta, levanta-se e assume o controle livre em primeira pessoa (WASD + Mouse). O pai desapareceu. Trata-se de uma sequência narrativa única de abertura, e não de uma mecânica recorrente do jogo.
 
 ## 4. Loop Principal de Gameplay
-1. **Exploração no Presente (Tensão):** Navegar pelos corredores escuros usando movimentação livre (`WASD`), agachamento (`Ctrl` ou `C`) para reduzir ruído/vibração e um **isqueiro** como fonte de luz curta e instável.
+1. **Exploração no Presente (Tensão):** Navegar pelos corredores escuros usando movimentação livre (`WASD`, corrida `Shift`, agachamento `C` para reduzir ruído/vibração), uma fonte de luz portátil (**isqueiro** no MVP / lanterna) e **esconderijos espalhados pelo mapa** (armários e sob mesas).
 2. **Safe Rooms (Salas Seguras):** Salas trancadas espalhadas pelo hospital onde o monstro não entra. Contêm uma **Mesa de Investigação**.
-3. **Viagem ao Passado (Investigação):** Ao reunir e conectar documentos, fotos e objetos na Mesa de Investigação da Safe Room, a protagonista é transportada para uma versão do **passado** daquela mesma ala do hospital.
+3. **Inventário Simples e Itens Configuráveis:** O jogador carrega um inventário simples com pistas e itens de investigação compartilhados entre **Presente** e **Passado**. Futuros itens defensivos terão sua lógica e uso definidos na configuração do próprio item, sem acoplar mecânicas de combate ao personagem jogável.
+4. **Viagem ao Passado (Investigação):** Ao reunir e conectar documentos, fotos e objetos na Mesa de Investigação da Safe Room, a protagonista é transportada para uma versão do **passado** daquela mesma ala do hospital.
    * No passado não há perseguição física.
    * O jogador explora o ambiente intacto, lê registros médicos, resolve puzzles de lógica e descobre o que aconteceu com os pacientes e com seu pai.
    * Resolver o mistério do passado desbloqueia caminhos, senhas ou chaves para avançar no presente.
@@ -35,4 +36,4 @@
 
 ## 6. Escopo do MVP (Primeira Versão Jogável)
 * **Mapa:** 1 corredor principal + Quarto do Pai + 1 Safe Room (versão Presente e versão Passado).
-* **Sistemas Básicos:** Controlador FPS (andar, correr, agachar, balanço de câmera), sistema de isqueiro, leitura de documentos, transição Presente/Passado e IA do Estágio 1 do monstro (patrulha + detecção por vibração).
+* **Sistemas Básicos:** Controlador FPS (andar, correr, agachar, balanço de câmera), sistema de isqueiro/luz portátil, leitura de documentos e inventário simples (Presente/Passado), transição Presente/Passado e IA do Estágio 1 do monstro (patrulha + detecção por vibração). A cutscene interativa única de abertura entra na etapa final do MVP (após a base jogável pronta); esconderijos ativos e itens defensivos entram na expansão pós-MVP.

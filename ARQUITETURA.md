@@ -40,13 +40,15 @@ res://
 │   │       └── wing_north_past.tscn
 │   ├── interactables/
 │   │   ├── door.tscn
-│   │   ├── fallen_door_intro.tscn
+│   │   ├── fallen_door_intro.tscn      # cutscene única (Fase 5)
 │   │   ├── document_pickup.tscn
 │   │   ├── investigation_table.tscn
-│   │   └── safe_room_zone.tscn
+│   │   ├── safe_room_zone.tscn
+│   │   └── hiding_spot.tscn            # esconderijos no mapa (pós-MVP)
 │   └── ui/
 │       ├── hud.tscn
 │       ├── document_viewer.tscn
+│       ├── inventory_ui.tscn
 │       ├── investigation_ui.tscn
 │       ├── timeline_transition.tscn
 │       ├── game_over_screen.tscn
@@ -83,6 +85,7 @@ res://
 │   └── resources/
 │       ├── stimulus_event.gd
 │       ├── document_data.gd
+│       ├── item_data.gd
 │       └── monster_stage_config.gd
 ├── resources/
 │   ├── documents/
@@ -110,13 +113,15 @@ res://
      * `flags: Dictionary` (ex.: portas destrancadas, puzzles resolvidos, intros concluídas);
      * `discovered_documents: Array[String]` (IDs de documentos lidos/coletados);
      * `unlocked_clues: Array[String]` (pistas conectadas para liberar viagem ao Passado);
+     * `inventory_items: Array[String]` (itens de investigação/equipamentos compartilhados entre Presente e Passado — previsto para a fase de inventário);
      * `current_monster_stage: int` (1 = Larval, 2 = Assimilado, 3 = Pesadelo).
-   * Métodos principais: `set_flag(key: String, value: Variant) -> void`, `has_flag(key: String) -> bool`, `add_document(doc_id: String) -> void`, `reset_state() -> void`.
+   * Métodos principais: `set_flag(key: String, value: Variant) -> void`, `has_flag(key: String) -> bool`, `add_document(doc_id: String) -> void`, `add_item(item_id: String) -> void` / `has_item(item_id: String) -> bool` (a adicionar na fase de inventário), `reset_state() -> void`.
+   * `has_flag` consulta a presença da chave. O valor causal fica em `flags[key]`. Documentos usam IDs únicos. `DocumentData` expõe `doc_id`, `title` e `body`.
 
 2. **`EventBus` (`res://autoload/event_bus.gd`)**
    * Sinais de desacoplamento entre mundo, jogador e UI:
      * `interaction_prompt_changed(prompt_text: String, visible: bool)`
-     * `hold_interaction_progress(progress: float, visible: bool)`
+     * `hold_interaction_progress(progress: float, visible: bool)` *(reservado exclusivamente para a cutscene interativa única da abertura; não usado por interativos comuns)*
      * `document_opened(doc_data: DocumentData)`
      * `document_closed()`
      * `safe_room_entered(player_node: Node3D)`
@@ -142,10 +147,16 @@ res://
      * `timeline_changed(new_timeline: Timeline)`
      * `timeline_transition_finished(new_timeline: Timeline)`
    * Método: `request_timeline_switch(target: Timeline) -> void`
+   * Ao receber o sinal de início, o controlador e a UI guardam o `transition_id` daquele pedido. O controlador chama `confirm_timeline_switch(request_id)` após ativar a ala, e a UI chama `finish_transition(request_id)` ao concluir o fade. O manager ignora confirmações antigas e etapas fora de ordem.
+   * Ao receber `EventBus.game_restart_requested`, o manager invalida o ID, restaura o Presente e reinicia o estado causal antes da recarga da ala. Callbacks de cena pendentes devem verificar o ID antes de alterar nós.
 
 ---
 
 ## 4. Lista de Cenas Principais e Hierarquia
+
+Para o teste de controles, main.tscn contém sala, bloco central, jogador, porta por proximidade e menu de pausa. A porta emite prompt_changed para o aviso na UI. A hierarquia de produção abaixo será integrada nas etapas do MVP.
+
+O menu de pausa carrega as preferências locais de `user://controls.cfg` e as salva ao sair das configurações. A cena principal conecta o sinal tipado `control_settings_changed` ao jogador para aplicar o multiplicador de sensibilidade e o modo de agachamento.
 
 * **`main.tscn` (`scenes/core/main.tscn`):**
   * Nó raiz do jogo. Instancia o controlador da ala (`wing_north_controller.tscn`), o jogador (`player.tscn`), o monstro (`monster_devourer.tscn`) e a camada de UI (`CanvasLayer` contendo `hud.tscn`, `document_viewer.tscn`, `investigation_ui.tscn`, `timeline_transition.tscn`, `game_over_screen.tscn`, `pause_menu.tscn`).
@@ -160,12 +171,18 @@ res://
   * **Presente:** Quarto do Pai (com `fallen_door_intro.tscn`), Corredor Principal escuro/degradado, Safe Room trancável (`safe_room_zone.tscn` + `investigation_table.tscn`) e portas com bloqueio causal.
   * **Passado:** Mesma planta intacta, tons sépia/âmbar, registros médicos (`document_pickup.tscn`) e puzzle lógico que atualiza flags em `GameState`.
 * **Interativos (`scenes/interactables/`):**
-  * `interactable.gd` (classe base ou componente com `prompt_text`, `hold_duration`, `interact(actor: Node3D)`).
-  * `fallen_door_intro.tscn`: porta derrubada inicial que exige segurar `[E]` para empurrar e liberar o controle FPS.
+  * `interactable.gd` (classe base ou componente simples com `prompt_text` e `interact(actor: Node3D)`, usando **toque único `[F]`** como padrão do jogo).
+  * `fallen_door_intro.tscn`: **cutscene interativa / QTE único** isolado da abertura (implementado na Fase 5 após a base jogável pronta); não representa uma mecânica geral de *hold* no resto do jogo.
   * `door.tscn`: porta padrão com estados `OPEN`, `CLOSED`, `LOCKED`, verificando flags em `GameState`.
   * `document_pickup.tscn`: lê `DocumentData` (`.tres`) e dispara `EventBus.document_opened`.
   * `investigation_table.tscn`: na Safe Room; abre `investigation_ui.tscn` ou dispara `TimelineManager.request_timeline_switch(...)`.
   * `safe_room_zone.tscn`: `Area3D` que marca jogadores protegidos e bloqueia entrada/perseguição do monstro.
+  * `hiding_spot.tscn` *(pós-MVP)*: esconderijos no mapa (armários e sob mesas) independentes da movimentação base do jogador.
+
+### 4.1. Inventário, Itens Configuráveis e Esconderijos
+* **Inventário Simples (`inventory_ui.tscn` + `ItemData`):** Armazena pistas e itens de investigação compartilhados entre Presente e Passado.
+* **Comportamento no Item (não no Player):** Futuros itens defensivos ou utilitários terão seu efeito, uso e consumo definidos na configuração do próprio item (`ItemData`/cena do item), mantendo `player.gd` enxuto e focado apenas em movimentação, postura, interação `[F]` e luz portátil (`lighter.tscn` / lanterna).
+* **Esconderijos no Mapa:** Implementados como objetos de cenário (`hiding_spot.tscn`) que sinalizam estado protegido ao jogador/sensores, sem complicar o controlador FPS.
 
 ---
 

@@ -1,0 +1,209 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/door.tscn" id="Door"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="Pause"]
+
+[sub_resource type="Environment" id="Room"]
+background_mode = 1
+background_color = Color(0.16, 0.22, 0.25, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.70, 0.78, 0.82, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="StandardMaterial3D" id="FloorMat"]
+albedo_color = Color(0.22, 0.28, 0.29, 1)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(16, 0.4, 18)
+material = SubResource("FloorMat")
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(16, 0.4, 18)
+
+[sub_resource type="StandardMaterial3D" id="BlockMat"]
+albedo_color = Color(0.48, 0.58, 0.57, 1)
+
+[sub_resource type="BoxMesh" id="BlockMesh"]
+size = Vector3(2.2, 1.6, 2.2)
+material = SubResource("BlockMat")
+
+[sub_resource type="BoxShape3D" id="BlockShape"]
+size = Vector3(2.2, 1.6, 2.2)
+
+[sub_resource type="BoxMesh" id="LowCeilingMesh"]
+size = Vector3(4, 0.3, 3)
+material = SubResource("BlockMat")
+
+[sub_resource type="BoxShape3D" id="LowCeilingShape"]
+size = Vector3(4, 0.3, 3)
+
+[sub_resource type="StandardMaterial3D" id="NorthMat"]
+albedo_color = Color(0.28, 0.36, 0.37, 1)
+
+[sub_resource type="BoxMesh" id="NorthMesh"]
+size = Vector3(16, 3, 0.35)
+material = SubResource("NorthMat")
+
+[sub_resource type="BoxShape3D" id="NorthShape"]
+size = Vector3(16, 3, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="SouthMat"]
+albedo_color = Color(0.28, 0.36, 0.37, 1)
+
+[sub_resource type="BoxMesh" id="SouthMesh"]
+size = Vector3(16, 3, 0.35)
+material = SubResource("SouthMat")
+
+[sub_resource type="BoxShape3D" id="SouthShape"]
+size = Vector3(16, 3, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="WestMat"]
+albedo_color = Color(0.28, 0.36, 0.37, 1)
+
+[sub_resource type="BoxMesh" id="WestMesh"]
+size = Vector3(0.35, 3, 18)
+material = SubResource("WestMat")
+
+[sub_resource type="BoxShape3D" id="WestShape"]
+size = Vector3(0.35, 3, 18)
+
+[sub_resource type="StandardMaterial3D" id="EastMat"]
+albedo_color = Color(0.28, 0.36, 0.37, 1)
+
+[sub_resource type="BoxMesh" id="EastMesh"]
+size = Vector3(0.35, 3, 18)
+material = SubResource("EastMat")
+
+[sub_resource type="BoxShape3D" id="EastShape"]
+size = Vector3(0.35, 3, 18)
+
+[sub_resource type="StandardMaterial3D" id="LeftMat"]
+albedo_color = Color(0.34, 0.42, 0.43, 1)
+
+[sub_resource type="BoxMesh" id="LeftMesh"]
+size = Vector3(1.8, 2.4, 0.32)
+material = SubResource("LeftMat")
+
+[sub_resource type="BoxShape3D" id="LeftShape"]
+size = Vector3(1.8, 2.4, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="RightMat"]
+albedo_color = Color(0.34, 0.42, 0.43, 1)
+
+[sub_resource type="BoxMesh" id="RightMesh"]
+size = Vector3(1.8, 2.4, 0.32)
+material = SubResource("RightMat")
+
+[sub_resource type="BoxShape3D" id="RightShape"]
+size = Vector3(1.8, 2.4, 0.32)
+
+[node name="Main" type="Node3D" groups=["world"]]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Room")
+
+[node name="Daylight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -28, 0)
+light_energy = 0.95
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("FloorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Block" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.8, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Block"]
+mesh = SubResource("BlockMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Block"]
+shape = SubResource("BlockShape")
+
+[node name="LowCeiling" type="StaticBody3D" parent="."]
+position = Vector3(-6, 1.45, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="LowCeiling"]
+mesh = SubResource("LowCeilingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LowCeiling"]
+shape = SubResource("LowCeilingShape")
+
+[node name="North" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.5, -9)
+
+[node name="Mesh" type="MeshInstance3D" parent="North"]
+mesh = SubResource("NorthMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="North"]
+shape = SubResource("NorthShape")
+
+[node name="South" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.5, 9)
+
+[node name="Mesh" type="MeshInstance3D" parent="South"]
+mesh = SubResource("SouthMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="South"]
+shape = SubResource("SouthShape")
+
+[node name="West" type="StaticBody3D" parent="."]
+position = Vector3(-8, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="West"]
+mesh = SubResource("WestMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="West"]
+shape = SubResource("WestShape")
+
+[node name="East" type="StaticBody3D" parent="."]
+position = Vector3(8, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="East"]
+mesh = SubResource("EastMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="East"]
+shape = SubResource("EastShape")
+
+[node name="Left" type="StaticBody3D" parent="."]
+position = Vector3(1.2, 1.2, -2.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Left"]
+mesh = SubResource("LeftMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left"]
+shape = SubResource("LeftShape")
+
+[node name="Right" type="StaticBody3D" parent="."]
+position = Vector3(5, 1.2, -2.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="Right"]
+mesh = SubResource("RightMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right"]
+shape = SubResource("RightShape")
+
+[node name="Door" parent="." instance=ExtResource("Door")]
+position = Vector3(3.1, 0, -2.8)
+
+[node name="Player" parent="." groups=["players"] instance=ExtResource("Player")]
+position = Vector3(0, 0.04, 5.2)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Prompt" type="Label" parent="UI"]
+anchor_right = 1.0
+anchor_top = 0.7
+anchor_bottom = 0.7
+horizontal_alignment = 1
+theme_override_constants/outline_size = 5
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("Pause")]
+
+[connection signal="prompt_changed" from="Door" to="UI/Prompt" method="set_text"]
+[connection signal="control_settings_changed" from="UI/PauseMenu" to="Player" method="apply_control_settings"]
