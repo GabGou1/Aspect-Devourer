@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/door_interactable.gd" id="DoorScript"]
+
+[sub_resource type="StandardMaterial3D" id="TrimMat"]
+albedo_color = Color(0.46, 0.35, 0.25, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="DoorMat"]
+albedo_color = Color(0.56, 0.4, 0.26, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="HandleMat"]
+albedo_color = Color(0.24, 0.26, 0.28, 1)
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="DoorJambMesh"]
+material = SubResource("TrimMat")
+size = Vector3(0.045, 2.15, 0.2)
+
+[sub_resource type="BoxShape3D" id="DoorJambShape"]
+size = Vector3(0.045, 2.15, 0.2)
+
+[sub_resource type="BoxMesh" id="DoorLintelMesh"]
+material = SubResource("TrimMat")
+size = Vector3(1.04, 0.045, 0.2)
+
+[sub_resource type="BoxMesh" id="DoorSideStopMesh"]
+material = SubResource("TrimMat")
+size = Vector3(0.02, 2.11, 0.04)
+
+[sub_resource type="BoxMesh" id="DoorTopStopMesh"]
+material = SubResource("TrimMat")
+size = Vector3(0.96, 0.02, 0.04)
+
+[sub_resource type="BoxMesh" id="DoorPanelMesh"]
+material = SubResource("DoorMat")
+size = Vector3(0.956, 2.108, 0.05)
+
+[sub_resource type="BoxShape3D" id="DoorPanelShape"]
+size = Vector3(0.956, 2.108, 0.05)
+
+[sub_resource type="BoxMesh" id="DoorHandleMesh"]
+material = SubResource("HandleMat")
+size = Vector3(0.12, 0.04, 0.16)
+
+[node name="HospitalDoor" type="Node3D"]
+script = ExtResource("DoorScript")
+open_angle_degrees = 90.0
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="LeftJamb" type="StaticBody3D" parent="Frame"]
+position = Vector3(-0.4975, 1.075, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Frame/LeftJamb"]
+mesh = SubResource("DoorJambMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Frame/LeftJamb"]
+shape = SubResource("DoorJambShape")
+
+[node name="RightJamb" type="StaticBody3D" parent="Frame"]
+position = Vector3(0.4975, 1.075, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Frame/RightJamb"]
+mesh = SubResource("DoorJambMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Frame/RightJamb"]
+shape = SubResource("DoorJambShape")
+
+[node name="TopTrim" type="MeshInstance3D" parent="Frame"]
+position = Vector3(0, 2.1275, 0)
+mesh = SubResource("DoorLintelMesh")
+
+[node name="LeftStop" type="MeshInstance3D" parent="Frame"]
+position = Vector3(-0.47, 1.055, 0.005)
+mesh = SubResource("DoorSideStopMesh")
+
+[node name="RightStop" type="MeshInstance3D" parent="Frame"]
+position = Vector3(0.47, 1.055, 0.005)
+mesh = SubResource("DoorSideStopMesh")
+
+[node name="TopStop" type="MeshInstance3D" parent="Frame"]
+position = Vector3(0, 2.1, 0.005)
+mesh = SubResource("DoorTopStopMesh")
+
+[node name="Hinge" type="AnimatableBody3D" parent="."]
+position = Vector3(-0.475, 0, -0.04)
+collision_layer = 5
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Mesh" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.478, 1.054, 0)
+mesh = SubResource("DoorPanelMesh")
+
+[node name="Handle" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.84, 1, 0)
+mesh = SubResource("DoorHandleMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge"]
+position = Vector3(0.478, 1.054, 0)
+shape = SubResource("DoorPanelShape")

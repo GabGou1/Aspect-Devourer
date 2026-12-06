@@ -47,15 +47,15 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 - **Critério de Teste / Aceite:** O protótipo inicial alterna a iluminação curta e oscilante em ambiente escuro com `T`. A tarefa #5.1 detalha a ignição usada na versão jogável.
 
 ### Tarefa #5.1 — Tentativas de ignição e perda da chama
-- [x] Animar o gesto e a faísca a cada novo toque em `T`. Chances de acender por tentativa: 35%, 75% e 100%.
-- [x] Ao acender, proteger a chama por 30 s de movimento e depois verificar a chama a cada 15 s adicionais de movimento. A chance de apagar depende da postura no instante da verificação: 35% agachado, 50% andando e 80% correndo. Expor os ajustes no Inspetor.
-- **Critério de teste e aceite:** Verificar sucesso na primeira e segunda tentativas e ignição garantida após duas falhas. Toques durante o gesto não acumulam tentativas. Parar suspende o contador. Andar pode apagar a chama, e apagar manualmente ou por movimento reinicia a sequência.
+- [x] Animar o gesto e a faísca a cada novo toque em `T`. Chances de acender por tentativa: 30%, 70% e 100%.
+- [x] Ao acender, fazer a primeira verificação aos 45 s de jogo. Se a chama continuar acesa, repetir a cada 10 s. A chance de apagar depende da postura no instante da verificação: 15% parado, 35% andando agachado, 50% andando e 80% correndo. Expor os ajustes no Inspetor.
+- **Critério de teste e aceite:** Verificar sucesso na primeira e segunda tentativas e ignição garantida após duas falhas. Toques durante o gesto não acumulam tentativas. Verificar que o contador avança também em repouso. Apagar manualmente ou por sorteio reinicia a sequência.
 
 ---
 
 ### Tarefa #5.2 — Colisão da porta ao abrir e fechar
 
-- [x] Permitir que o painel atravesse o jogador enquanto abre ou fecha. Restaurar a colisão na posição final assim que o espaço do painel estiver livre.
+- [x] Permitir que o painel atravesse o jogador enquanto abre ou fecha. Manter a folha detectável pelo raio durante o giro e o desbloqueio por flag. Restaurar a colisão física na posição final assim que o espaço do painel estiver livre.
 - **Critério de aceite:** Abrir a porta por dentro com o jogador no arco de abertura e verificar que ele mantém a posição. Repetir ocupando a posição final do painel, sair e confirmar que a porta aberta bloqueia a passagem através da folha e que a soleira ocupada impede iniciar o fechamento. Com o fechamento já iniciado, entrar no arco e na posição final, verificar ausência de empurrão e confirmar a colisão da folha fechada após sair.
 
 ---

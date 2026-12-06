@@ -4,15 +4,16 @@ extends Node3D
 signal lit_changed(is_lit: bool)
 signal struck
 
-enum MovementMode { CROUCH, WALK, SPRINT }
+enum MovementMode { CROUCH, WALK, SPRINT, IDLE }
 
 @export_range(0.0, 1.0) var first_strike_chance: float = 0.30
 @export_range(0.0, 1.0) var second_strike_chance: float = 0.70
+@export_range(0.0, 1.0) var idle_extinguish_chance: float = 0.15
 @export_range(0.0, 1.0) var crouch_extinguish_chance: float = 0.35
 @export_range(0.0, 1.0) var walk_extinguish_chance: float = 0.50
 @export_range(0.0, 1.0) var sprint_extinguish_chance: float = 0.80
-@export_range(1.0, 120.0) var safe_movement_seconds: float = 30.0
-@export_range(1.0, 120.0) var check_interval_seconds: float = 15.0
+@export_range(1.0, 120.0) var initial_protection_seconds: float = 45.0
+@export_range(1.0, 120.0) var check_interval_seconds: float = 10.0
 
 @onready var _glow: OmniLight3D = $Glow
 @onready var _flame: MeshInstance3D = $Flame
@@ -59,14 +60,16 @@ func _finish_strike() -> void:
 	if _attempt >= 3 or randf() < chance or chance >= 1.0:
 		_set_lit(true)
 
-func advance_movement(seconds: float, mode: MovementMode) -> void:
+func advance_time(seconds: float, mode: MovementMode) -> void:
 	if not is_lit:
 		return
 	_seconds_until_check -= seconds
 	if _seconds_until_check <= 0.0:
 		_seconds_until_check += check_interval_seconds
 		var chance: float = walk_extinguish_chance
-		if mode == MovementMode.CROUCH:
+		if mode == MovementMode.IDLE:
+			chance = idle_extinguish_chance
+		elif mode == MovementMode.CROUCH:
 			chance = crouch_extinguish_chance
 		elif mode == MovementMode.SPRINT:
 			chance = sprint_extinguish_chance
@@ -75,7 +78,7 @@ func advance_movement(seconds: float, mode: MovementMode) -> void:
 
 func _set_lit(lit: bool) -> void:
 	_attempt = 0
-	_seconds_until_check = safe_movement_seconds + check_interval_seconds
+	_seconds_until_check = initial_protection_seconds
 	_flame.visible = lit
 	_glow.visible = lit
 	set_process(lit)

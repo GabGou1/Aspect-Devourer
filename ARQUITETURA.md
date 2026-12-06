@@ -35,11 +35,18 @@ res://
 │   │   └── monster_devourer.tscn
 │   ├── levels/
 │   │   └── wing_north/
+│   │       ├── father_room_intact.tscn
+│   │       ├── patient_rooms_empty_intact.tscn
+│   │       ├── safe_room_intact.tscn
+│   │       ├── corridors_intact.tscn
+│   │       ├── opening_sunset.tscn     # céu, luz ambiente e sol compartilhados pela abertura
+│   │       ├── wing_north_intact_review.tscn # cena jogável única reunindo as peças intactas
 │   │       ├── wing_north_controller.tscn
 │   │       ├── wing_north_present.tscn
 │   │       └── wing_north_past.tscn
 │   ├── interactables/
 │   │   ├── door.tscn
+│   │   ├── hospital_door.tscn
 │   │   ├── fallen_door_intro.tscn      # cutscene única (Fase 5)
 │   │   ├── document_pickup.tscn
 │   │   ├── investigation_table.tscn
@@ -56,6 +63,8 @@ res://
 ├── scripts/
 │   ├── core/
 │   ├── player/
+│   │   ├── player.gd
+│   │   └── lighter.gd
 │   ├── monster/
 │   │   ├── monster_devourer.gd
 │   │   ├── monster_state_machine.gd
@@ -78,6 +87,7 @@ res://
 │   ├── interactables/
 │   │   ├── interactable.gd
 │   │   ├── door_interactable.gd
+│   │   ├── light_switch_interactable.gd
 │   │   ├── fallen_door_intro.gd
 │   │   ├── document_pickup.gd
 │   │   └── investigation_table.gd
@@ -95,11 +105,13 @@ res://
 │   ├── environments/
 │   └── puzzles/
 ├── shaders/
+│   ├── north_coast_backdrop.gdshader   # horizonte cenográfico pela janela norte da ala intacta
 │   ├── noir_world.gdshader
 │   └── timeline_transition.gdshader
 └── assets/
     ├── textures/
     ├── models/
+    │   └── hanging_lab_coat.glb       # jaleco estático compartilhado pelas araras da Safe Room
     ├── audio/
     │   ├── sfx/
     │   └── ambience/
@@ -123,7 +135,7 @@ res://
 2. **`EventBus` (`res://autoload/event_bus.gd`)**
    * Sinais de desacoplamento entre mundo, jogador e UI:
      * `interaction_prompt_changed(prompt_text: String, visible: bool)`
-     * `hold_interaction_progress(progress: float, visible: bool)` *(reservado exclusivamente para a cutscene interativa única da abertura; não usado por interativos comuns)*
+     * `hold_interaction_progress(progress: float, visible: bool)` *(usado pela barra de progresso da HUD em ações de segurar `[F]` como trancar/destrancar portas manuais da Safe Room e a cutscene única da abertura)*
      * `document_opened(doc_data: DocumentData)`
      * `document_closed()`
      * `safe_room_entered(player_node: Node3D)`
@@ -156,22 +168,22 @@ res://
 
 ## 4. Lista de Cenas Principais e Hierarquia
 
-Na cena de testes atual, `main.tscn` contém sala, teto baixo, jogador com `InteractionRay` (`RayCast3D`), porta destrancada (`Door`), porta trancada por flag (`LockedDoor`), `HUD` conectada ao `EventBus.interaction_prompt_changed` e menu de pausa. O painel da porta suspende sua colisão durante a abertura e o fechamento e recupera a solidez quando termina o giro e o volume final está livre de corpos da máscara de ocupação. A hierarquia de produção completa abaixo será integrada nas próximas etapas do MVP.
+Na cena de testes atual, `main.tscn` contém sala, teto baixo, jogador com `InteractionRay` (`RayCast3D`), porta destrancada (`Door`), porta trancada por flag (`LockedDoor`), `HUD` conectada ao `EventBus.interaction_prompt_changed` e menu de pausa. O painel da porta mantém a camada 3 de interação ativa e suspende a camada 1 de bloqueio físico durante a abertura e o fechamento e recupera a solidez quando termina o giro e o volume final está livre de corpos da máscara de ocupação. O raio consulta as camadas 1 e 3 para respeitar paredes e detectar a folha mesmo quando a câmera está dentro dela. A hierarquia de produção completa abaixo será integrada nas próximas etapas do MVP.
 
 O menu de pausa carrega as preferências locais de `user://controls.cfg` e as salva ao sair das configurações. A cena principal conecta o sinal tipado `control_settings_changed` ao jogador para aplicar o multiplicador de sensibilidade e o modo de agachamento.
 
 * **`main.tscn` (`scenes/core/main.tscn`):**
   * Nó raiz do jogo. Instancia o controlador da ala (`wing_north_controller.tscn`), o jogador (`player.tscn`), o monstro (`monster_devourer.tscn`) e a camada de UI (`CanvasLayer` contendo `hud.tscn`, `document_viewer.tscn`, `investigation_ui.tscn`, `timeline_transition.tscn`, `game_over_screen.tscn`, `pause_menu.tscn`).
 * **`player.tscn` (`scenes/player/player.tscn`):**
-  * `CharacterBody3D` com `CollisionShape3D` dinâmica (em pé vs agachado), `Head` (`Node3D` para altura e *head-bob*), `Camera3D`, `InteractionRay` (`RayCast3D`), `Lighter` (`lighter.tscn` com `OmniLight3D` curta + flicker) e módulos de movimento, postura e emissão de vibração (`VibrationEmitter`). O jogador expõe `is_lit: bool` para consulta. O componente `Lighter` controla as tentativas e emite os sinais locais `struck` ao riscar e `lit_changed(is_lit: bool)` quando a chama muda de estado. O jogador chama `advance_movement(delta, mode)` durante a locomoção efetiva no chão. As probabilidades e os intervalos ficam no Inspetor do isqueiro.
+  * `CharacterBody3D` com `CollisionShape3D` dinâmica (em pé vs agachado), `Head` (`Node3D` para altura e *head-bob*), `Camera3D`, `InteractionRay` (`RayCast3D`), `Lighter` (`lighter.tscn` com `OmniLight3D` curta + flicker) e módulos de movimento, postura e emissão de vibração (`VibrationEmitter`). O jogador expõe `is_lit: bool` para consulta. O componente `Lighter` controla as tentativas e emite os sinais locais `struck` ao riscar e `lit_changed(is_lit: bool)` quando a chama muda de estado. O jogador chama `advance_time(delta, mode)` a cada passo de física, inclusive em repouso. As probabilidades e os intervalos ficam no Inspetor do isqueiro.
 * **`monster_devourer.tscn` (`scenes/monster/monster_devourer.tscn`):**
   * `CharacterBody3D` com `NavigationAgent3D`, malha 3D realista (com material PBR orgânico), `AudioStreamPlayer3D` (passos/respiração), `PerceptionSystem` e `MonsterStateMachine`.
 * **`wing_north_controller.tscn` (`scenes/levels/wing_north/wing_north_controller.tscn`):**
   * Gerencia a troca de sub-árvores entre `wing_north_present.tscn` e `wing_north_past.tscn`, `WorldEnvironment` dinâmico, `NavigationRegion3D` e waypoints de patrulha.
 * **`wing_north_present.tscn` e `wing_north_past.tscn`:**
-  * Compartilham exatamente as mesmas coordenadas espaciais (`0, 0, 0`) para que o jogador permaneça alinhado ao trocar de época.
-  * **Presente:** Quarto do Pai (com `fallen_door_intro.tscn`), Corredor Principal escuro/degradado, Safe Room trancável (`safe_room_zone.tscn` + `investigation_table.tscn`) e portas com bloqueio causal.
-  * **Passado:** Mesma planta intacta, tons sépia/âmbar, registros médicos (`document_pickup.tscn`) e puzzle lógico que atualiza flags em `GameState`.
+  * Compartilham exatamente as mesmas coordenadas espaciais (`0, 0, 0`) a partir da planta intacta do 1º andar (usada tanto na abertura ao pôr do sol quanto no Passado) para que o jogador permaneça alinhado ao trocar de época.
+  * **Presente:** Entrada do Quarto do Pai bloqueada pelos escombros do teto desabado (com `fallen_door_intro.tscn` na soleira), Corredor Principal e salão comum escuros/degradados, Safe Room de observação no canto superior esquerdo (`safe_room_zone.tscn` + `investigation_table.tscn` + vidro fumê unidirecional) e portas com bloqueio causal.
+  * **Passado:** Mesma planta intacta, tons sépia/âmbar (ou iluminação tranquila de pôr do sol na abertura), Quarto do Pai acessível, registros médicos (`document_pickup.tscn`) e puzzle lógico que atualiza flags em `GameState`.
 * **Interativos (`scenes/interactables/`):**
   * `interactable.gd` (classe base ou componente simples com `prompt_text` e `interact(actor: Node3D)`, usando **toque único `[F]`** como padrão do jogo).
   * `fallen_door_intro.tscn`: **cutscene interativa / QTE único** isolado da abertura (implementado na Fase 5 após a base jogável pronta); não representa uma mecânica geral de *hold* no resto do jogo.
@@ -215,9 +227,11 @@ A IA do monstro é dividida em **Percepção Modular** (`PerceptionSystem`) e **
 * **`Chase`:** Ativado quando o nível de alerta atinge o máximo ou por estímulo intenso contínuo (ex.: corrida próxima). Persegue a origem atualizada enquanto houver estímulo; se o alvo entrar em uma `SafeRoomZone` ou o rastro esfriar, muda para `Investigate` do último ponto válido fora da sala.
 * **`Attack`:** Ao alcançar distância de captura fora da Safe Room, trava o alvo e emite `EventBus.player_caught`.
 
-### 5.3. Proteção Absoluta da Safe Room
-* A malha de navegação (`NavigationRegion3D`) da Ala Norte **exclui a área interna da Safe Room** (ou utiliza `navigation_layers` distintas que o `NavigationAgent3D` do monstro não navega).
-* Adicionalmente, a `SafeRoomZone` (`Area3D`) marca o jogador como protegido (`is_in_safe_room = true`), impedindo que estímulos de dentro da sala iniciem `Chase` e garantindo bloqueio físico por colisão/porta.
+### 5.3. Proteção da Safe Room
+* A Safe Room da Ala Norte é a sala de observação dos funcionários no canto superior esquerdo (com vidro fumê unidirecional e armário interno para esconderijo).
+* No MVP base, a malha de navegação (`NavigationRegion3D`) exclui a área interna da Safe Room quando protegida e a `SafeRoomZone` (`Area3D`) registra os jogadores no interior via `EventBus` (`safe_room_entered` / `safe_room_exited`).
+* Regra de design confirmada para evolução com trava de porta e esconderijos: a proteção absoluta depende de o jogador **trancar a porta da Safe Room por dentro**; caso permaneça aberta ou destrancada, a criatura poderá invadir e o jogador deverá recorrer ao armário interno.
+* A porta consulta a posição do ator na zona da sala ao iniciar e durante o gesto de segurar F. Ao completar o gesto, a lingueta na face interna da folha gira 90° para indicar o estado da trava. Pelo corredor, o jogador pode operar a porta destrancada por toque.
 
 ---
 
