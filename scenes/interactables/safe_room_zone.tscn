@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/safe_room_zone.gd" id="SafeRoomZoneScript"]
+
+[sub_resource type="BoxShape3D" id="DefaultZoneShape"]
+resource_local_to_scene = true
+size = Vector3(4, 2.8, 4)
+
+[node name="SafeRoomZone" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("SafeRoomZoneScript")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("DefaultZoneShape")

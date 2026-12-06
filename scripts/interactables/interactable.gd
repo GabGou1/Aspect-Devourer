@@ -19,3 +19,12 @@ func interact(actor: Node3D) -> bool:
 		return false
 	interacted.emit(actor)
 	return true
+
+func supports_hold_interact(_actor: Node3D = null) -> bool:
+	return false
+
+func get_hold_duration(_actor: Node3D = null) -> float:
+	return 0.0
+
+func hold_interact(_actor: Node3D) -> bool:
+	return false

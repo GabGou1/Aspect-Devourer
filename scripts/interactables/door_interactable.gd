@@ -6,32 +6,44 @@ const PHYSICAL_LAYER: int = 1
 enum DoorState { CLOSED, OPEN, LOCKED }
 
 signal state_changed(new_state: DoorState)
+signal manual_lock_changed(is_locked: bool)
 signal locked_interaction_attempted(actor: Node3D)
 
 @export var initial_state: DoorState = DoorState.CLOSED
 @export var required_flag: String = ""
+@export var can_manual_lock: bool = false
+@export var manual_lock_zone: SafeRoomZone
+@export var lock_hold_duration: float = 0.65
 @export var open_prompt_text: String = "Abrir porta"
 @export var close_prompt_text: String = "Fechar porta"
+@export var lock_prompt_text: String = "Trancar"
+@export var unlock_prompt_text: String = "Destrancar porta"
 @export var locked_message: String = "Porta trancada"
-@export var blocked_message: String = "Afaste-se da passagem para fechar"
-@export var locked_feedback_duration: float = 1.8
+@export var manual_locked_message: String = "Porta trancada (Segure [F] para destrancar)"
+@export var locked_feedback_duration: float = 1.6
 @export var open_angle_degrees: float = 90.0
 @export var swing_duration: float = 0.25
 @export_flags_3d_physics var doorway_check_mask: int = 2
+@export var bolt_node_path: NodePath = NodePath("")
 
 @onready var _hinge: AnimatableBody3D = $Hinge
 @onready var _collider: CollisionShape3D = $Hinge/CollisionShape3D
 
 var state: DoorState = DoorState.CLOSED
+var _manually_locked: bool = false
 var _feedback_message: String = ""
 var _feedback_timer: float = 0.0
 var _motion_tween: Tween = null
-var _closed_collider_local_transform: Transform3D = Transform3D.IDENTITY
+var _bolt_node: Node3D = null
+var _bolt_tween: Tween
 
 func _ready() -> void:
-	_closed_collider_local_transform = Transform3D(Basis.IDENTITY, _hinge.position + _collider.position)
+	if not bolt_node_path.is_empty():
+		_bolt_node = get_node_or_null(bolt_node_path) as Node3D
 	state = initial_state
+	_manually_locked = can_manual_lock and required_flag.is_empty() and state == DoorState.LOCKED
 	refresh_lock_state(true)
+	_update_bolt_visual(true)
 
 func _physics_process(delta: float) -> void:
 	if not _hinge.get_collision_layer_value(PHYSICAL_LAYER) and (_motion_tween == null or not _motion_tween.is_running()):
@@ -48,7 +60,7 @@ func refresh_lock_state(instant: bool = false) -> void:
 			_apply_door_angle(true)
 		return
 	var unlocked: bool = _is_unlock_flag_satisfied()
-	if unlocked and state == DoorState.LOCKED:
+	if unlocked and state == DoorState.LOCKED and not _manually_locked:
 		state = DoorState.CLOSED
 		_feedback_timer = 0.0
 		_feedback_message = ""
@@ -57,36 +69,79 @@ func refresh_lock_state(instant: bool = false) -> void:
 		return
 	if not unlocked and state != DoorState.LOCKED:
 		state = DoorState.LOCKED
+		_manually_locked = false
 		_apply_door_angle(instant)
 		state_changed.emit(state)
 		return
 	if instant:
 		_apply_door_angle(true)
 
-func get_prompt_text(_actor: Node3D = null) -> String:
+func get_prompt_text(actor: Node3D = null) -> String:
 	if not interaction_enabled:
 		return ""
 	refresh_lock_state()
+	if is_manually_locked() and not supports_hold_interact(actor):
+		return locked_message
 	if _feedback_timer > 0.0 and not _feedback_message.is_empty():
 		return _feedback_message
+	if state == DoorState.LOCKED:
+		if _manually_locked and can_manual_lock:
+			return "Segurar [F] %s" % unlock_prompt_text
+		return "[F] %s" % open_prompt_text
 	if state == DoorState.OPEN:
-		if _doorway_occupied():
-			return blocked_message
+		if supports_hold_interact(actor):
+			return "[F] %s  |  Segurar [F] %s" % [close_prompt_text, lock_prompt_text]
 		return "[F] %s" % close_prompt_text
+	if supports_hold_interact(actor):
+		return "[F] %s  |  Segurar [F] %s" % [open_prompt_text, lock_prompt_text]
 	return "[F] %s" % open_prompt_text
+
+func supports_hold_interact(actor: Node3D = null) -> bool:
+	if not can_interact(actor) or not can_manual_lock:
+		return false
+	if manual_lock_zone != null and not manual_lock_zone.is_actor_past_threshold(actor):
+		return false
+	if not required_flag.is_empty() and not _is_unlock_flag_satisfied():
+		return false
+	return true
+
+func get_hold_duration(_actor: Node3D = null) -> float:
+	return lock_hold_duration
+
+func hold_interact(actor: Node3D) -> bool:
+	if not supports_hold_interact(actor):
+		return false
+	refresh_lock_state()
+	if state == DoorState.LOCKED and _manually_locked:
+		_manually_locked = false
+		state = DoorState.CLOSED
+		_feedback_timer = 0.0
+		_feedback_message = ""
+		_update_bolt_visual()
+		state_changed.emit(state)
+		manual_lock_changed.emit(false)
+		interacted.emit(actor)
+		return true
+	_manually_locked = true
+	state = DoorState.LOCKED
+	_apply_door_angle(false)
+	_update_bolt_visual()
+	_show_feedback(locked_message)
+	state_changed.emit(state)
+	manual_lock_changed.emit(true)
+	interacted.emit(actor)
+	return true
 
 func interact(actor: Node3D) -> bool:
 	if not can_interact(actor):
 		return false
 	refresh_lock_state()
 	if state == DoorState.LOCKED:
-		_show_feedback(locked_message)
+		_show_feedback(manual_locked_message if _manually_locked and supports_hold_interact(actor) else locked_message)
 		_play_locked_rattle()
 		locked_interaction_attempted.emit(actor)
 		return false
 	if state == DoorState.OPEN:
-		if _doorway_occupied():
-			return false
 		state = DoorState.CLOSED
 		_feedback_timer = 0.0
 		_feedback_message = ""
@@ -108,19 +163,28 @@ func is_open() -> bool:
 func is_locked() -> bool:
 	return state == DoorState.LOCKED
 
+func is_manually_locked() -> bool:
+	return _manually_locked and state == DoorState.LOCKED
+
 func unlock() -> void:
 	if state != DoorState.LOCKED:
 		return
+	var was_manual: bool = _manually_locked
+	_manually_locked = false
 	state = DoorState.CLOSED
 	_feedback_timer = 0.0
 	_feedback_message = ""
+	_update_bolt_visual()
 	state_changed.emit(state)
+	if was_manual:
+		manual_lock_changed.emit(false)
 
 func lock() -> void:
 	if state == DoorState.LOCKED:
 		return
 	state = DoorState.LOCKED
 	_apply_door_angle(false)
+	_update_bolt_visual()
 	state_changed.emit(state)
 
 func _is_unlock_flag_satisfied() -> bool:
@@ -129,6 +193,18 @@ func _is_unlock_flag_satisfied() -> bool:
 func _show_feedback(message: String) -> void:
 	_feedback_message = message
 	_feedback_timer = locked_feedback_duration
+
+func _update_bolt_visual(instant: bool = false) -> void:
+	if _bolt_node == null:
+		return
+	if _bolt_tween != null:
+		_bolt_tween.kill()
+	var angle: float = PI * 0.5 if is_manually_locked() else 0.0
+	if instant:
+		_bolt_node.rotation.z = angle
+		return
+	_bolt_tween = create_tween()
+	_bolt_tween.tween_property(_bolt_node, "rotation:z", angle, 0.18).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _apply_door_angle(instant: bool) -> void:
 	if _motion_tween != null and _motion_tween.is_valid():
@@ -151,9 +227,6 @@ func _play_locked_rattle() -> void:
 	_motion_tween.tween_property(_hinge, "rotation:y", deg_to_rad(2.5), 0.04)
 	_motion_tween.tween_property(_hinge, "rotation:y", deg_to_rad(-1.5), 0.06)
 	_motion_tween.tween_property(_hinge, "rotation:y", 0.0, 0.05)
-
-func _doorway_occupied() -> bool:
-	return _panel_occupied_at(global_transform * _closed_collider_local_transform)
 
 func _panel_occupied_at(panel_transform: Transform3D) -> bool:
 	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()

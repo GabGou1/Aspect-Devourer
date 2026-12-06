@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="SunsetSkyMaterial"]
+sky_top_color = Color(0.18, 0.22, 0.38, 1)
+sky_horizon_color = Color(0.92, 0.54, 0.3, 1)
+sky_curve = 0.22
+ground_bottom_color = Color(0.14, 0.16, 0.18, 1)
+ground_horizon_color = Color(0.55, 0.36, 0.26, 1)
+sun_angle_max = 18.0
+
+[sub_resource type="Sky" id="SunsetSky"]
+sky_material = SubResource("SunsetSkyMaterial")
+
+[sub_resource type="Environment" id="SunsetEnvironment"]
+background_mode = 2
+sky = SubResource("SunsetSky")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.65
+ambient_light_energy = 0.65
+
+[node name="OpeningSunset" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("SunsetEnvironment")
+
+[node name="SunsetLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.14, 3.04, 0)
+light_color = Color(1, 0.74, 0.48, 1)
+light_energy = 1.2
+shadow_enabled = true
+sky_mode = 1

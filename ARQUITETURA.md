@@ -35,11 +35,18 @@ res://
 │   │   └── monster_devourer.tscn
 │   ├── levels/
 │   │   └── wing_north/
+│   │       ├── father_room_intact.tscn
+│   │       ├── patient_rooms_empty_intact.tscn
+│   │       ├── safe_room_intact.tscn
+│   │       ├── corridors_intact.tscn
+│   │       ├── opening_sunset.tscn     # céu, luz ambiente e sol compartilhados pela abertura
+│   │       ├── wing_north_intact_review.tscn # cena jogável única reunindo as peças intactas
 │   │       ├── wing_north_controller.tscn
 │   │       ├── wing_north_present.tscn
 │   │       └── wing_north_past.tscn
 │   ├── interactables/
 │   │   ├── door.tscn
+│   │   ├── hospital_door.tscn
 │   │   ├── fallen_door_intro.tscn      # cutscene única (Fase 5)
 │   │   ├── document_pickup.tscn
 │   │   ├── investigation_table.tscn
@@ -80,6 +87,7 @@ res://
 │   ├── interactables/
 │   │   ├── interactable.gd
 │   │   ├── door_interactable.gd
+│   │   ├── light_switch_interactable.gd
 │   │   ├── fallen_door_intro.gd
 │   │   ├── document_pickup.gd
 │   │   └── investigation_table.gd
@@ -97,11 +105,13 @@ res://
 │   ├── environments/
 │   └── puzzles/
 ├── shaders/
+│   ├── north_coast_backdrop.gdshader   # horizonte cenográfico pela janela norte da ala intacta
 │   ├── noir_world.gdshader
 │   └── timeline_transition.gdshader
 └── assets/
     ├── textures/
     ├── models/
+    │   └── hanging_lab_coat.glb       # jaleco estático compartilhado pelas araras da Safe Room
     ├── audio/
     │   ├── sfx/
     │   └── ambience/
@@ -125,7 +135,7 @@ res://
 2. **`EventBus` (`res://autoload/event_bus.gd`)**
    * Sinais de desacoplamento entre mundo, jogador e UI:
      * `interaction_prompt_changed(prompt_text: String, visible: bool)`
-     * `hold_interaction_progress(progress: float, visible: bool)` *(reservado exclusivamente para a cutscene interativa única da abertura; não usado por interativos comuns)*
+     * `hold_interaction_progress(progress: float, visible: bool)` *(usado pela barra de progresso da HUD em ações de segurar `[F]` como trancar/destrancar portas manuais da Safe Room e a cutscene única da abertura)*
      * `document_opened(doc_data: DocumentData)`
      * `document_closed()`
      * `safe_room_entered(player_node: Node3D)`
@@ -171,9 +181,9 @@ O menu de pausa carrega as preferências locais de `user://controls.cfg` e as sa
 * **`wing_north_controller.tscn` (`scenes/levels/wing_north/wing_north_controller.tscn`):**
   * Gerencia a troca de sub-árvores entre `wing_north_present.tscn` e `wing_north_past.tscn`, `WorldEnvironment` dinâmico, `NavigationRegion3D` e waypoints de patrulha.
 * **`wing_north_present.tscn` e `wing_north_past.tscn`:**
-  * Compartilham exatamente as mesmas coordenadas espaciais (`0, 0, 0`) para que o jogador permaneça alinhado ao trocar de época.
-  * **Presente:** Quarto do Pai (com `fallen_door_intro.tscn`), Corredor Principal escuro/degradado, Safe Room trancável (`safe_room_zone.tscn` + `investigation_table.tscn`) e portas com bloqueio causal.
-  * **Passado:** Mesma planta intacta, tons sépia/âmbar, registros médicos (`document_pickup.tscn`) e puzzle lógico que atualiza flags em `GameState`.
+  * Compartilham exatamente as mesmas coordenadas espaciais (`0, 0, 0`) a partir da planta intacta do 1º andar (usada tanto na abertura ao pôr do sol quanto no Passado) para que o jogador permaneça alinhado ao trocar de época.
+  * **Presente:** Entrada do Quarto do Pai bloqueada pelos escombros do teto desabado (com `fallen_door_intro.tscn` na soleira), Corredor Principal e salão comum escuros/degradados, Safe Room de observação no canto superior esquerdo (`safe_room_zone.tscn` + `investigation_table.tscn` + vidro fumê unidirecional) e portas com bloqueio causal.
+  * **Passado:** Mesma planta intacta, tons sépia/âmbar (ou iluminação tranquila de pôr do sol na abertura), Quarto do Pai acessível, registros médicos (`document_pickup.tscn`) e puzzle lógico que atualiza flags em `GameState`.
 * **Interativos (`scenes/interactables/`):**
   * `interactable.gd` (classe base ou componente simples com `prompt_text` e `interact(actor: Node3D)`, usando **toque único `[F]`** como padrão do jogo).
   * `fallen_door_intro.tscn`: **cutscene interativa / QTE único** isolado da abertura (implementado na Fase 5 após a base jogável pronta); não representa uma mecânica geral de *hold* no resto do jogo.
@@ -217,9 +227,11 @@ A IA do monstro é dividida em **Percepção Modular** (`PerceptionSystem`) e **
 * **`Chase`:** Ativado quando o nível de alerta atinge o máximo ou por estímulo intenso contínuo (ex.: corrida próxima). Persegue a origem atualizada enquanto houver estímulo; se o alvo entrar em uma `SafeRoomZone` ou o rastro esfriar, muda para `Investigate` do último ponto válido fora da sala.
 * **`Attack`:** Ao alcançar distância de captura fora da Safe Room, trava o alvo e emite `EventBus.player_caught`.
 
-### 5.3. Proteção Absoluta da Safe Room
-* A malha de navegação (`NavigationRegion3D`) da Ala Norte **exclui a área interna da Safe Room** (ou utiliza `navigation_layers` distintas que o `NavigationAgent3D` do monstro não navega).
-* Adicionalmente, a `SafeRoomZone` (`Area3D`) marca o jogador como protegido (`is_in_safe_room = true`), impedindo que estímulos de dentro da sala iniciem `Chase` e garantindo bloqueio físico por colisão/porta.
+### 5.3. Proteção da Safe Room
+* A Safe Room da Ala Norte é a sala de observação dos funcionários no canto superior esquerdo (com vidro fumê unidirecional e armário interno para esconderijo).
+* No MVP base, a malha de navegação (`NavigationRegion3D`) exclui a área interna da Safe Room quando protegida e a `SafeRoomZone` (`Area3D`) registra os jogadores no interior via `EventBus` (`safe_room_entered` / `safe_room_exited`).
+* Regra de design confirmada para evolução com trava de porta e esconderijos: a proteção absoluta depende de o jogador **trancar a porta da Safe Room por dentro**; caso permaneça aberta ou destrancada, a criatura poderá invadir e o jogador deverá recorrer ao armário interno.
+* A porta consulta a posição do ator na zona da sala ao iniciar e durante o gesto de segurar F. Ao completar o gesto, a lingueta na face interna da folha gira 90° para indicar o estado da trava. Pelo corredor, o jogador pode operar a porta destrancada por toque.
 
 ---
 

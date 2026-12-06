@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/opening_sunset.tscn" id="OpeningSunset"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/safe_room_intact.tscn" id="SafeRoom"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/father_room_intact.tscn" id="FatherRoom"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_rooms_empty_intact.tscn" id="PatientRoomsEmpty"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/corridors_intact.tscn" id="CorridorsAndHall"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="HUD"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="PauseMenu"]
+[ext_resource type="Shader" path="res://shaders/north_coast_backdrop.gdshader" id="CoastShader"]
+
+[sub_resource type="ShaderMaterial" id="CoastMaterial"]
+shader = ExtResource("CoastShader")
+
+[sub_resource type="QuadMesh" id="CoastMesh"]
+material = SubResource("CoastMaterial")
+size = Vector2(180, 14)
+
+[sub_resource type="StandardMaterial3D" id="ExteriorGroundMat"]
+albedo_color = Color(0.24, 0.29, 0.23, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="ExteriorGroundMesh"]
+material = SubResource("ExteriorGroundMat")
+size = Vector3(120, 0.2, 130)
+
+[node name="WingNorthIntactReview" type="Node3D" groups=["world"]]
+
+[node name="OpeningSunset" parent="." instance=ExtResource("OpeningSunset")]
+
+[node name="SafeRoomIntact" parent="." instance=ExtResource("SafeRoom")]
+
+[node name="FatherRoomIntact" parent="." instance=ExtResource("FatherRoom")]
+position = Vector3(12.5, 0, 14.5)
+
+[node name="PatientRoomsEmptyIntact" parent="." instance=ExtResource("PatientRoomsEmpty")]
+
+[node name="CorridorsAndHall" parent="." instance=ExtResource("CorridorsAndHall")]
+
+[node name="ExteriorHorizonGround" type="MeshInstance3D" parent="."]
+position = Vector3(14, -3.6, 10)
+mesh = SubResource("ExteriorGroundMesh")
+
+[node name="NorthCoastHorizon" type="MeshInstance3D" parent="."]
+position = Vector3(17, 2.1, -49)
+cast_shadow = 0
+mesh = SubResource("CoastMesh")
+
+[node name="Player" parent="." groups=["players"] instance=ExtResource("Player")]
+position = Vector3(4.5, 0.02, 5.2)
+rotation = Vector3(0, -1.95, 0)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" parent="UI" instance=ExtResource("HUD")]
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("PauseMenu")]
+anchors_preset = 15
+
+[connection signal="control_settings_changed" from="UI/PauseMenu" to="Player" method="apply_control_settings"]
