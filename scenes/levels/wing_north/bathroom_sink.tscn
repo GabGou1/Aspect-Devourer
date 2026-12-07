@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/hospital_washbasin.obj" id="Basin"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/washbasin_spout.obj" id="Spout"]
+
+[ext_resource type="Script" path="res://scripts/world/bathroom_mirror.gd" id="MirrorScript"]
+
+[sub_resource type="StandardMaterial3D" id="CeramicMat"]
+albedo_color = Color(0.93, 0.94, 0.93, 1)
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="ChromeMat"]
+albedo_color = Color(0.78, 0.81, 0.83, 1)
+metallic = 0.85
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="MirrorFrameMat"]
+albedo_color = Color(0.46, 0.48, 0.5, 1)
+metallic = 0.45
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="SinkPipeMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.28
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="SinkCollisionShape"]
+size = Vector3(0.43, 0.34, 0.58)
+
+[sub_resource type="BoxMesh" id="MirrorFrameMesh"]
+material = SubResource("MirrorFrameMat")
+size = Vector3(0.024, 0.86, 0.66)
+
+[sub_resource type="CylinderMesh" id="Drain"]
+material = SubResource("ChromeMat")
+top_radius = 0.023
+bottom_radius = 0.023
+height = 0.005
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="TapFoot"]
+material = SubResource("ChromeMat")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.012
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="LeverBase"]
+material = SubResource("ChromeMat")
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.035
+radial_segments = 24
+
+[sub_resource type="CylinderMesh" id="TrapArm"]
+material = SubResource("ChromeMat")
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.235
+radial_segments = 24
+
+[sub_resource type="BoxMesh" id="Lever"]
+material = SubResource("ChromeMat")
+size = Vector3(0.068, 0.013, 0.019)
+
+[sub_resource type="QuadMesh" id="MirrorSurface"]
+size = Vector2(0.64, 0.84)
+
+[node name="Sink" type="StaticBody3D"]
+
+[node name="Basin" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("Basin")
+material_override = SubResource("CeramicMat")
+
+[node name="Spout" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = ExtResource("Spout")
+material_override = SubResource("ChromeMat")
+
+[node name="Waste" type="MeshInstance3D" parent="."]
+position = Vector3(0.235, 0.713, 0)
+mesh = SubResource("Drain")
+
+[node name="TapFoot" type="MeshInstance3D" parent="."]
+position = Vector3(0.062, 0.85, 0)
+mesh = SubResource("TapFoot")
+
+[node name="Valve" type="MeshInstance3D" parent="."]
+position = Vector3(0.068, 0.867, 0.063)
+mesh = SubResource("LeverBase")
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+position = Vector3(0.089, 0.89, 0.063)
+mesh = SubResource("Lever")
+
+[node name="Tailpipe" type="MeshInstance3D" parent="."]
+position = Vector3(0.235, 0.57, 0)
+mesh = SubResource("SinkPipeMesh")
+
+[node name="MirrorFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0.02, 1.52, 0)
+mesh = SubResource("MirrorFrameMesh")
+
+[node name="WasteArm" type="MeshInstance3D" parent="."]
+position = Vector3(0.118, 0.448, 0)
+mesh = SubResource("TrapArm")
+rotation = Vector3(0, 0, 1.5707963)
+
+[node name="MirrorGlass" type="MeshInstance3D" parent="."]
+position = Vector3(0.033, 1.52, 0)
+mesh = SubResource("MirrorSurface")
+rotation = Vector3(0, 1.5707963, 0)
+layers = 524288
+cast_shadow = 0
+script = ExtResource("MirrorScript")
+
+[node name="Reflection" type="SubViewport" parent="MirrorGlass"]
+size = Vector2i(384, 504)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="MirrorGlass/Reflection"]
+cull_mask = 524287
+current = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0.215, 0.69, 0)
+shape = SubResource("SinkCollisionShape")

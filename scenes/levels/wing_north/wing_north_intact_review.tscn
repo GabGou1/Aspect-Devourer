@@ -1,21 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cts0e3mhgr2cm"]
 
-[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/opening_sunset.tscn" id="OpeningSunset"]
-[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/safe_room_intact.tscn" id="SafeRoom"]
-[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/father_room_intact.tscn" id="FatherRoom"]
-[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_rooms_empty_intact.tscn" id="PatientRoomsEmpty"]
+[ext_resource type="Shader" uid="uid://brk7ywxv0c60v" path="res://shaders/north_coast_backdrop.gdshader" id="CoastShader"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/corridors_intact.tscn" id="CorridorsAndHall"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/father_room_intact.tscn" id="FatherRoom"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="HUD"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/opening_sunset.tscn" id="OpeningSunset"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/padded_room_intact.tscn" id="PaddedRoom"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_bathrooms_intact.tscn" id="PatientBathrooms"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="PauseMenu"]
-[ext_resource type="Shader" path="res://shaders/north_coast_backdrop.gdshader" id="CoastShader"]
-
-[sub_resource type="ShaderMaterial" id="CoastMaterial"]
-shader = ExtResource("CoastShader")
-
-[sub_resource type="QuadMesh" id="CoastMesh"]
-material = SubResource("CoastMaterial")
-size = Vector2(180, 14)
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_room_a_intact.tscn" id="RoomA"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_room_b_intact.tscn" id="RoomB"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_room_c_intact.tscn" id="RoomC"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/safe_room_intact.tscn" id="SafeRoom"]
 
 [sub_resource type="StandardMaterial3D" id="ExteriorGroundMat"]
 albedo_color = Color(0.24, 0.29, 0.23, 1)
@@ -25,37 +22,60 @@ roughness = 0.95
 material = SubResource("ExteriorGroundMat")
 size = Vector3(120, 0.2, 130)
 
-[node name="WingNorthIntactReview" type="Node3D" groups=["world"]]
+[sub_resource type="ShaderMaterial" id="CoastMaterial"]
+render_priority = 0
+shader = ExtResource("CoastShader")
+shader_parameter/water = Color(0.69, 0.52, 0.45, 1)
+shader_parameter/far_ridge = Color(0.62, 0.47, 0.47, 1)
+shader_parameter/near_ridge = Color(0.42, 0.37, 0.38, 1)
 
-[node name="OpeningSunset" parent="." instance=ExtResource("OpeningSunset")]
+[sub_resource type="QuadMesh" id="CoastMesh"]
+material = SubResource("CoastMaterial")
+size = Vector2(180, 14)
 
-[node name="SafeRoomIntact" parent="." instance=ExtResource("SafeRoom")]
+[node name="WingNorthIntactReview" type="Node3D" unique_id=1221604312 groups=["world"]]
 
-[node name="FatherRoomIntact" parent="." instance=ExtResource("FatherRoom")]
-position = Vector3(12.5, 0, 14.5)
+[node name="OpeningSunset" parent="." unique_id=120633891 instance=ExtResource("OpeningSunset")]
 
-[node name="PatientRoomsEmptyIntact" parent="." instance=ExtResource("PatientRoomsEmpty")]
+[node name="SafeRoomIntact" parent="." unique_id=2035734988 instance=ExtResource("SafeRoom")]
 
-[node name="CorridorsAndHall" parent="." instance=ExtResource("CorridorsAndHall")]
+[node name="FatherRoomIntact" parent="." unique_id=717075643 instance=ExtResource("FatherRoom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 14.5)
 
-[node name="ExteriorHorizonGround" type="MeshInstance3D" parent="."]
-position = Vector3(14, -3.6, 10)
+[node name="PatientRoomAIntact" parent="." unique_id=1422768936 instance=ExtResource("RoomA")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 0, 9.25)
+
+[node name="PatientRoomBIntact" parent="." unique_id=1084389091 instance=ExtResource("RoomB")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.32, 0, 9.25)
+
+[node name="PatientRoomCIntact" parent="." unique_id=1926878350 instance=ExtResource("RoomC")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 0, 14.41)
+
+[node name="PatientBathroomsIntact" parent="." unique_id=316744278 instance=ExtResource("PatientBathrooms")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.41, 0, 14.41)
+
+[node name="PaddedRoomIntact" parent="." unique_id=324609400 instance=ExtResource("PaddedRoom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.65)
+
+[node name="CorridorsAndHall" parent="." unique_id=147941521 instance=ExtResource("CorridorsAndHall")]
+
+[node name="ExteriorHorizonGround" type="MeshInstance3D" parent="." unique_id=178830314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -3.6, 10)
 mesh = SubResource("ExteriorGroundMesh")
 
-[node name="NorthCoastHorizon" type="MeshInstance3D" parent="."]
-position = Vector3(17, 2.1, -49)
+[node name="NorthCoastHorizon" type="MeshInstance3D" parent="." unique_id=1107761269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2.1, -49)
 cast_shadow = 0
 mesh = SubResource("CoastMesh")
 
-[node name="Player" parent="." groups=["players"] instance=ExtResource("Player")]
-position = Vector3(4.5, 0.02, 5.2)
-rotation = Vector3(0, -1.95, 0)
+[node name="Player" parent="." unique_id=1165595870 groups=["players"] instance=ExtResource("Player")]
+transform = Transform3D(-0.37018088, 0, -0.92895967, 0, 1, 0, 0.92895967, 0, -0.37018088, 4.5, 0.02, 5.2)
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=311193277]
 
-[node name="HUD" parent="UI" instance=ExtResource("HUD")]
+[node name="HUD" parent="UI" unique_id=248569777 instance=ExtResource("HUD")]
 
-[node name="PauseMenu" parent="UI" instance=ExtResource("PauseMenu")]
+[node name="PauseMenu" parent="UI" unique_id=1273685795 instance=ExtResource("PauseMenu")]
 anchors_preset = 15
 
 [connection signal="control_settings_changed" from="UI/PauseMenu" to="Player" method="apply_control_settings"]

@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_door.tscn" id="HospitalDoorScene"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_door_right_hinged.tscn" id="RightHingedDoor"]
 [ext_resource type="Script" path="res://scripts/interactables/light_switch_interactable.gd" id="SwitchScript"]
 
 [sub_resource type="StandardMaterial3D" id="FloorMat"]
@@ -170,17 +170,17 @@ size = Vector3(5.36, 0.2, 5.77)
 
 [sub_resource type="BoxMesh" id="NorthWallMesh"]
 material = SubResource("WallMat")
-size = Vector3(5.36, 2.9, 0.18)
+size = Vector3(3.33, 2.9, 0.18)
 
 [sub_resource type="BoxShape3D" id="NorthWallShape"]
-size = Vector3(5.36, 2.9, 0.18)
+size = Vector3(3.33, 2.9, 0.18)
 
 [sub_resource type="BoxMesh" id="WestWallMesh"]
 material = SubResource("WallMat")
-size = Vector3(0.18, 2.9, 5.35)
+size = Vector3(0.18, 2.9, 3.25)
 
 [sub_resource type="BoxShape3D" id="WestWallShape"]
-size = Vector3(0.18, 2.9, 5.35)
+size = Vector3(0.18, 2.9, 3.25)
 
 [sub_resource type="BoxMesh" id="EastNorthPillarMesh"]
 material = SubResource("WallMat")
@@ -576,7 +576,7 @@ mesh = SubResource("CeilingMesh")
 shape = SubResource("CeilingShape")
 
 [node name="NorthWall" type="StaticBody3D" parent="Structure"]
-position = Vector3(2.5, 1.45, -0.09)
+position = Vector3(3.515, 1.45, -0.09)
 
 [node name="Mesh" type="MeshInstance3D" parent="Structure/NorthWall"]
 mesh = SubResource("NorthWallMesh")
@@ -585,7 +585,7 @@ mesh = SubResource("NorthWallMesh")
 shape = SubResource("NorthWallShape")
 
 [node name="WestWall" type="StaticBody3D" parent="Structure"]
-position = Vector3(-0.09, 1.45, 2.675)
+position = Vector3(-0.09, 1.45, 3.725)
 
 [node name="Mesh" type="MeshInstance3D" parent="Structure/WestWall"]
 mesh = SubResource("WestWallMesh")
@@ -656,15 +656,6 @@ mesh = SubResource("SouthOverWindowMesh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthWallOverWindow"]
 shape = SubResource("SouthOverWindowShape")
 
-[node name="BathroomEnclosure" type="StaticBody3D" parent="Structure"]
-position = Vector3(0.925, 1.45, 1.05)
-
-[node name="Mesh" type="MeshInstance3D" parent="Structure/BathroomEnclosure"]
-mesh = SubResource("BathroomBlockMesh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/BathroomEnclosure"]
-shape = SubResource("BathroomBlockShape")
-
 [node name="Baseboards" type="Node3D" parent="Structure"]
 
 [node name="North" type="MeshInstance3D" parent="Structure/Baseboards"]
@@ -701,15 +692,9 @@ mesh = SubResource("BaseboardEastNorthMesh")
 
 [node name="Doorway" type="Node3D" parent="."]
 
-[node name="EntranceDoor" parent="Doorway" instance=ExtResource("HospitalDoorScene")]
+[node name="EntranceDoor" parent="Doorway" instance=ExtResource("RightHingedDoor")]
 position = Vector3(5.09, 0, 0.65)
 rotation = Vector3(0, 1.5707964, 0)
-
-[node name="BathroomDoor" parent="Doorway" instance=ExtResource("HospitalDoorScene")]
-position = Vector3(1.855, 0, 1.42)
-rotation = Vector3(0, -1.5707964, 0)
-scale = Vector3(1, 1, 0.35)
-interaction_enabled = false
 
 [node name="LightSwitch" type="Node3D" parent="."]
 position = Vector3(5, 1.15, 1.38)

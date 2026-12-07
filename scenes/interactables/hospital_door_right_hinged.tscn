@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_door.tscn" id="HospitalDoor"]
+
+[node name="HospitalDoorRightHinged" instance=ExtResource("HospitalDoor")]
+open_angle_degrees = -90.0
+
+[node name="Hinge" parent="." index="1"]
+position = Vector3(0.475, 0, -0.04)
+
+[node name="Mesh" parent="Hinge" index="0"]
+position = Vector3(-0.478, 1.054, 0)
+
+[node name="Handle" parent="Hinge" index="1"]
+position = Vector3(-0.84, 1, 0)
+
+[node name="CollisionShape3D" parent="Hinge" index="2"]
+position = Vector3(-0.478, 1.054, 0)

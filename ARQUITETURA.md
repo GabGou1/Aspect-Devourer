@@ -36,7 +36,12 @@ res://
 │   ├── levels/
 │   │   └── wing_north/
 │   │       ├── father_room_intact.tscn
-│   │       ├── patient_rooms_empty_intact.tscn
+│   │       ├── patient_room_a_intact.tscn
+│   │       ├── patient_room_b_intact.tscn
+│   │       ├── patient_room_c_intact.tscn
+│   │       ├── padded_room_intact.tscn         # quarto acolchoado ao sul do depósito
+│   │       ├── patient_bathrooms_intact.tscn # banheiros A+C e B+Pai com grade fixa única na divisória
+│   │       ├── bathroom_sink.tscn           # pia e espelho instanciados em ambos os banheiros
 │   │       ├── safe_room_intact.tscn
 │   │       ├── corridors_intact.tscn
 │   │       ├── opening_sunset.tscn     # céu, luz ambiente e sol compartilhados pela abertura
@@ -47,6 +52,9 @@ res://
 │   ├── interactables/
 │   │   ├── door.tscn
 │   │   ├── hospital_door.tscn
+│   │   ├── hospital_door_right_hinged.tscn  # variante para dobradiça à direita
+│   │   ├── padded_room_door.tscn           # porta hospitalar com visor transparente
+│   │   ├── hospital_double_door.tscn
 │   │   ├── fallen_door_intro.tscn      # cutscene única (Fase 5)
 │   │   ├── document_pickup.tscn
 │   │   ├── investigation_table.tscn
@@ -64,7 +72,8 @@ res://
 │   ├── core/
 │   ├── player/
 │   │   ├── player.gd
-│   │   └── lighter.gd
+│   │   ├── lighter.gd
+│   │   └── prop_grabber.gd             # manipulação física de props via botão esquerdo (LMB)
 │   ├── monster/
 │   │   ├── monster_devourer.gd
 │   │   ├── monster_state_machine.gd
@@ -83,11 +92,13 @@ res://
 │   │       └── vision_sensor.gd
 │   ├── world/
 │   │   ├── wing_controller.gd
+│   │   ├── bathroom_mirror.gd          # reflexão planar com câmera e SubViewport por espelho
 │   │   └── safe_room_zone.gd
 │   ├── interactables/
 │   │   ├── interactable.gd
 │   │   ├── door_interactable.gd
 │   │   ├── light_switch_interactable.gd
+│   │   ├── grabbable_prop.gd           # objetos físicos movíveis (lixeiras, cadeiras, maca)
 │   │   ├── fallen_door_intro.gd
 │   │   ├── document_pickup.gd
 │   │   └── investigation_table.gd
@@ -106,12 +117,16 @@ res://
 │   └── puzzles/
 ├── shaders/
 │   ├── north_coast_backdrop.gdshader   # horizonte cenográfico pela janela norte da ala intacta
+│   ├── bathroom_tile.gdshader          # azulejo cerâmico triplanar dos banheiros compartilhados
+│   ├── shower_curtain.gdshader         # cortina de chuveiro plissada com balanço sutil
 │   ├── noir_world.gdshader
 │   └── timeline_transition.gdshader
 └── assets/
     ├── textures/
     ├── models/
-    │   └── hanging_lab_coat.glb       # jaleco estático compartilhado pelas araras da Safe Room
+    │   ├── hanging_lab_coat.glb       # jaleco estático compartilhado pelas araras da Safe Room
+    │   ├── hospital_washbasin.obj
+    │   └── washbasin_spout.obj
     ├── audio/
     │   ├── sfx/
     │   └── ambience/
@@ -182,6 +197,7 @@ O menu de pausa carrega as preferências locais de `user://controls.cfg` e as sa
   * Gerencia a troca de sub-árvores entre `wing_north_present.tscn` e `wing_north_past.tscn`, `WorldEnvironment` dinâmico, `NavigationRegion3D` e waypoints de patrulha.
 * **`wing_north_present.tscn` e `wing_north_past.tscn`:**
   * Compartilham exatamente as mesmas coordenadas espaciais (`0, 0, 0`) a partir da planta intacta do 1º andar (usada tanto na abertura ao pôr do sol quanto no Passado) para que o jogador permaneça alinhado ao trocar de época.
+  * Na ala intacta, a cena de revisão instancia diretamente os quartos A (noroeste), B (nordeste), C (sudoeste) e o Quarto do Pai (sudeste). Cada quarto tem cena própria com coordenadas locais. As divisórias compartilhadas entre A/B e A/C pertencem ao A.
   * **Presente:** Entrada do Quarto do Pai bloqueada pelos escombros do teto desabado (com `fallen_door_intro.tscn` na soleira), Corredor Principal e salão comum escuros/degradados, Safe Room de observação no canto superior esquerdo (`safe_room_zone.tscn` + `investigation_table.tscn` + vidro fumê unidirecional) e portas com bloqueio causal.
   * **Passado:** Mesma planta intacta, tons sépia/âmbar (ou iluminação tranquila de pôr do sol na abertura), Quarto do Pai acessível, registros médicos (`document_pickup.tscn`) e puzzle lógico que atualiza flags em `GameState`.
 * **Interativos (`scenes/interactables/`):**
@@ -193,9 +209,14 @@ O menu de pausa carrega as preferências locais de `user://controls.cfg` e as sa
   * `safe_room_zone.tscn`: `Area3D` que marca jogadores protegidos e bloqueia entrada/perseguição do monstro.
   * `hiding_spot.tscn` *(pós-MVP)*: esconderijos no mapa (armários e sob mesas) independentes da movimentação base do jogador.
 
-### 4.1. Inventário, Itens Configuráveis e Esconderijos
+### 4.1. Inventário, Itens Configuráveis, Objetos Físicos e Esconderijos
 * **Inventário Simples (`inventory_ui.tscn` + `ItemData`):** Armazena pistas e itens de investigação compartilhados entre Presente e Passado.
-* **Comportamento no Item (não no Player):** Futuros itens defensivos ou utilitários terão seu efeito, uso e consumo definidos na configuração do próprio item (`ItemData`/cena do item), mantendo `player.gd` enxuto e focado apenas em movimentação, postura, interação `[F]` e luz portátil (`lighter.tscn` / lanterna).
+* **Comportamento no Item (não no Player):** Futuros itens defensivos ou utilitários terão seu efeito, uso e consumo definidos na configuração do próprio item (`ItemData`/cena do item), mantendo `player.gd` enxuto e focado apenas em movimentação (sem pulo), postura, interação `[F]` e luz portátil (`lighter.tscn` / lanterna).
+* **Manipulação Física de Objetos (`prop_grabber.gd` + `grabbable_prop.gd`):** Componente desacoplado na câmera ouvindo o botão esquerdo do mouse (`grab_prop` / `LMB`) para manipular móveis selecionados (`RigidBody3D`) em dois perfis — **leve/levantável** (lixeiras) e **arrasto de chão** (cadeiras e carrinho/maca com `axis_lock_angular_x/z` e leve redução de velocidade do jogador). Regras de segurança obrigatórias:
+  * Movimentação exclusivamente via velocidade/força física (sem teletransporte através de paredes ou portas) com soltura automática ao exceder a distância máxima;
+  * Prevenção contra elevação involuntária, *clipping* ou empurrão anômalo da cápsula do jogador ao segurar/empurrar um objeto (mesmo sem ação de pulo);
+  * Compatibilidade com portas (`DoorInteractable`) e `NavigationRegion3D` — **destruição pelo monstro:** o Devorador atravessa esses objetos destruindo-os ao contato (método/gancho `destroy_by_monster()` em `GrabbableProp`, soltando automaticamente da mão do jogador se estiver sendo segurado, removendo o bloqueio físico imediatamente e acionando destroços/efeito visual + gancho de SFX), garantindo que móveis arrastados nunca travem a IA nem bloqueiem passagens;
+  * Restauração limpa das posições ao reiniciar a fase e gancho de emissão para o `StimulusBus` (`VIBRATION` / `SOUND`) em impactos ou arrasto rápido.
 * **Esconderijos no Mapa:** Implementados como objetos de cenário (`hiding_spot.tscn`) que sinalizam estado protegido ao jogador/sensores, sem complicar o controlador FPS.
 
 ---

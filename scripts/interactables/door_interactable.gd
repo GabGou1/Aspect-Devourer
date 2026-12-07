@@ -22,6 +22,8 @@ signal locked_interaction_attempted(actor: Node3D)
 @export var manual_locked_message: String = "Porta trancada (Segure [F] para destrancar)"
 @export var locked_feedback_duration: float = 1.6
 @export var open_angle_degrees: float = 90.0
+@export var secondary_hinge_path: NodePath = NodePath("")
+@export var secondary_open_angle_degrees: float = -90.0
 @export var swing_duration: float = 0.25
 @export_flags_3d_physics var doorway_check_mask: int = 2
 @export var bolt_node_path: NodePath = NodePath("")
@@ -36,10 +38,16 @@ var _feedback_timer: float = 0.0
 var _motion_tween: Tween = null
 var _bolt_node: Node3D = null
 var _bolt_tween: Tween
+var _secondary_hinge: AnimatableBody3D = null
+var _secondary_collider: CollisionShape3D = null
 
 func _ready() -> void:
 	if not bolt_node_path.is_empty():
 		_bolt_node = get_node_or_null(bolt_node_path) as Node3D
+	if not secondary_hinge_path.is_empty():
+		_secondary_hinge = get_node_or_null(secondary_hinge_path) as AnimatableBody3D
+		if _secondary_hinge != null:
+			_secondary_collider = _secondary_hinge.get_node_or_null("CollisionShape3D") as CollisionShape3D
 	state = initial_state
 	_manually_locked = can_manual_lock and required_flag.is_empty() and state == DoorState.LOCKED
 	refresh_lock_state(true)
@@ -47,8 +55,12 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not _hinge.get_collision_layer_value(PHYSICAL_LAYER) and (_motion_tween == null or not _motion_tween.is_running()):
-		if not _panel_occupied_at(_collider.global_transform):
+		if not _panel_occupied_at(_collider.global_transform, _hinge, _collider):
 			_hinge.set_collision_layer_value(PHYSICAL_LAYER, true)
+	if _secondary_hinge != null and _secondary_collider != null:
+		if not _secondary_hinge.get_collision_layer_value(PHYSICAL_LAYER) and (_motion_tween == null or not _motion_tween.is_running()):
+			if not _panel_occupied_at(_secondary_collider.global_transform, _secondary_hinge, _secondary_collider):
+				_secondary_hinge.set_collision_layer_value(PHYSICAL_LAYER, true)
 	if _feedback_timer > 0.0:
 		_feedback_timer = maxf(0.0, _feedback_timer - delta)
 		if _feedback_timer <= 0.0:
@@ -210,28 +222,53 @@ func _apply_door_angle(instant: bool) -> void:
 	if _motion_tween != null and _motion_tween.is_valid():
 		_motion_tween.kill()
 	var target_rad: float = deg_to_rad(open_angle_degrees) if state == DoorState.OPEN else 0.0
-	if is_equal_approx(_hinge.rotation.y, target_rad):
+	var secondary_target_rad: float = deg_to_rad(secondary_open_angle_degrees) if state == DoorState.OPEN else 0.0
+	var primary_done: bool = is_equal_approx(_hinge.rotation.y, target_rad)
+	var secondary_done: bool = _secondary_hinge == null or is_equal_approx(_secondary_hinge.rotation.y, secondary_target_rad)
+	if primary_done and secondary_done:
 		return
 	if not instant:
-		_hinge.set_collision_layer_value(PHYSICAL_LAYER, false)
+		if not primary_done:
+			_hinge.set_collision_layer_value(PHYSICAL_LAYER, false)
+		if _secondary_hinge != null and not secondary_done:
+			_secondary_hinge.set_collision_layer_value(PHYSICAL_LAYER, false)
 	if instant or swing_duration <= 0.0:
 		_hinge.rotation.y = target_rad
+		if _secondary_hinge != null:
+			_secondary_hinge.rotation.y = secondary_target_rad
 		return
 	_motion_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	_motion_tween.tween_property(_hinge, "rotation:y", target_rad, swing_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_motion_tween.set_parallel(true)
+	if not primary_done:
+		_motion_tween.tween_property(_hinge, "rotation:y", target_rad, swing_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	if _secondary_hinge != null and not secondary_done:
+		_motion_tween.tween_property(_secondary_hinge, "rotation:y", secondary_target_rad, swing_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _play_locked_rattle() -> void:
 	if _motion_tween != null and _motion_tween.is_valid():
 		_motion_tween.kill()
 	_motion_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	_motion_tween.tween_property(_hinge, "rotation:y", deg_to_rad(2.5), 0.04)
+	if _secondary_hinge != null:
+		_motion_tween.parallel().tween_property(_secondary_hinge, "rotation:y", deg_to_rad(-2.5), 0.04)
 	_motion_tween.tween_property(_hinge, "rotation:y", deg_to_rad(-1.5), 0.06)
+	if _secondary_hinge != null:
+		_motion_tween.parallel().tween_property(_secondary_hinge, "rotation:y", deg_to_rad(1.5), 0.06)
 	_motion_tween.tween_property(_hinge, "rotation:y", 0.0, 0.05)
+	if _secondary_hinge != null:
+		_motion_tween.parallel().tween_property(_secondary_hinge, "rotation:y", 0.0, 0.05)
 
-func _panel_occupied_at(panel_transform: Transform3D) -> bool:
+func _panel_occupied_at(panel_transform: Transform3D, hinge_body: AnimatableBody3D = null, shape_node: CollisionShape3D = null) -> bool:
+	var target_hinge: AnimatableBody3D = hinge_body if hinge_body != null else _hinge
+	var target_collider: CollisionShape3D = shape_node if shape_node != null else _collider
 	var query: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
-	query.shape = _collider.shape
+	query.shape = target_collider.shape
 	query.transform = panel_transform
 	query.collision_mask = doorway_check_mask
-	query.exclude = [_hinge.get_rid()]
+	var excluded: Array[RID] = [target_hinge.get_rid()]
+	if _hinge != null and _hinge != target_hinge:
+		excluded.append(_hinge.get_rid())
+	if _secondary_hinge != null and _secondary_hinge != target_hinge:
+		excluded.append(_secondary_hinge.get_rid())
+	query.exclude = excluded
 	return not get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()

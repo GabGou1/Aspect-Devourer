@@ -1,0 +1,1232 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_door.tscn" id="HospitalDoor"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_door_right_hinged.tscn" id="HospitalDoorRight"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/bathroom_sink.tscn" id="SinkScene"]
+[ext_resource type="Shader" path="res://shaders/bathroom_tile.gdshader" id="TileShader"]
+[ext_resource type="Shader" path="res://shaders/shower_curtain.gdshader" id="CurtainShader"]
+
+[sub_resource type="ShaderMaterial" id="BathFloorTileMat"]
+shader = ExtResource("TileShader")
+shader_parameter/tile_color_a = Color(0.75, 0.78, 0.77, 1)
+shader_parameter/tile_color_b = Color(0.71, 0.74, 0.73, 1)
+shader_parameter/grout_color = Color(0.46, 0.49, 0.48, 1)
+shader_parameter/tile_size = 0.25
+shader_parameter/grout_width = 0.045
+shader_parameter/tile_roughness = 0.42
+shader_parameter/grout_roughness = 0.92
+
+[sub_resource type="ShaderMaterial" id="WainscotTileMat"]
+shader = ExtResource("TileShader")
+shader_parameter/tile_color_a = Color(0.67, 0.77, 0.75, 1)
+shader_parameter/tile_color_b = Color(0.62, 0.73, 0.71, 1)
+shader_parameter/grout_color = Color(0.42, 0.48, 0.47, 1)
+shader_parameter/tile_size = 0.2
+shader_parameter/grout_width = 0.048
+shader_parameter/tile_roughness = 0.26
+shader_parameter/grout_roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="TileTrimMat"]
+albedo_color = Color(0.42, 0.52, 0.51, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="BathCeilingMat"]
+albedo_color = Color(0.87, 0.88, 0.87, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="OuterWallMat"]
+albedo_color = Color(0.79, 0.81, 0.79, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="CeramicMat"]
+albedo_color = Color(0.93, 0.94, 0.93, 1)
+roughness = 0.25
+
+[sub_resource type="StandardMaterial3D" id="WaterDarkMat"]
+albedo_color = Color(0.24, 0.34, 0.37, 1)
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="ChromeMat"]
+albedo_color = Color(0.78, 0.81, 0.83, 1)
+metallic = 0.85
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="ShowerPanMat"]
+albedo_color = Color(0.82, 0.85, 0.84, 1)
+roughness = 0.38
+
+[sub_resource type="ShaderMaterial" id="ShowerCurtainMat"]
+shader = ExtResource("CurtainShader")
+shader_parameter/curtain_color = Color(0.89, 0.92, 0.9, 1)
+shader_parameter/fold_tint = Color(0.75, 0.81, 0.79, 1)
+shader_parameter/curtain_alpha = 0.84
+shader_parameter/pleat_freq = 32.0
+shader_parameter/pleat_depth = 0.032
+shader_parameter/sway_speed = 1.15
+shader_parameter/sway_amount = 0.014
+shader_parameter/phase_offset = 0.0
+
+[sub_resource type="StandardMaterial3D" id="LampFixtureMat"]
+albedo_color = Color(0.96, 0.97, 0.95, 1)
+emission_enabled = true
+emission = Color(0.97, 0.98, 0.94, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="DuctSteelMat"]
+albedo_color = Color(0.42, 0.45, 0.47, 1)
+metallic = 0.62
+roughness = 0.52
+
+[sub_resource type="StandardMaterial3D" id="VentGrilleMat"]
+albedo_color = Color(0.56, 0.59, 0.6, 1)
+metallic = 0.5
+roughness = 0.46
+
+[sub_resource type="StandardMaterial3D" id="CopperPipeMat"]
+albedo_color = Color(0.58, 0.36, 0.24, 1)
+metallic = 0.72
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="BathFloorOverlayMesh"]
+material = SubResource("BathFloorTileMat")
+size = Vector3(1.73, 0.008, 4.14)
+
+[sub_resource type="BoxMesh" id="BathCeilOverlayMesh"]
+material = SubResource("BathCeilingMat")
+size = Vector3(1.73, 0.008, 4.14)
+
+[sub_resource type="BoxMesh" id="CenterWallNorthMesh"]
+material = SubResource("OuterWallMat")
+size = Vector3(0.18, 2.9, 0.74)
+
+[sub_resource type="BoxShape3D" id="CenterWallNorthShape"]
+size = Vector3(0.18, 2.9, 0.74)
+
+[sub_resource type="BoxMesh" id="CenterWallSouthMesh"]
+material = SubResource("OuterWallMat")
+size = Vector3(0.18, 2.9, 2.86)
+
+[sub_resource type="BoxShape3D" id="CenterWallSouthShape"]
+size = Vector3(0.18, 2.9, 2.86)
+
+[sub_resource type="BoxMesh" id="CenterWallVentHeaderMesh"]
+material = SubResource("OuterWallMat")
+size = Vector3(0.18, 1.7, 0.78)
+
+[sub_resource type="BoxShape3D" id="CenterWallVentHeaderShape"]
+size = Vector3(0.18, 1.7, 0.78)
+
+[sub_resource type="BoxMesh" id="NorthSouthWallMesh"]
+material = SubResource("OuterWallMat")
+size = Vector3(3.88, 2.9, 0.12)
+
+[sub_resource type="BoxShape3D" id="NorthSouthWallShape"]
+size = Vector3(3.88, 2.9, 0.12)
+
+[sub_resource type="BoxMesh" id="SideCornerWallMesh"]
+material = SubResource("OuterWallMat")
+size = Vector3(0.12, 2.9, 0.16)
+
+[sub_resource type="BoxShape3D" id="SideCornerWallShape"]
+size = Vector3(0.12, 2.9, 0.16)
+
+[sub_resource type="BoxMesh" id="SideDoorHeaderMesh"]
+material = SubResource("OuterWallMat")
+size = Vector3(0.12, 0.75, 1.04)
+
+[sub_resource type="BoxShape3D" id="SideDoorHeaderShape"]
+size = Vector3(0.12, 0.75, 1.04)
+
+[sub_resource type="BoxMesh" id="SideCenterWallMesh"]
+material = SubResource("OuterWallMat")
+size = Vector3(0.12, 2.9, 1.98)
+
+[sub_resource type="BoxShape3D" id="SideCenterWallShape"]
+size = Vector3(0.12, 2.9, 1.98)
+
+[sub_resource type="BoxMesh" id="WainscotCenterNorthMesh"]
+material = SubResource("WainscotTileMat")
+size = Vector3(0.012, 1.35, 0.62)
+
+[sub_resource type="BoxMesh" id="WainscotCenterSouthMesh"]
+material = SubResource("WainscotTileMat")
+size = Vector3(0.012, 1.35, 2.74)
+
+[sub_resource type="BoxMesh" id="WainscotCenterOverVentMesh"]
+material = SubResource("WainscotTileMat")
+size = Vector3(0.012, 0.15, 0.78)
+
+[sub_resource type="BoxMesh" id="WainscotShowerHighMesh"]
+material = SubResource("WainscotTileMat")
+size = Vector3(0.012, 0.87, 1.34)
+
+[sub_resource type="BoxMesh" id="WainscotEndMesh"]
+material = SubResource("WainscotTileMat")
+size = Vector3(1.73, 1.35, 0.012)
+
+[sub_resource type="BoxMesh" id="WainscotSideMidMesh"]
+material = SubResource("WainscotTileMat")
+size = Vector3(0.012, 1.35, 1.98)
+
+[sub_resource type="BoxMesh" id="TrimCenterLongMesh"]
+material = SubResource("TileTrimMat")
+size = Vector3(0.02, 0.032, 4.14)
+
+[sub_resource type="BoxMesh" id="TrimEndMesh"]
+material = SubResource("TileTrimMat")
+size = Vector3(1.73, 0.032, 0.02)
+
+[sub_resource type="BoxMesh" id="TrimSideMidMesh"]
+material = SubResource("TileTrimMat")
+size = Vector3(0.02, 0.032, 1.98)
+
+[sub_resource type="BoxMesh" id="DuctFloorFlushMesh"]
+material = SubResource("DuctSteelMat")
+size = Vector3(0.26, 0.01, 0.8)
+
+[sub_resource type="BoxMesh" id="DuctCeilMesh"]
+material = SubResource("DuctSteelMat")
+size = Vector3(0.26, 0.03, 0.84)
+
+[sub_resource type="BoxShape3D" id="DuctCeilShape"]
+size = Vector3(0.26, 0.03, 0.84)
+
+[sub_resource type="BoxMesh" id="DuctSideWallMesh"]
+material = SubResource("DuctSteelMat")
+size = Vector3(0.26, 1.181, 0.03)
+
+[sub_resource type="BoxShape3D" id="DuctSideWallShape"]
+size = Vector3(0.26, 1.181, 0.03)
+
+[sub_resource type="BoxMesh" id="DuctFlangeTopBottomMesh"]
+material = SubResource("VentGrilleMat")
+size = Vector3(0.024, 0.045, 0.795)
+
+[sub_resource type="BoxMesh" id="DuctFlangeSideMesh"]
+material = SubResource("VentGrilleMat")
+size = Vector3(0.024, 1.24, 0.045)
+
+[sub_resource type="CylinderMesh" id="DuctPipeMesh"]
+material = SubResource("CopperPipeMat")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.78
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="GrilleFrameVertMesh"]
+material = SubResource("VentGrilleMat")
+size = Vector3(0.028, 1.16, 0.045)
+
+[sub_resource type="BoxMesh" id="GrilleFrameHorizMesh"]
+material = SubResource("VentGrilleMat")
+size = Vector3(0.028, 0.045, 0.691)
+
+[sub_resource type="BoxMesh" id="GrilleLouverMesh"]
+material = SubResource("VentGrilleMat")
+size = Vector3(0.042, 0.018, 0.7)
+
+[sub_resource type="BoxShape3D" id="GrilleCollisionShape"]
+size = Vector3(0.04, 1.16, 0.78)
+
+[sub_resource type="BoxMesh" id="ShowerPanMesh"]
+material = SubResource("ShowerPanMat")
+size = Vector3(0.76, 0.036, 1.34)
+
+[sub_resource type="BoxMesh" id="ShowerCurbLongMesh"]
+material = SubResource("CeramicMat")
+size = Vector3(0.045, 0.05, 1.34)
+
+[sub_resource type="BoxMesh" id="ShowerCurbShortMesh"]
+material = SubResource("CeramicMat")
+size = Vector3(0.76, 0.05, 0.045)
+
+[sub_resource type="CylinderMesh" id="DrainMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.045
+bottom_radius = 0.045
+height = 0.01
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="ShowerPipeMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 1.02
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="ShowerArmMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.013
+bottom_radius = 0.013
+height = 0.24
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="ShowerHeadMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.025
+bottom_radius = 0.068
+height = 0.06
+radial_segments = 18
+
+[sub_resource type="BoxMesh" id="ShowerValvePlateMesh"]
+material = SubResource("ChromeMat")
+size = Vector3(0.022, 0.14, 0.24)
+
+[sub_resource type="CylinderMesh" id="KnobMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.045
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="CurtainRodLongMesh"]
+material = SubResource("ChromeMat")
+size = Vector3(0.02, 0.02, 1.32)
+
+[sub_resource type="BoxMesh" id="CurtainRodShortMesh"]
+material = SubResource("ChromeMat")
+size = Vector3(0.74, 0.02, 0.02)
+
+[sub_resource type="PlaneMesh" id="CurtainSidePanelMesh"]
+material = SubResource("ShowerCurtainMat")
+size = Vector2(0.68, 1.94)
+subdivide_width = 24
+subdivide_depth = 16
+
+[sub_resource type="PlaneMesh" id="CurtainFrontLongMesh"]
+material = SubResource("ShowerCurtainMat")
+size = Vector2(0.42, 1.94)
+subdivide_width = 18
+subdivide_depth = 16
+
+[sub_resource type="PlaneMesh" id="CurtainFrontShortMesh"]
+material = SubResource("ShowerCurtainMat")
+size = Vector2(0.2, 1.94)
+subdivide_width = 12
+subdivide_depth = 16
+
+[sub_resource type="TorusMesh" id="CurtainRingMesh"]
+material = SubResource("ChromeMat")
+inner_radius = 0.014
+outer_radius = 0.022
+rings = 10
+ring_segments = 10
+
+[sub_resource type="BoxMesh" id="ToiletTankMesh"]
+material = SubResource("CeramicMat")
+size = Vector3(0.18, 0.38, 0.38)
+
+[sub_resource type="BoxMesh" id="ToiletTankLidMesh"]
+material = SubResource("CeramicMat")
+size = Vector3(0.2, 0.032, 0.4)
+
+[sub_resource type="CylinderMesh" id="ToiletPedestalMesh"]
+material = SubResource("CeramicMat")
+top_radius = 0.12
+bottom_radius = 0.15
+height = 0.36
+radial_segments = 18
+
+[sub_resource type="CylinderMesh" id="ToiletBowlMesh"]
+material = SubResource("CeramicMat")
+top_radius = 0.19
+bottom_radius = 0.14
+height = 0.18
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="ToiletWaterMesh"]
+material = SubResource("WaterDarkMat")
+top_radius = 0.135
+bottom_radius = 0.135
+height = 0.01
+radial_segments = 18
+
+[sub_resource type="CylinderMesh" id="ToiletSeatMesh"]
+material = SubResource("CeramicMat")
+top_radius = 0.195
+bottom_radius = 0.195
+height = 0.028
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="ToiletConnectorMesh"]
+material = SubResource("CeramicMat")
+size = Vector3(0.24, 0.24, 0.24)
+
+[sub_resource type="BoxMesh" id="FlushLeverMesh"]
+material = SubResource("ChromeMat")
+size = Vector3(0.03, 0.018, 0.07)
+
+[sub_resource type="BoxShape3D" id="ToiletCollisionShape"]
+size = Vector3(0.62, 0.8, 0.42)
+
+[sub_resource type="BoxMesh" id="BathLampFixtureMesh"]
+material = SubResource("LampFixtureMat")
+size = Vector3(0.32, 0.05, 0.68)
+
+[node name="PatientBathroomsIntact" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="LeftBathFloor" type="MeshInstance3D" parent="Structure"]
+position = Vector3(-0.955, 0.004, 0)
+mesh = SubResource("BathFloorOverlayMesh")
+
+[node name="RightBathFloor" type="MeshInstance3D" parent="Structure"]
+position = Vector3(0.955, 0.004, 0)
+mesh = SubResource("BathFloorOverlayMesh")
+
+[node name="LeftBathCeiling" type="MeshInstance3D" parent="Structure"]
+position = Vector3(-0.955, 2.896, 0)
+mesh = SubResource("BathCeilOverlayMesh")
+
+[node name="RightBathCeiling" type="MeshInstance3D" parent="Structure"]
+position = Vector3(0.955, 2.896, 0)
+mesh = SubResource("BathCeilOverlayMesh")
+
+[node name="CenterWallNorth" type="StaticBody3D" parent="Structure"]
+position = Vector3(0, 1.45, -1.82)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/CenterWallNorth"]
+mesh = SubResource("CenterWallNorthMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/CenterWallNorth"]
+shape = SubResource("CenterWallNorthShape")
+
+[node name="CenterWallSouth" type="StaticBody3D" parent="Structure"]
+position = Vector3(0, 1.45, 0.76)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/CenterWallSouth"]
+mesh = SubResource("CenterWallSouthMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/CenterWallSouth"]
+shape = SubResource("CenterWallSouthShape")
+
+[node name="CenterWallVentHeader" type="StaticBody3D" parent="Structure"]
+position = Vector3(0, 2.05, -1.06)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/CenterWallVentHeader"]
+mesh = SubResource("CenterWallVentHeaderMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/CenterWallVentHeader"]
+shape = SubResource("CenterWallVentHeaderShape")
+
+[node name="NorthWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(0, 1.45, -2.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/NorthWall"]
+mesh = SubResource("NorthSouthWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/NorthWall"]
+shape = SubResource("NorthSouthWallShape")
+
+[node name="SouthWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(0, 1.45, 2.13)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/SouthWall"]
+mesh = SubResource("NorthSouthWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthWall"]
+shape = SubResource("NorthSouthWallShape")
+
+[node name="WestWallNorthCorner" type="StaticBody3D" parent="Structure"]
+position = Vector3(-1.88, 1.45, -2.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WestWallNorthCorner"]
+mesh = SubResource("SideCornerWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/WestWallNorthCorner"]
+shape = SubResource("SideCornerWallShape")
+
+[node name="WestWallDoorAHeader" type="StaticBody3D" parent="Structure"]
+position = Vector3(-1.88, 2.525, -1.51)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WestWallDoorAHeader"]
+mesh = SubResource("SideDoorHeaderMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/WestWallDoorAHeader"]
+shape = SubResource("SideDoorHeaderShape")
+
+[node name="WestWallCenterSeg" type="StaticBody3D" parent="Structure"]
+position = Vector3(-1.88, 1.45, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WestWallCenterSeg"]
+mesh = SubResource("SideCenterWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/WestWallCenterSeg"]
+shape = SubResource("SideCenterWallShape")
+
+[node name="WestWallDoorCHeader" type="StaticBody3D" parent="Structure"]
+position = Vector3(-1.88, 2.525, 1.51)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WestWallDoorCHeader"]
+mesh = SubResource("SideDoorHeaderMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/WestWallDoorCHeader"]
+shape = SubResource("SideDoorHeaderShape")
+
+[node name="WestWallSouthCorner" type="StaticBody3D" parent="Structure"]
+position = Vector3(-1.88, 1.45, 2.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WestWallSouthCorner"]
+mesh = SubResource("SideCornerWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/WestWallSouthCorner"]
+shape = SubResource("SideCornerWallShape")
+
+[node name="EastWallNorthCorner" type="StaticBody3D" parent="Structure"]
+position = Vector3(1.88, 1.45, -2.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EastWallNorthCorner"]
+mesh = SubResource("SideCornerWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EastWallNorthCorner"]
+shape = SubResource("SideCornerWallShape")
+
+[node name="EastWallDoorBHeader" type="StaticBody3D" parent="Structure"]
+position = Vector3(1.88, 2.525, -1.51)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EastWallDoorBHeader"]
+mesh = SubResource("SideDoorHeaderMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EastWallDoorBHeader"]
+shape = SubResource("SideDoorHeaderShape")
+
+[node name="EastWallCenterSeg" type="StaticBody3D" parent="Structure"]
+position = Vector3(1.88, 1.45, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EastWallCenterSeg"]
+mesh = SubResource("SideCenterWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EastWallCenterSeg"]
+shape = SubResource("SideCenterWallShape")
+
+[node name="EastWallDoorFatherHeader" type="StaticBody3D" parent="Structure"]
+position = Vector3(1.88, 2.525, 1.51)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EastWallDoorFatherHeader"]
+mesh = SubResource("SideDoorHeaderMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EastWallDoorFatherHeader"]
+shape = SubResource("SideDoorHeaderShape")
+
+[node name="EastWallSouthCorner" type="StaticBody3D" parent="Structure"]
+position = Vector3(1.88, 1.45, 2.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EastWallSouthCorner"]
+mesh = SubResource("SideCornerWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EastWallSouthCorner"]
+shape = SubResource("SideCornerWallShape")
+
+[node name="TileWainscot" type="Node3D" parent="Structure"]
+
+[node name="LeftCenterNorthTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-0.096, 0.675, -1.76)
+mesh = SubResource("WainscotCenterNorthMesh")
+
+[node name="LeftCenterSouthTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-0.096, 0.675, 0.7)
+mesh = SubResource("WainscotCenterSouthMesh")
+
+[node name="LeftCenterOverVentTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-0.096, 1.275, -1.06)
+mesh = SubResource("WainscotCenterOverVentMesh")
+
+[node name="LeftShowerHighTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-0.096, 1.785, 0.06)
+mesh = SubResource("WainscotShowerHighMesh")
+
+[node name="LeftNorthTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-0.955, 0.675, -2.064)
+mesh = SubResource("WainscotEndMesh")
+
+[node name="LeftSouthTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-0.955, 0.675, 2.064)
+mesh = SubResource("WainscotEndMesh")
+
+[node name="LeftWestMidTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-1.814, 0.675, 0)
+mesh = SubResource("WainscotSideMidMesh")
+
+[node name="LeftCenterTrim" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-0.1, 1.355, 0)
+mesh = SubResource("TrimCenterLongMesh")
+
+[node name="LeftNorthTrim" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-0.955, 1.355, -2.06)
+mesh = SubResource("TrimEndMesh")
+
+[node name="LeftSouthTrim" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-0.955, 1.355, 2.06)
+mesh = SubResource("TrimEndMesh")
+
+[node name="LeftWestMidTrim" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(-1.81, 1.355, 0)
+mesh = SubResource("TrimSideMidMesh")
+
+[node name="RightCenterNorthTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(0.096, 0.675, -1.76)
+mesh = SubResource("WainscotCenterNorthMesh")
+
+[node name="RightCenterSouthTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(0.096, 0.675, 0.7)
+mesh = SubResource("WainscotCenterSouthMesh")
+
+[node name="RightCenterOverVentTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(0.096, 1.275, -1.06)
+mesh = SubResource("WainscotCenterOverVentMesh")
+
+[node name="RightShowerHighTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(0.096, 1.785, 0.06)
+mesh = SubResource("WainscotShowerHighMesh")
+
+[node name="RightNorthTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(0.955, 0.675, -2.064)
+mesh = SubResource("WainscotEndMesh")
+
+[node name="RightSouthTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(0.955, 0.675, 2.064)
+mesh = SubResource("WainscotEndMesh")
+
+[node name="RightEastMidTile" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(1.814, 0.675, 0)
+mesh = SubResource("WainscotSideMidMesh")
+
+[node name="RightCenterTrim" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(0.1, 1.355, 0)
+mesh = SubResource("TrimCenterLongMesh")
+
+[node name="RightNorthTrim" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(0.955, 1.355, -2.06)
+mesh = SubResource("TrimEndMesh")
+
+[node name="RightSouthTrim" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(0.955, 1.355, 2.06)
+mesh = SubResource("TrimEndMesh")
+
+[node name="RightEastMidTrim" type="MeshInstance3D" parent="Structure/TileWainscot"]
+position = Vector3(1.81, 1.355, 0)
+mesh = SubResource("TrimSideMidMesh")
+
+[node name="VentPassage" type="Node3D" parent="."]
+position = Vector3(0, 0, -1.06)
+
+[node name="DuctFloor" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(0, 0.006, 0)
+mesh = SubResource("DuctFloorFlushMesh")
+
+[node name="DuctCeiling" type="StaticBody3D" parent="VentPassage"]
+position = Vector3(0, 1.207, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VentPassage/DuctCeiling"]
+mesh = SubResource("DuctCeilMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VentPassage/DuctCeiling"]
+shape = SubResource("DuctCeilShape")
+
+[node name="DuctSideNorth" type="StaticBody3D" parent="VentPassage"]
+position = Vector3(0, 0.6015, -0.397)
+
+[node name="Mesh" type="MeshInstance3D" parent="VentPassage/DuctSideNorth"]
+mesh = SubResource("DuctSideWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VentPassage/DuctSideNorth"]
+shape = SubResource("DuctSideWallShape")
+
+[node name="DuctSideSouth" type="StaticBody3D" parent="VentPassage"]
+position = Vector3(0, 0.6015, 0.397)
+
+[node name="Mesh" type="MeshInstance3D" parent="VentPassage/DuctSideSouth"]
+mesh = SubResource("DuctSideWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VentPassage/DuctSideSouth"]
+shape = SubResource("DuctSideWallShape")
+
+[node name="LeftFlangeTop" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(-0.125, 1.225, 0)
+mesh = SubResource("DuctFlangeTopBottomMesh")
+
+[node name="LeftFlangeBottom" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(-0.125, 0.022, 0)
+mesh = SubResource("DuctFlangeTopBottomMesh")
+
+[node name="LeftFlangeNorth" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(-0.125, 0.62, -0.42)
+mesh = SubResource("DuctFlangeSideMesh")
+
+[node name="LeftFlangeSouth" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(-0.125, 0.62, 0.42)
+mesh = SubResource("DuctFlangeSideMesh")
+
+[node name="RightFlangeTop" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(0.125, 1.225, 0)
+mesh = SubResource("DuctFlangeTopBottomMesh")
+
+[node name="RightFlangeBottom" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(0.125, 0.022, 0)
+mesh = SubResource("DuctFlangeTopBottomMesh")
+
+[node name="RightFlangeNorth" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(0.125, 0.62, -0.42)
+mesh = SubResource("DuctFlangeSideMesh")
+
+[node name="RightFlangeSouth" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(0.125, 0.62, 0.42)
+mesh = SubResource("DuctFlangeSideMesh")
+
+[node name="PipeTopWest" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(-0.055, 1.155, 0)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("DuctPipeMesh")
+
+[node name="PipeTopEast" type="MeshInstance3D" parent="VentPassage"]
+position = Vector3(0.055, 1.155, 0)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("DuctPipeMesh")
+
+[node name="FixedGrille" type="StaticBody3D" parent="VentPassage"]
+position = Vector3(0, 0.02, 0.39)
+
+[node name="FrameSouth" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.585, -0.022)
+mesh = SubResource("GrilleFrameVertMesh")
+
+[node name="FrameNorth" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.585, -0.758)
+mesh = SubResource("GrilleFrameVertMesh")
+
+[node name="FrameTop" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 1.145, -0.39)
+mesh = SubResource("GrilleFrameHorizMesh")
+
+[node name="FrameBottom" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.025, -0.39)
+mesh = SubResource("GrilleFrameHorizMesh")
+
+[node name="Louver1" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.12, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="Louver2" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.22, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="Louver3" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.32, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="Louver4" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.42, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="Louver5" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.52, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="Louver6" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.62, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="Louver7" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.72, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="Louver8" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.82, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="Louver9" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.92, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="Louver10" type="MeshInstance3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 1.02, -0.39)
+rotation = Vector3(0, 0, 0.58)
+mesh = SubResource("GrilleLouverMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VentPassage/FixedGrille"]
+position = Vector3(0, 0.585, -0.39)
+shape = SubResource("GrilleCollisionShape")
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="DoorFromRoomA" parent="Doors" instance=ExtResource("HospitalDoor")]
+position = Vector3(-1.88, 0, -1.51)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="DoorFromRoomC" parent="Doors" instance=ExtResource("HospitalDoorRight")]
+position = Vector3(-1.88, 0, 1.51)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="DoorFromRoomB" parent="Doors" instance=ExtResource("HospitalDoorRight")]
+position = Vector3(1.88, 0, -1.51)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="DoorFromFatherRoom" parent="Doors" instance=ExtResource("HospitalDoor")]
+position = Vector3(1.88, 0, 1.51)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="LeftBathroom" type="Node3D" parent="."]
+
+[node name="Shower" type="Node3D" parent="LeftBathroom"]
+position = Vector3(-0.09, 0, 0.06)
+
+[node name="Pan" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.38, 0.022, 0)
+mesh = SubResource("ShowerPanMesh")
+
+[node name="CurbFront" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.74, 0.03, 0)
+mesh = SubResource("ShowerCurbLongMesh")
+
+[node name="CurbNorth" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.38, 0.03, -0.65)
+mesh = SubResource("ShowerCurbShortMesh")
+
+[node name="CurbSouth" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.38, 0.03, 0.65)
+mesh = SubResource("ShowerCurbShortMesh")
+
+[node name="Drain" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.38, 0.042, 0)
+mesh = SubResource("DrainMesh")
+
+[node name="ValvePlate" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.022, 1.12, 0)
+mesh = SubResource("ShowerValvePlateMesh")
+
+[node name="HotKnob" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.048, 1.12, -0.07)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("KnobMesh")
+
+[node name="ColdKnob" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.048, 1.12, 0.07)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("KnobMesh")
+
+[node name="RiserPipe" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.038, 1.65, 0)
+mesh = SubResource("ShowerPipeMesh")
+
+[node name="ShowerArm" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.15, 2.12, 0)
+rotation = Vector3(0, 0, 1.32)
+mesh = SubResource("ShowerArmMesh")
+
+[node name="ShowerHead" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.27, 2.06, 0)
+rotation = Vector3(0, 0, -0.45)
+mesh = SubResource("ShowerHeadMesh")
+
+[node name="CurtainRodFront" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.74, 2.12, 0)
+mesh = SubResource("CurtainRodLongMesh")
+
+[node name="CurtainRodNorth" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.38, 2.12, -0.65)
+mesh = SubResource("CurtainRodShortMesh")
+
+[node name="CurtainRodSouth" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.38, 2.12, 0.65)
+mesh = SubResource("CurtainRodShortMesh")
+
+[node name="CurtainNorth" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.39, 1.11, -0.65)
+rotation = Vector3(1.5707963, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CurtainSidePanelMesh")
+
+[node name="CurtainSouth" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.39, 1.11, 0.65)
+rotation = Vector3(1.5707963, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CurtainSidePanelMesh")
+
+[node name="CurtainFrontN" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.74, 1.11, -0.49)
+rotation = Vector3(1.5707963, 1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("CurtainFrontShortMesh")
+
+[node name="CurtainFrontS" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.74, 1.11, 0.38)
+rotation = Vector3(1.5707963, 1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("CurtainFrontLongMesh")
+
+[node name="RingN1" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.14, 2.105, -0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingN2" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.38, 2.105, -0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingN3" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.62, 2.105, -0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingS1" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.14, 2.105, 0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingS2" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.38, 2.105, 0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingS3" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.62, 2.105, 0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingFN" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.74, 2.105, -0.5)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingFS1" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.74, 2.105, 0.24)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingFS2" type="MeshInstance3D" parent="LeftBathroom/Shower"]
+position = Vector3(-0.74, 2.105, 0.46)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="Sink" parent="LeftBathroom" instance=ExtResource("SinkScene")]
+position = Vector3(-1.82, 0, 0)
+
+[node name="ToiletNorth" type="StaticBody3D" parent="LeftBathroom"]
+position = Vector3(-0.09, 0, -1.72)
+
+[node name="Tank" type="MeshInstance3D" parent="LeftBathroom/ToiletNorth"]
+position = Vector3(-0.11, 0.61, 0)
+mesh = SubResource("ToiletTankMesh")
+
+[node name="TankLid" type="MeshInstance3D" parent="LeftBathroom/ToiletNorth"]
+position = Vector3(-0.11, 0.81, 0)
+mesh = SubResource("ToiletTankLidMesh")
+
+[node name="FlushLever" type="MeshInstance3D" parent="LeftBathroom/ToiletNorth"]
+position = Vector3(-0.14, 0.74, 0.21)
+mesh = SubResource("FlushLeverMesh")
+
+[node name="Connector" type="MeshInstance3D" parent="LeftBathroom/ToiletNorth"]
+position = Vector3(-0.22, 0.31, 0)
+mesh = SubResource("ToiletConnectorMesh")
+
+[node name="Pedestal" type="MeshInstance3D" parent="LeftBathroom/ToiletNorth"]
+position = Vector3(-0.42, 0.18, 0)
+mesh = SubResource("ToiletPedestalMesh")
+
+[node name="Bowl" type="MeshInstance3D" parent="LeftBathroom/ToiletNorth"]
+position = Vector3(-0.42, 0.34, 0)
+mesh = SubResource("ToiletBowlMesh")
+
+[node name="Water" type="MeshInstance3D" parent="LeftBathroom/ToiletNorth"]
+position = Vector3(-0.42, 0.426, 0)
+mesh = SubResource("ToiletWaterMesh")
+
+[node name="Seat" type="MeshInstance3D" parent="LeftBathroom/ToiletNorth"]
+position = Vector3(-0.42, 0.442, 0)
+mesh = SubResource("ToiletSeatMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftBathroom/ToiletNorth"]
+position = Vector3(-0.32, 0.41, 0)
+shape = SubResource("ToiletCollisionShape")
+
+[node name="ToiletSouth" type="StaticBody3D" parent="LeftBathroom"]
+position = Vector3(-0.09, 0, 1.62)
+
+[node name="Tank" type="MeshInstance3D" parent="LeftBathroom/ToiletSouth"]
+position = Vector3(-0.11, 0.61, 0)
+mesh = SubResource("ToiletTankMesh")
+
+[node name="TankLid" type="MeshInstance3D" parent="LeftBathroom/ToiletSouth"]
+position = Vector3(-0.11, 0.81, 0)
+mesh = SubResource("ToiletTankLidMesh")
+
+[node name="FlushLever" type="MeshInstance3D" parent="LeftBathroom/ToiletSouth"]
+position = Vector3(-0.14, 0.74, -0.21)
+mesh = SubResource("FlushLeverMesh")
+
+[node name="Connector" type="MeshInstance3D" parent="LeftBathroom/ToiletSouth"]
+position = Vector3(-0.22, 0.31, 0)
+mesh = SubResource("ToiletConnectorMesh")
+
+[node name="Pedestal" type="MeshInstance3D" parent="LeftBathroom/ToiletSouth"]
+position = Vector3(-0.42, 0.18, 0)
+mesh = SubResource("ToiletPedestalMesh")
+
+[node name="Bowl" type="MeshInstance3D" parent="LeftBathroom/ToiletSouth"]
+position = Vector3(-0.42, 0.34, 0)
+mesh = SubResource("ToiletBowlMesh")
+
+[node name="Water" type="MeshInstance3D" parent="LeftBathroom/ToiletSouth"]
+position = Vector3(-0.42, 0.426, 0)
+mesh = SubResource("ToiletWaterMesh")
+
+[node name="Seat" type="MeshInstance3D" parent="LeftBathroom/ToiletSouth"]
+position = Vector3(-0.42, 0.442, 0)
+mesh = SubResource("ToiletSeatMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftBathroom/ToiletSouth"]
+position = Vector3(-0.32, 0.41, 0)
+shape = SubResource("ToiletCollisionShape")
+
+[node name="CeilingFixture" type="MeshInstance3D" parent="LeftBathroom"]
+position = Vector3(-0.98, 2.865, 0)
+cast_shadow = 0
+mesh = SubResource("BathLampFixtureMesh")
+
+[node name="CeilingLight" type="OmniLight3D" parent="LeftBathroom"]
+position = Vector3(-0.98, 2.66, 0)
+light_color = Color(0.95, 0.98, 0.97, 1)
+light_energy = 1.05
+omni_range = 5.5
+
+[node name="RightBathroom" type="Node3D" parent="."]
+
+[node name="Shower" type="Node3D" parent="RightBathroom"]
+position = Vector3(0.09, 0, 0.06)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Pan" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.38, 0.022, 0)
+mesh = SubResource("ShowerPanMesh")
+
+[node name="CurbFront" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.74, 0.03, 0)
+mesh = SubResource("ShowerCurbLongMesh")
+
+[node name="CurbNorth" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.38, 0.03, -0.65)
+mesh = SubResource("ShowerCurbShortMesh")
+
+[node name="CurbSouth" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.38, 0.03, 0.65)
+mesh = SubResource("ShowerCurbShortMesh")
+
+[node name="Drain" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.38, 0.042, 0)
+mesh = SubResource("DrainMesh")
+
+[node name="ValvePlate" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.022, 1.12, 0)
+mesh = SubResource("ShowerValvePlateMesh")
+
+[node name="HotKnob" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.048, 1.12, -0.07)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("KnobMesh")
+
+[node name="ColdKnob" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.048, 1.12, 0.07)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("KnobMesh")
+
+[node name="RiserPipe" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.038, 1.65, 0)
+mesh = SubResource("ShowerPipeMesh")
+
+[node name="ShowerArm" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.15, 2.12, 0)
+rotation = Vector3(0, 0, 1.32)
+mesh = SubResource("ShowerArmMesh")
+
+[node name="ShowerHead" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.27, 2.06, 0)
+rotation = Vector3(0, 0, -0.45)
+mesh = SubResource("ShowerHeadMesh")
+
+[node name="CurtainRodFront" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.74, 2.12, 0)
+mesh = SubResource("CurtainRodLongMesh")
+
+[node name="CurtainRodNorth" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.38, 2.12, -0.65)
+mesh = SubResource("CurtainRodShortMesh")
+
+[node name="CurtainRodSouth" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.38, 2.12, 0.65)
+mesh = SubResource("CurtainRodShortMesh")
+
+[node name="CurtainNorth" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.39, 1.11, -0.65)
+rotation = Vector3(1.5707963, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CurtainSidePanelMesh")
+
+[node name="CurtainSouth" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.39, 1.11, 0.65)
+rotation = Vector3(1.5707963, 0, 0)
+cast_shadow = 0
+mesh = SubResource("CurtainSidePanelMesh")
+
+[node name="CurtainFrontN" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.74, 1.11, -0.49)
+rotation = Vector3(1.5707963, 1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("CurtainFrontShortMesh")
+
+[node name="CurtainFrontS" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.74, 1.11, 0.38)
+rotation = Vector3(1.5707963, 1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("CurtainFrontLongMesh")
+
+[node name="RingN1" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.14, 2.105, -0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingN2" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.38, 2.105, -0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingN3" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.62, 2.105, -0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingS1" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.14, 2.105, 0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingS2" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.38, 2.105, 0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingS3" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.62, 2.105, 0.65)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingFN" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.74, 2.105, -0.5)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingFS1" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.74, 2.105, 0.24)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="RingFS2" type="MeshInstance3D" parent="RightBathroom/Shower"]
+position = Vector3(-0.74, 2.105, 0.46)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CurtainRingMesh")
+
+[node name="Sink" parent="RightBathroom" instance=ExtResource("SinkScene")]
+position = Vector3(1.82, 0, 0)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="ToiletNorth" type="StaticBody3D" parent="RightBathroom"]
+position = Vector3(0.09, 0, -1.72)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Tank" type="MeshInstance3D" parent="RightBathroom/ToiletNorth"]
+position = Vector3(-0.11, 0.61, 0)
+mesh = SubResource("ToiletTankMesh")
+
+[node name="TankLid" type="MeshInstance3D" parent="RightBathroom/ToiletNorth"]
+position = Vector3(-0.11, 0.81, 0)
+mesh = SubResource("ToiletTankLidMesh")
+
+[node name="FlushLever" type="MeshInstance3D" parent="RightBathroom/ToiletNorth"]
+position = Vector3(-0.14, 0.74, -0.21)
+mesh = SubResource("FlushLeverMesh")
+
+[node name="Connector" type="MeshInstance3D" parent="RightBathroom/ToiletNorth"]
+position = Vector3(-0.22, 0.31, 0)
+mesh = SubResource("ToiletConnectorMesh")
+
+[node name="Pedestal" type="MeshInstance3D" parent="RightBathroom/ToiletNorth"]
+position = Vector3(-0.42, 0.18, 0)
+mesh = SubResource("ToiletPedestalMesh")
+
+[node name="Bowl" type="MeshInstance3D" parent="RightBathroom/ToiletNorth"]
+position = Vector3(-0.42, 0.34, 0)
+mesh = SubResource("ToiletBowlMesh")
+
+[node name="Water" type="MeshInstance3D" parent="RightBathroom/ToiletNorth"]
+position = Vector3(-0.42, 0.426, 0)
+mesh = SubResource("ToiletWaterMesh")
+
+[node name="Seat" type="MeshInstance3D" parent="RightBathroom/ToiletNorth"]
+position = Vector3(-0.42, 0.442, 0)
+mesh = SubResource("ToiletSeatMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightBathroom/ToiletNorth"]
+position = Vector3(-0.32, 0.41, 0)
+shape = SubResource("ToiletCollisionShape")
+
+[node name="ToiletSouth" type="StaticBody3D" parent="RightBathroom"]
+position = Vector3(0.09, 0, 1.62)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Tank" type="MeshInstance3D" parent="RightBathroom/ToiletSouth"]
+position = Vector3(-0.11, 0.61, 0)
+mesh = SubResource("ToiletTankMesh")
+
+[node name="TankLid" type="MeshInstance3D" parent="RightBathroom/ToiletSouth"]
+position = Vector3(-0.11, 0.81, 0)
+mesh = SubResource("ToiletTankLidMesh")
+
+[node name="FlushLever" type="MeshInstance3D" parent="RightBathroom/ToiletSouth"]
+position = Vector3(-0.14, 0.74, 0.21)
+mesh = SubResource("FlushLeverMesh")
+
+[node name="Connector" type="MeshInstance3D" parent="RightBathroom/ToiletSouth"]
+position = Vector3(-0.22, 0.31, 0)
+mesh = SubResource("ToiletConnectorMesh")
+
+[node name="Pedestal" type="MeshInstance3D" parent="RightBathroom/ToiletSouth"]
+position = Vector3(-0.42, 0.18, 0)
+mesh = SubResource("ToiletPedestalMesh")
+
+[node name="Bowl" type="MeshInstance3D" parent="RightBathroom/ToiletSouth"]
+position = Vector3(-0.42, 0.34, 0)
+mesh = SubResource("ToiletBowlMesh")
+
+[node name="Water" type="MeshInstance3D" parent="RightBathroom/ToiletSouth"]
+position = Vector3(-0.42, 0.426, 0)
+mesh = SubResource("ToiletWaterMesh")
+
+[node name="Seat" type="MeshInstance3D" parent="RightBathroom/ToiletSouth"]
+position = Vector3(-0.42, 0.442, 0)
+mesh = SubResource("ToiletSeatMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightBathroom/ToiletSouth"]
+position = Vector3(-0.32, 0.41, 0)
+shape = SubResource("ToiletCollisionShape")
+
+[node name="CeilingFixture" type="MeshInstance3D" parent="RightBathroom"]
+position = Vector3(0.98, 2.865, 0)
+cast_shadow = 0
+mesh = SubResource("BathLampFixtureMesh")
+
+[node name="CeilingLight" type="OmniLight3D" parent="RightBathroom"]
+position = Vector3(0.98, 2.66, 0)
+light_color = Color(0.95, 0.98, 0.97, 1)
+light_energy = 1.05
+omni_range = 5.5

@@ -70,6 +70,19 @@ Este checklist divide a construção da **Primeira Versão Jogável (MVP)** em t
 - [ ] Configurar `WorldEnvironment` sombrio (preto e azul-petróleo escuro) para o Presente.
 - **Critério de Teste / Aceite:** É possível caminhar do Quarto do Pai pelo corredor até entrar na Safe Room; `NavigationRegion3D` compila sem erros e não gera malha navegável dentro da Safe Room.
 
+### Tarefa #6.1: Manipulação Física de Objetos do Cenário (Lixeiras, Cadeiras e Carrinho/Maca)
+- [ ] Configurar ação de input `grab_prop` (Botão Esquerdo do Mouse — `LMB`) e criar `res://scripts/player/prop_grabber.gd` (componente filho da câmera, mantendo `player.gd` enxuto e sem pulo) + `res://scripts/interactables/grabbable_prop.gd`.
+- [ ] Converter móveis selecionados para `RigidBody3D` com `GrabbableProp` em dois perfis físicos:
+  - **Leve (lixeiras):** massa baixa, pode ser erguido e movido diante da câmera;
+  - **Arrasto de chão (cadeiras e `StretcherCart`):** massa maior com `axis_lock_angular_x/z` para deslizar/girar sobre o piso sem capotar e redução proporcional da velocidade do jogador enquanto segura.
+- [ ] Validar todas as salvaguardas técnicas obrigatórias:
+  - Movimento por força/velocidade física (nunca atravessar paredes, pisos ou portas) e soltura automática se a distância exceder o limite;
+  - Nenhuma elevação involuntária, *prop-flying*, travamento ou empurrão anômalo da cápsula do jogador ao encostar ou segurar o objeto;
+  - Portas (`DoorInteractable`) e navegação (`NavigationRegion3D` / IA do monstro) não sofrem travamento permanente: implementar destruição dos objetos movíveis (`destroy_by_monster()` em `GrabbableProp`) quando o monstro passar por eles — removendo bloqueio físico imediatamente, soltando caso o jogador esteja segurando, exibindo destroços/feedback visual e gancho de SFX;
+  - Posição e integridade dos objetos restauradas de forma limpa ao reiniciar a cena;
+  - Gancho pronto para emitir `StimulusEvent` (`VIBRATION`/`SOUND`) no `StimulusBus` em impactos ou arrasto brusco.
+- **Critério de Teste / Aceite:** Segurar o botão esquerdo permite mover lixeiras livremente e arrastar cadeiras e o carrinho/maca de forma natural e pesada; nenhum objeto atravessa paredes, lança/eleva o jogador ou trava portas/console da Godot, e o contrato de destruição pelo monstro destrói/libera a passagem sem erro (inclusive se o objeto estiver sendo segurado).
+
 ---
 
 ## Fase 3 — Investigação, Inventário Simples e Troca Presente ↔ Passado

@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/door_interactable.gd" id="DoorScript"]
+
+[sub_resource type="StandardMaterial3D" id="TrimMat"]
+albedo_color = Color(0.46, 0.35, 0.25, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="DoorMat"]
+albedo_color = Color(0.54, 0.39, 0.25, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="KickplateMat"]
+albedo_color = Color(0.58, 0.6, 0.61, 1)
+metallic = 0.55
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="HandleMat"]
+albedo_color = Color(0.24, 0.26, 0.28, 1)
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="VisionWindowFrameMat"]
+albedo_color = Color(0.32, 0.25, 0.19, 1)
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="VisionGlassMat"]
+albedo_color = Color(0.11, 0.13, 0.14, 1)
+metallic = 0.15
+roughness = 0.22
+
+[sub_resource type="BoxMesh" id="DoorJambMesh"]
+material = SubResource("TrimMat")
+size = Vector3(0.05, 2.15, 0.26)
+
+[sub_resource type="BoxShape3D" id="DoorJambShape"]
+size = Vector3(0.05, 2.15, 0.26)
+
+[sub_resource type="BoxMesh" id="DoorLintelMesh"]
+material = SubResource("TrimMat")
+size = Vector3(2.1, 0.05, 0.26)
+
+[sub_resource type="BoxMesh" id="DoorSideStopMesh"]
+material = SubResource("TrimMat")
+size = Vector3(0.025, 2.11, 0.04)
+
+[sub_resource type="BoxMesh" id="DoorTopStopMesh"]
+material = SubResource("TrimMat")
+size = Vector3(2.0, 0.025, 0.04)
+
+[sub_resource type="BoxMesh" id="DoorLeafMesh"]
+material = SubResource("DoorMat")
+size = Vector3(0.996, 2.108, 0.055)
+
+[sub_resource type="BoxShape3D" id="DoorLeafShape"]
+size = Vector3(0.996, 2.108, 0.055)
+
+[sub_resource type="BoxMesh" id="KickplateMesh"]
+material = SubResource("KickplateMat")
+size = Vector3(0.92, 0.3, 0.062)
+
+[sub_resource type="BoxMesh" id="PushBarMountMesh"]
+material = SubResource("HandleMat")
+size = Vector3(0.045, 0.045, 0.13)
+
+[sub_resource type="BoxMesh" id="PushBarMesh"]
+material = SubResource("KickplateMat")
+size = Vector3(0.68, 0.036, 0.036)
+
+[sub_resource type="BoxMesh" id="AstragalMesh"]
+material = SubResource("TrimMat")
+size = Vector3(0.036, 2.108, 0.072)
+
+[sub_resource type="BoxMesh" id="VisionFrameMesh"]
+material = SubResource("VisionWindowFrameMat")
+size = Vector3(0.28, 0.68, 0.064)
+
+[sub_resource type="BoxMesh" id="VisionGlassMesh"]
+material = SubResource("VisionGlassMat")
+size = Vector3(0.22, 0.62, 0.068)
+
+[node name="HospitalDoubleDoor" type="Node3D"]
+script = ExtResource("DoorScript")
+open_angle_degrees = 90.0
+secondary_hinge_path = NodePath("SecondaryHinge")
+secondary_open_angle_degrees = -90.0
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="LeftJamb" type="StaticBody3D" parent="Frame"]
+position = Vector3(-1.02, 1.075, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Frame/LeftJamb"]
+mesh = SubResource("DoorJambMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Frame/LeftJamb"]
+shape = SubResource("DoorJambShape")
+
+[node name="RightJamb" type="StaticBody3D" parent="Frame"]
+position = Vector3(1.02, 1.075, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Frame/RightJamb"]
+mesh = SubResource("DoorJambMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Frame/RightJamb"]
+shape = SubResource("DoorJambShape")
+
+[node name="TopTrim" type="MeshInstance3D" parent="Frame"]
+position = Vector3(0, 2.125, 0)
+mesh = SubResource("DoorLintelMesh")
+
+[node name="LeftStop" type="MeshInstance3D" parent="Frame"]
+position = Vector3(-0.99, 1.055, 0.008)
+mesh = SubResource("DoorSideStopMesh")
+
+[node name="RightStop" type="MeshInstance3D" parent="Frame"]
+position = Vector3(0.99, 1.055, 0.008)
+mesh = SubResource("DoorSideStopMesh")
+
+[node name="TopStop" type="MeshInstance3D" parent="Frame"]
+position = Vector3(0, 2.098, 0.008)
+mesh = SubResource("DoorTopStopMesh")
+
+[node name="Hinge" type="AnimatableBody3D" parent="."]
+position = Vector3(-0.995, 0, -0.04)
+collision_layer = 5
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Mesh" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.498, 1.054, 0)
+mesh = SubResource("DoorLeafMesh")
+
+[node name="Kickplate" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.498, 0.16, 0)
+mesh = SubResource("KickplateMesh")
+
+[node name="VisionFrame" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.71, 1.54, 0)
+mesh = SubResource("VisionFrameMesh")
+
+[node name="VisionGlass" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.71, 1.54, 0)
+mesh = SubResource("VisionGlassMesh")
+
+[node name="PushBarMountA" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.19, 1.0, 0)
+mesh = SubResource("PushBarMountMesh")
+
+[node name="PushBarMountB" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.83, 1.0, 0)
+mesh = SubResource("PushBarMountMesh")
+
+[node name="PushBarInner" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.51, 1.0, -0.056)
+mesh = SubResource("PushBarMesh")
+
+[node name="PushBarOuter" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.51, 1.0, 0.056)
+mesh = SubResource("PushBarMesh")
+
+[node name="Astragal" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.995, 1.054, 0)
+mesh = SubResource("AstragalMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hinge"]
+position = Vector3(0.498, 1.054, 0)
+shape = SubResource("DoorLeafShape")
+
+[node name="SecondaryHinge" type="AnimatableBody3D" parent="."]
+position = Vector3(0.995, 0, -0.04)
+collision_layer = 5
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Mesh" type="MeshInstance3D" parent="SecondaryHinge"]
+position = Vector3(-0.498, 1.054, 0)
+mesh = SubResource("DoorLeafMesh")
+
+[node name="Kickplate" type="MeshInstance3D" parent="SecondaryHinge"]
+position = Vector3(-0.498, 0.16, 0)
+mesh = SubResource("KickplateMesh")
+
+[node name="VisionFrame" type="MeshInstance3D" parent="SecondaryHinge"]
+position = Vector3(-0.71, 1.54, 0)
+mesh = SubResource("VisionFrameMesh")
+
+[node name="VisionGlass" type="MeshInstance3D" parent="SecondaryHinge"]
+position = Vector3(-0.71, 1.54, 0)
+mesh = SubResource("VisionGlassMesh")
+
+[node name="PushBarMountA" type="MeshInstance3D" parent="SecondaryHinge"]
+position = Vector3(-0.19, 1.0, 0)
+mesh = SubResource("PushBarMountMesh")
+
+[node name="PushBarMountB" type="MeshInstance3D" parent="SecondaryHinge"]
+position = Vector3(-0.83, 1.0, 0)
+mesh = SubResource("PushBarMountMesh")
+
+[node name="PushBarInner" type="MeshInstance3D" parent="SecondaryHinge"]
+position = Vector3(-0.51, 1.0, -0.056)
+mesh = SubResource("PushBarMesh")
+
+[node name="PushBarOuter" type="MeshInstance3D" parent="SecondaryHinge"]
+position = Vector3(-0.51, 1.0, 0.056)
+mesh = SubResource("PushBarMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SecondaryHinge"]
+position = Vector3(-0.498, 1.054, 0)
+shape = SubResource("DoorLeafShape")
