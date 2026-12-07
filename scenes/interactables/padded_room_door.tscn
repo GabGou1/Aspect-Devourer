@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_door.tscn" id="HospitalDoor"]
+
+[ext_resource type="Shader" path="res://shaders/padded_vinyl.gdshader" id="Vinyl"]
+
+[sub_resource type="ShaderMaterial" id="InnerVinyl"]
+shader = ExtResource("Vinyl")
+
+[sub_resource type="QuadMesh" id="LowerPadMesh"]
+material = SubResource("InnerVinyl")
+size = Vector2(0.948, 1.346)
+subdivide_width = 27
+subdivide_depth = 41
+
+[sub_resource type="QuadMesh" id="UpperPadMesh"]
+material = SubResource("InnerVinyl")
+size = Vector2(0.948, 0.414)
+subdivide_width = 27
+subdivide_depth = 13
+
+[sub_resource type="QuadMesh" id="LeftPadMesh"]
+material = SubResource("InnerVinyl")
+size = Vector2(0.302, 0.336)
+subdivide_width = 13
+subdivide_depth = 13
+
+[sub_resource type="QuadMesh" id="RightPadMesh"]
+material = SubResource("InnerVinyl")
+size = Vector2(0.302, 0.336)
+subdivide_width = 13
+subdivide_depth = 13
+
+[sub_resource type="StandardMaterial3D" id="Enamel"]
+albedo_color = Color(0.48, 0.52, 0.47, 1)
+roughness = 0.54
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.29, 0.31, 0.29, 1)
+metallic = 0.65
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+transparency = 1
+albedo_color = Color(0.75, 0.89, 0.86, 0.085)
+roughness = 0.14
+
+[sub_resource type="BoxMesh" id="LowerMesh"]
+size = Vector3(0.956, 1.36, 0.05)
+material = SubResource("Enamel")
+
+[sub_resource type="BoxMesh" id="UpperMesh"]
+size = Vector3(0.956, 0.428, 0.05)
+material = SubResource("Enamel")
+
+[sub_resource type="BoxMesh" id="LeftMesh"]
+size = Vector3(0.318, 0.32, 0.05)
+material = SubResource("Enamel")
+
+[sub_resource type="BoxMesh" id="RightMesh"]
+size = Vector3(0.318, 0.32, 0.05)
+material = SubResource("Enamel")
+
+[sub_resource type="BoxMesh" id="SillMesh"]
+size = Vector3(0.35, 0.022, 0.064)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="HeadMesh"]
+size = Vector3(0.35, 0.022, 0.064)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="LeftRimMesh"]
+size = Vector3(0.022, 0.298, 0.064)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="RightRimMesh"]
+size = Vector3(0.022, 0.298, 0.064)
+material = SubResource("Steel")
+
+[sub_resource type="BoxMesh" id="InspectionGlassMesh"]
+size = Vector3(0.32, 0.32, 0.009)
+material = SubResource("Glass")
+
+[node name="PaddedRoomDoor" instance=ExtResource("HospitalDoor")]
+
+[node name="Mesh" parent="Hinge"]
+visible = false
+
+[node name="Lower" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.478, 0.68, 0)
+mesh = SubResource("LowerMesh")
+
+[node name="Upper" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.478, 1.894, 0)
+mesh = SubResource("UpperMesh")
+
+[node name="Left" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.159, 1.52, 0)
+mesh = SubResource("LeftMesh")
+
+[node name="Right" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.797, 1.52, 0)
+mesh = SubResource("RightMesh")
+
+[node name="Sill" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.478, 1.36, 0)
+mesh = SubResource("SillMesh")
+
+[node name="Head" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.478, 1.68, 0)
+mesh = SubResource("HeadMesh")
+
+[node name="LeftRim" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.318, 1.52, 0)
+mesh = SubResource("LeftRimMesh")
+
+[node name="RightRim" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.638, 1.52, 0)
+mesh = SubResource("RightRimMesh")
+
+[node name="InspectionGlass" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.478, 1.52, 0)
+mesh = SubResource("InspectionGlassMesh")
+
+[node name="LowerPad" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.478, 0.677, -0.026)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("LowerPadMesh")
+instance_shader_parameters/panels = Vector2(2, 3)
+instance_shader_parameters/loft = 0.035
+
+[node name="UpperPad" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.478, 1.897, -0.026)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("UpperPadMesh")
+instance_shader_parameters/panels = Vector2(2, 1)
+instance_shader_parameters/loft = 0.035
+
+[node name="LeftPad" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.155, 1.52, -0.026)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("LeftPadMesh")
+instance_shader_parameters/panels = Vector2(1, 1)
+instance_shader_parameters/loft = 0.035
+
+[node name="RightPad" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.801, 1.52, -0.026)
+rotation_degrees = Vector3(0, 180, 0)
+mesh = SubResource("RightPadMesh")
+instance_shader_parameters/panels = Vector2(1, 1)
+instance_shader_parameters/loft = 0.035

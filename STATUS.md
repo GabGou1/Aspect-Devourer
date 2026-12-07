@@ -6,8 +6,8 @@
 
 ## Estado Atual
 
-* **Última atualização:** 2026-12-06
-* **Último agente ativo:** Codex CLI
+* **Última atualização:** 2026-12-07
+* **Último agente ativo:** Antigravity
 * **Fase atual:** Fase 2 em andamento — Tarefa #6 (Safe Room, salão comum, ambos os corredores e Quarto do Pai conectados na planta intacta).
 * **Repositório Git:** Ativo na branch dev
 * **Engine alvo:** Godot 4.x (GDScript 2.0 tipado, Forward+)
@@ -345,3 +345,179 @@
   * `verify_all_patient_rooms.gd` (`ALL_PATIENT_ROOMS_AND_SUN_CHECKS_PASSED`) validou direção/modo da `SunsetLight`, detecção/abertura e entrada nos 3 novos quartos vazios (`NO`, `SO`, `NE`), colisão no vidro da janela do quarto `SO` e porta do Quarto do Pai.
   * Renderização Forward+ (D3D12 / GeForce RTX 4060 Ti) validada sem erros/avisos com capturas confirmando sol único no janelão norte, janela sul do Quarto do Pai limpa sem segundo sol e os dois corredores com as 4 portas dos pacientes alinhadas.
 * **Próximo passo ao retomar:** Completar a segunda metade da Tarefa #6 (demais cômodos pendentes conforme decisão do usuário, `wing_north_controller.tscn`, variação sombria `wing_north_present.tscn`, `NavigationRegion3D` excluindo a Safe Room e waypoints de patrulha).
+
+### [2026-12-07] — Conferência da retomada (Codex CLI)
+
+* Conferidos os documentos e a fila. A branch `dev` estava limpa e alinhada à referência local de origem. Apenas este diário foi atualizado.
+* A Tarefa #6 aguarda revisão da ala intacta pelo usuário e definição dos cômodos restantes antes da montagem do Presente sombrio e da validação da navegação.
+
+### [2026-12-07] — Tarefa #6 (Ajuste Pontual): Diagnóstico dos 11 Avisos do Depurador e Redução de Lâmpadas nos Corredores (Antigravity)
+
+* **Resumo:** Validados os 11 itens amarelos no painel `Erros (11)` do Depurador da Godot (nenhum erro real: 9 avisos `unused_signal` em `event_bus.gd` e `stimulus_bus.gd` + 2 avisos `shadowed_variable_base_class` do parâmetro `is_visible` em `hud.gd`, sem alterar esses scripts) e removida a lâmpada central de cada um dos dois corredores da ala intacta (de 3 para 2 luminárias por corredor).
+* **Arquivos modificados:**
+  * `scenes/levels/wing_north/corridors_intact.tscn` — removidos `LeftCorridorLamp2` (`z = 14,8 m`) e `RightCorridorLamp2` (`z = 15,1 m`) com suas luminárias de teto, renumerando as lâmpadas sul (`z = 18,2 m` e `z = 18,4 m`) para `LeftCorridorLamp2` e `RightCorridorLamp2`.
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--debug` e Forward+/D3D12):**
+  * `--headless --debug --quit-after 5` em `wing_north_intact_review.tscn` confirmou exatamente os 11 avisos esperados e zero erros de cena ou script.
+  * Execução gráfica Forward+ (D3D12 / GeForce RTX 4060 Ti, `--quit-after 30`) em `wing_north_intact_review.tscn` encerrou com código `0` e console limpo.
+* **Próximo passo:** Confirmar se o usuário deseja silenciar/corrigir os 11 avisos de GDScript e avançar na conclusão da Tarefa #6 (`wing_north_controller.tscn`, `wing_north_present.tscn`, `NavigationRegion3D` e waypoints).
+
+### [2026-12-07] — Tarefa #6 (Detalhes do Salão e Corredores): Interruptores dos Corredores, Maca com Rodinhas e Porta Dupla do Ato 1 (Antigravity)
+
+* **Resumo:** Adicionados os dois interruptores de luz nos pontos vermelhos marcados na planta (um na entrada do corredor esquerdo e outro na entrada do corredor direito), a maca/carrinho hospitalar com cama no canto nordeste da sala de recreação e a porta dupla de acesso ao Ato 1 na parede leste do salão.
+* **Arquivos criados / modificados:**
+  * `scripts/interactables/door_interactable.gd` — suporte opcional a folha secundária sincronizada (`secondary_hinge_path` e `secondary_open_angle_degrees`) para portas duplas, preservando integralmente portas simples, suspensão de colisão durante giro e tremor de porta trancada nas duas folhas.
+  * `scenes/interactables/hospital_double_door.tscn` — nova cena modular reutilizável de porta dupla hospitalar (`2,08 × 2,15 m`, duas folhas com chapas metálicas inferiores, barras de empuxo, visores escuros, batentes/vedação central sem fresta de luz e giro simultâneo para dentro).
+  * `scenes/levels/wing_north/corridors_intact.tscn` —
+    * `Switches/LeftCorridorLightSwitch` (`(4,80, 1,15, 9,85)`, voltado para `+X`) controlando `LeftCorridorLamp1` e `LeftCorridorLamp2` + luminárias;
+    * `Switches/RightCorridorLightSwitch` (`(20,15, 1,15, 9,85)`, voltado para `-X`) controlando `RightCorridorLamp1` e `RightCorridorLamp2` + luminárias;
+    * `RecreationFurniture/StretcherCart` (`(20,90, 0, 1,35)`, `rot_y = -0,34 rad`): carrinho hospitalar com 4 rodinhas, bandeja inferior, estrutura metálica, grades laterais, barras de empurrar, colchão, cobertor, travesseiro a leste e colisão sólida;
+    * Parede leste (`HallEastWallNorth`, `HallEastWallSouth`, `HallEastWallHeader`) e rodapé divididos ao redor do vão (`z = 3,46..5,54 m`) com `Doorway/Act1EntranceDoubleDoor` (`hospital_double_door.tscn`, `required_flag = "act1_entrance_unlocked"`, abrindo para dentro do salão quando destrancada).
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` com código `0`.
+  * Script automatizado (`verify_corridor_additions.gd`, saída `0`, `ALL_CORRIDOR_ADDITIONS_CHECKS_PASSED`) validou exatamente 2 lâmpadas por corredor, mira/alternância independente dos dois interruptores (`[F] Apagar luz` ↔ `[F] Acender luz`), colisão sólida do `StretcherCart`, detecção de ambas as folhas da `Act1EntranceDoubleDoor`, feedback `"Porta trancada"` sem a flag, abertura simultânea para dentro do salão (`±90°`) após `GameState.set_flag("act1_entrance_unlocked", true)` e regressão da porta do Quarto do Pai.
+  * Inspeção visual em capturas Forward+ (D3D12 / GeForce RTX 4060 Ti) confirmou posicionamento fiel à planta, ausência de frestas na porta dupla e console sem erros.
+* **Próximo passo:** Aguardando revisão do usuário na ala intacta ([wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn)) para decidir se há mais ajustes ou seguir para a conclusão da Tarefa #6 (`wing_north_controller.tscn`, `wing_north_present.tscn`, `NavigationRegion3D` e waypoints).
+
+### [2026-12-07] ? Quartos por letra e mobiliário inicial do A (Codex CLI)
+
+* Conferidos os ajustes do Antigravity no salão e corredores e as letras em `Planta interna HP.clip`. A montagem direta em `wing_north_intact_review.tscn` usa `patient_room_a_intact.tscn` (NO), `patient_room_b_intact.tscn` (NE) e `patient_room_c_intact.tscn` (SO), substituindo `patient_rooms_empty_intact.tscn`. Atualizada a árvore em `ARQUITETURA.md`.
+* O A recebeu cama, escrivaninha com cadeira, armário, cadeira de visita em diagonal e lixeira conforme a leitura da planta. O banheiro continua blocado.
+* Godot 4.6.1 confirmou piso nas três entradas e colisão dos seis móveis do A em headless e Forward+/D3D12. Captura do A inspecionada. Console gráfico limpo; no headless apareceu a restrição conhecida de certificados.
+* Próximo passo da #6: revisar o mobiliário do A, depois detalhar B e C nessa ordem. A variante do Presente e sua navegação seguem pendentes.
+
+### [2026-12-07] — Armário, poltrona e portas dos quartos (Codex CLI)
+
+* Em `patient_room_a_intact.tscn`, mantida a metade norte do armário com uma porta e colisão ajustada. A poltrona estofada tem o encosto voltado à quina entre o banheiro e a parede leste.
+* Criada a variante herdada `hospital_door_right_hinged.tscn`, usada nas entradas do A e de `father_room_intact.tscn`. Atualizada a arquitetura. B e C já abriam junto à divisória.
+* Na ala integrada, teste Forward+/D3D12 confirmou para as quatro entradas o deslocamento para dentro, a folha paralela e próxima à parede (consulta de colisão) e o retorno ao fechar. Verificadas as colisões do mobiliário. Console gráfico limpo.
+* Tarefa #6 em andamento. Próximo quarto a detalhar: B, seguido de C.
+
+### [2026-12-07] — Cadeira da escrivaninha do quarto A
+
+* Em `patient_room_a_intact.tscn`, a cadeira avançou 20 cm sob a mesa, com deslocamento lateral de 6 cm e giro de 12°. A ala integrada carregou em headless com saída 0 e o aviso ambiental conhecido de certificados. Próximo quarto da #6: B.
+
+### [2026-12-07] — Tarefa #6 (Banheiros Compartilhados dos 4 Quartos): `patient_bathrooms_intact.tscn` (Antigravity)
+
+* **Resumo:** Criada a cena modular unificada dos banheiros compartilhados centrais (`patient_bathrooms_intact.tscn`), conectando o **Quarto A ↔ Quarto C** no lado esquerdo e sua cópia espelhada conectando **Quarto B ↔ Quarto do Pai** no lado direito, separados por uma parede divisória central própria (`CenterDividerWall`) já pronta para receber o duto de ventilação de passagem entre os lados na próxima etapa.
+* **Arquivos criados / modificados:**
+  * `scenes/levels/wing_north/patient_bathrooms_intact.tscn` — cena centrada em `(12,41, 0, 14,41)` na ala (`3,88 × 4,38 m` externos; dois banheiros espelhados de `1,73 × 4,14 m` livres cada), contendo:
+    * 4 portas interativas abrindo para dentro contra as paredes norte/sul (`DoorFromRoomA`, `DoorFromRoomC`, `DoorFromRoomB`, `DoorFromFatherRoom`, usando `hospital_door.tscn` e `hospital_door_right_hinged.tscn`);
+    * Em cada banheiro (espelhado): **1 chuveiro** central junto à parede divisória (base, ralo, registro quente/frio, coluna e ducha cromada, varão em U e cortina translúcida semiaberta), **1 pia** na parede externa oposta com torneira, sifão ligado à parede e espelho emoldurado, **2 privadas** encostadas na parede divisória (uma próxima a cada porta), faixa de azulejo hospitalar, piso/teto diferenciados e luminária de teto própria.
+  * `scenes/levels/wing_north/patient_room_a_intact.tscn`, `patient_room_b_intact.tscn`, `patient_room_c_intact.tscn` e `father_room_intact.tscn` — removidos os 4 blocos sólidos provisórios de banheiro (e a porta estática antiga do Quarto do Pai), encurtadas as divisórias que antes atravessavam o miolo do banheiro (`CenterNorthDivider` e `LeftHorizDivider` em A; `NorthWall` e `WestWall` no Quarto do Pai) preservando 100% do mobiliário e rodapés.
+  * `scenes/levels/wing_north/wing_north_intact_review.tscn` — instanciado `PatientBathroomsIntact` em `(12,41, 0, 14,41)`.
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` com código `0`.
+  * Script automatizado (`verify_bathrooms.gd`, saída `0`, `ALL_BATHROOM_CHECKS_PASSED`) validou abertura para dentro de todas as 4 portas sem colidir com privadas/pia/móveis, colisão sólida nas 2 pias e 4 privadas, bloqueio pela `CenterDividerWall` e travessia real com `CharacterBody3D.move_and_slide()` em ambos os trajetos (**Quarto A → Banheiro Esquerdo → Quarto C** e **Quarto B → Banheiro Direito → Quarto do Pai**).
+  * Inspeção visual em capturas Forward+ (D3D12 / GeForce RTX 4060 Ti) confirmou encaixe exato nos rodapés do Quarto do Pai, integridade do Quarto A e interior limpo nos dois banheiros espelhados, sem erros de console.
+* **Próximo passo:** Aguardando revisão do usuário nos banheiros em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn) para em seguida construir a **ventilação de passagem** entre os dois banheiros (através da `CenterDividerWall`) e depois detalhar o Quarto B.
+
+### [2026-12-07] — Tarefa #6 (Acabamento): Rodapés Externos da Safe Room e Rodapés do Quarto A (Antigravity)
+
+* **Resumo:** Adicionados os rodapés na face externa da Safe Room (voltada ao salão comum, acompanhando o mesmo material do salão) e em todo o perímetro interno do Quarto A (no padrão do Quarto do Pai, respeitando os vãos das portas do corredor e do banheiro).
+* **Arquivos modificados:**
+  * `scenes/levels/wing_north/safe_room_intact.tscn` — adicionados `ExteriorSouthWest`, `ExteriorSouthEast` e `ExteriorEast` em `Structure/Baseboards`, alinhados aos batentes da `SafeRoomDoor` e aos rodapés do salão comum.
+  * `scenes/levels/wing_north/patient_room_a_intact.tscn` — criado o grupo `Structure/Baseboards` com 8 segmentos (`North`, `EastNorth`, `BathroomNorth`, `BathroomWestNorth`, `BathroomWestSouth`, `South`, `WestNorth`, `WestSouth`) no padrão `0,10 × 0,024 m` do Quarto do Pai.
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, Forward+/D3D12):**
+  * Capturas Forward+ (`verify_baseboards.gd`, `BASEBOARD_VISUALS_OK`, saída `0`) confirmaram encaixe contínuo nas quinas e batentes de ambas as cenas, sem sobreposição nem erros no console.
+* **Próximo passo:** Aguardando decisão do usuário sobre o formato da passagem de ventilação entre os banheiros compartilhados antes de implementá-la e seguir para o Quarto B.
+
+### [2026-12-07] — Tarefa #6 (Banheiros): Azulejo Cerâmico Procedural e Passagem de Ventilação Agachada (Antigravity)
+
+* **Resumo:** Aplicado azulejo cerâmico triplanar nos pisos, meias-paredes e área molhada dos chuveiros dos banheiros compartilhados e implementada a passagem de ventilação/manutenção hidráulica conectando o Banheiro Esquerdo (A+C) ao Banheiro Direito (B+Pai) pelo trecho norte da parede divisória central.
+* **Arquivos criados / modificados:**
+  * `shaders/bathroom_tile.gdshader` — shader espacial triplanar em espaço de mundo gerando azulejos quadrados sem distorção (`20 × 20 cm` nas paredes verde-hospitalar com friso superior e `25 × 25 cm` no piso cinza-claro), rejunte fosco, leve variação tonal por peça e brilho cerâmico.
+  * `scenes/levels/wing_north/patient_bathrooms_intact.tscn` —
+    * Aplicado `bathroom_tile.gdshader` no piso, meias-paredes (`y = 0..1,35 m`, com friso escuro) e painel alto atrás dos dois chuveiros (`y = 1,35..2,22 m`);
+    * Reposicionadas levemente as privadas norte (`z = -1,72 m`), sul (`z = +1,62 m`) e os chuveiros (`z = +0,06 m`) para liberar o vão norte da parede central;
+    * Recortada a parede central em `z = -1,45..-0,67 m` (`0,78 m` de largura × `1,20 m` de altura livre) com `VentPassage`: caixilho/duto de aço escovado rente ao piso, tubulações de cobre no topo interno e duas grades metálicas articuladas com 10 aletas (`VentGrilleLeft` e `VentGrilleRight`, usando `DoorInteractable` com `[F] Abrir grade` / `[F] Fechar grade` abrindo `88°` em paralelo ao box do chuveiro sem encostar na cortina).
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` com código `0`.
+  * Script automatizado (`verify_tiles_and_vent.gd`, saída `0`, `ALL_TILES_AND_VENT_CHECKS_PASSED`) validou mira e abertura/fechamento de ambas as grades (`[F] Abrir grade` ↔ `[F] Fechar grade`), bloqueio do jogador em pé (`1,65 m`) na entrada do duto, travessia contínua real com `Input.action_press("crouch")` (`1,05 m`) do Banheiro Esquerdo até o Banheiro Direito e manutenção do agachamento (`_can_stand() == false`) dentro do duto.
+  * Inspeção visual em capturas Forward+ (D3D12 / GeForce RTX 4060 Ti) confirmou azulejos alinhados sem distorção, grades abertas sem encostar nas cortinas e console limpo.
+* **Próximo passo:** Aguardando teste do usuário em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn) para aprovar os banheiros/ventilação e seguir para o Quarto B.
+
+### [2026-12-07] — Pias, espelhos e grade fixa dos banheiros (Codex CLI)
+
+* Em `patient_bathrooms_intact.tscn`, as duas pias usam `bathroom_sink.tscn`, com cuba côncava e bica curva (`hospital_washbasin.obj`, `washbasin_spout.obj` e seus arquivos de importação). O espelho usa `bathroom_mirror.gd` e seu UID para renderizar o banheiro conforme a posição da câmera. Atualizada a arquitetura.
+* Uma grade estática central substitui as duas folhas articuladas. A passagem mantém seu caixilho e tubulações. O bloqueio é físico pelos dois lados, sem prompt nem ação de abrir.
+* Na ala integrada, o teste Forward+/D3D12 verificou a colisão da grade pelos dois lados e a posição refletida de um objeto em quatro vistas (duas por espelho). Capturas das duas pias inspecionadas; console gráfico sem erros. Boot headless com saída 0 e a restrição ambiental de certificados já registrada.
+* A Tarefa #6 continua aberta. Próximo quarto da fila: B, seguido de C.
+
+### [2026-12-07] — Cintilação nas laterais da ventilação
+
+* Comparados os dois prints do autor. Em `patient_bathrooms_intact.tscn`, as faces internas do revestimento metálico coincidiam com as da divisória e dos azulejos. O aço agora avança 8 mm para o interior do vão nas laterais e no teto, com colisões correspondentes. As travessas do acabamento e da grade terminam entre os montantes.
+* Em Forward+/D3D12, reproduzida a alternância entre aço e parede antes do ajuste. Depois, a cor do mesmo ponto da lateral permaneceu idêntica nas cinco rotações de câmera em cada banheiro (amostra fora da retícula). Console gráfico limpo.
+* Sem bloqueios. A Tarefa #6 segue aberta e o próximo quarto a detalhar é o B.
+
+### [2026-12-07] — Tarefa #6 (Quarto B): Mobiliário Completo, Sapateira, Mesinha Pequena e Rodapés (Antigravity)
+
+* **Resumo:** Detalhado o **Quarto B** (`patient_room_b_intact.tscn`) conforme a planta atualizada (`Planta interna HP.clip`) e as especificações do usuário (sapateira com calçados ao lado da cama e mesinha pequena ao lado da lixeira na parede leste em vez de armário), incluindo rodapés em todo o perímetro interno no padrão dos Quartos A e do Pai.
+* **Arquivos modificados:**
+  * `scenes/levels/wing_north/patient_room_b_intact.tscn` —
+    * Adicionado `Structure/Baseboards` com os 8 segmentos contornando todas as paredes internas e recortados nos batentes da porta do corredor (`DoorNE`) e da porta do banheiro (`DoorFromRoomB`);
+    * Adicionado `Furniture` completo: `Bed` (canto NO, travesseiro a oeste, vão inferior aberto de `0,38 m` com colisores separados para futuro esconderijo), `ShoeRack` (sapateira de 3 níveis na parede oeste entre a cama e o banheiro com 4 pares de calçados/chinelos), `Desk` + `DeskChair` (canto NE, cadeira levemente recuada/angulada), `TrashCan` (junto à parede leste ao lado da escrivaninha) e `SmallSideTable` (mesinha pequena de madeira com 2 gavetas, prateleira inferior aberta e colisão sólida na parede leste).
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, Forward+/D3D12):**
+  * Script automatizado (`verify_room_b.gd`, saída `0`, `ALL_ROOM_B_CHECKS_PASSED`) validou colisão sólida nos 6 móveis (`Bed`, `Desk`, `DeskChair`, `TrashCan`, `SmallSideTable`, `ShoeRack`), vão inferior físico livre sob a cama e circulação livre da porta do corredor (`DoorNE`) até a porta do banheiro (`DoorFromRoomB`).
+  * Inspeção visual em 3 capturas Forward+ (D3D12 / GeForce RTX 4060 Ti) confirmou alinhamento de rodapés, móveis e ausência de erros no console.
+* **Próximo passo:** Aguardando revisão do Quarto B em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn); próximo quarto da fila: **Quarto C**.
+
+### [2026-12-07] — Tarefa #6 (Dormitórios Concluídos): Interruptores nos Quartos A/B/C e Mobiliário Completo do Quarto C (Antigravity)
+
+* **Resumo:** Adicionados interruptores de luz (`LightSwitchInteractable`, no padrão do Quarto do Pai) ao lado da maçaneta das portas de entrada dos **Quartos A, B e C** e concluído o mobiliário, cortinas e rodapés do **Quarto C**, encerrando todos os 4 dormitórios do bloco central da ala intacta.
+* **Arquivos modificados:**
+  * `scenes/levels/wing_north/patient_room_a_intact.tscn` — adicionado `LightSwitch` em `(0,18, 1,15, 3,68)` (voltado para `+X`, ao lado do trinco da `DoorNW`) controlando `RoomNWLight` e `RoomNWFixture`.
+  * `scenes/levels/wing_north/patient_room_b_intact.tscn` — adicionado `LightSwitch` em `(5,18, 1,15, 3,68)` (voltado para `-X`, ao lado do trinco da `DoorNE`) controlando `RoomNELight` e `RoomNEFixture`.
+  * `scenes/levels/wing_north/patient_room_c_intact.tscn` —
+    * Adicionado `Structure/Baseboards` (8 segmentos alinhados às portas `DoorSW` e `DoorFromRoomC`), cortinas abertas na janela sul (`SWWindow/Curtains`, no padrão do Quarto do Pai) e `LightSwitch` em `(0,18, 1,15, 1,48)` controlando `RoomSWLight` e `RoomSWFixture`;
+    * Adicionado `Furniture` completo conforme a planta: `Bed` (canto SE, travesseiro a leste, vão inferior aberto de `0,38 m`), `Nightstand` (criado-mudo com gaveta, porta inferior, caixa e abajur na parede leste ao lado da cama), `Desk` + `DeskChair` (canto SO sob a janela sul), `TrashCan` (parede oeste entre escrivaninha e armário) e `Wardrobe` (armário de duas portas na parede oeste).
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, Forward+/D3D12):**
+  * Script automatizado (`verify_switches_and_room_c.gd`, saída `0`, `ALL_SWITCHES_AND_ROOM_C_CHECKS_PASSED`) validou mira e alternância (`[F] Apagar luz` ↔ `[F] Acender luz`) dos 3 interruptores (A, B e C), colisão sólida nos 6 móveis e vidro da janela do Quarto C, vão livre sob a cama e circulação livre da porta do corredor até a janela e a porta do banheiro.
+  * Inspeção visual em 4 capturas Forward+ (D3D12 / GeForce RTX 4060 Ti) confirmou posicionamento dos interruptores, encaixe dos rodapés, cortinas e mobiliário completo do Quarto C sem erros de console.
+* **Próximo passo:** Todos os 4 dormitórios (A, B, C e Quarto do Pai) e os banheiros compartilhados estão concluídos na planta intacta. Aguardando revisão do usuário para decidir se detalhamos mais algum cômodo lateral do 1º andar ou se avançamos para o fechamento da Tarefa #6 (`wing_north_controller.tscn`, variação sombria `wing_north_present.tscn`, `NavigationRegion3D` e waypoints).
+
+### [2026-12-07] — Conferência da fila de retomada (Codex CLI)
+
+* Conferidos os documentos de projeto e o Git. A branch dev acompanha origin/dev e contém alterações locais fora do staging. Apenas este diário foi atualizado nesta consulta.
+* A Tarefa #6 segue em andamento. A próxima decisão é revisar a ala intacta e escolher entre detalhar um cômodo lateral do primeiro andar e iniciar o fechamento da versão do Presente.
+
+### [2026-12-07] — Quarto acolchoado do primeiro andar (Codex CLI)
+
+* Conferida a planta interna do HP. O quarto ocupa a metade sul do antigo bloco oeste, com entrada no corredor esquerdo. Criadas as cenas padded_room_intact.tscn e padded_room_door.tscn e o shader padded_vinyl.gdshader com UID. As quatro paredes, o piso e o teto têm painéis com costuras e depressão central. A porta herda a interação hospitalar e tem visor transparente à altura dos olhos.
+* Ajustados corridors_intact.tscn (volume do depósito e recorte do rodapé) e wing_north_intact_review.tscn (instância do quarto). Atualizados ARQUITETURA.md e este diário.
+* Validada a ala integrada em Godot 4.6.1 Forward+/D3D12. Uma captura com a porta fechada mostrou os painéis pelo visor e o prompt de abertura. O teste abriu a porta e caminhou com o jogador do corredor para o interior; saída 0 e console sem erros.
+* A Tarefa #6 permanece em andamento. Próximo passo: revisão da ala intacta pelo usuário antes da montagem da versão sombria do Presente e da navegação.
+
+### [2026-12-07] — Acabamento da porta e interruptor do quarto acolchoado
+
+* Em padded_room_door.tscn, a face interna da folha recebeu almofadas ao redor do visor. Em padded_room_intact.tscn, um interruptor à esquerda da porta pelo corredor controla a luz do quarto e a emissão da luminária.
+* Na ala integrada, o teste em Forward+/D3D12 confirmou a mira pelo corredor e os dois estados pelo comando de interação do jogador. Captura interna conferida com visor livre e maçaneta visível. Console sem erros na execução final.
+* Atualizado este diário. A Tarefa #6 aguarda revisão da ala intacta.
+
+### [2026-12-07] — Tarefa #6 (Banheiros — Encerramento do Dia): Cortinas Plissadas com Balanço nos Chuveiros (Antigravity)
+
+* **Resumo:** Substituídos os painéis planos dos chuveiros em `patient_bathrooms_intact.tscn` por cortinas plissadas com efeito real de tecido/vinil translúcido, argolas cromadas presas ao varão e balanço suave contínuo via shader dedicado, preservando integralmente as pias, espelhos e grade fixa do Codex CLI.
+* **Arquivos criados / modificados:**
+  * `shaders/shower_curtain.gdshader` (e `.uid`) — shader espacial de cortina com dobras 3D analíticas (`VERTEX` + normais recalculadas), leve balanço contínuo preso ao topo do varão (`UV.y = 0`), barra/bainha sutil e translucidez fosca de vinil hospitalar.
+  * `scenes/levels/wing_north/patient_bathrooms_intact.tscn` — atualizados os 4 painéis da cortina dos dois chuveiros (`LeftBathroom/Shower` e `RightBathroom/Shower`) para `PlaneMesh` subdivididos com `shower_curtain.gdshader`, adicionadas argolas cromadas (`TorusMesh`) ao longo do varão e afastados os painéis frontais da quina para evitar interseção.
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` com código `0`.
+  * Capturas Forward+ (`verify_shower_curtain.gd`, `SHOWER_CURTAIN_VISUALS_OK`, saída `0`) em ambos os banheiros confirmaram dobras 3D limpas, argolas no varão, silhueta da ducha através da cortina e zero erros/avisos de shader no console.
+* **Próximo passo:** Aguardando revisão do usuário e decisão sobre iniciar a segunda metade da Tarefa #6 (`wing_north_controller.tscn`, `wing_north_present.tscn` sombrio, `NavigationRegion3D` e waypoints) e/ou adicionar interação física de mover objetos leves.
+
+### [2026-12-07] — Registro no Planejamento: Manipulação Física de Objetos (Tarefa #6.1) e Pausa do Dia (Antigravity)
+
+* **Resumo:** Registrada na documentação do projeto a nova mecânica de manipulação física de objetos do cenário (lixeiras, cadeiras e carrinho/maca via botão esquerdo `LMB`, confirmando que a protagonista não possui pulo e que o **monstro destrói esses objetos ao passar por eles**), incluindo todas as salvaguardas técnicas a verificar na implementação. Nenhuma cena ou script foi alterado nesta atualização documental.
+* **Arquivos modificados:**
+  * `GDD.md` — explicitada ausência de pulo e incluída a manipulação física de lixeiras, cadeiras e maca via `LMB` na Seção 4.
+  * `ARQUITETURA.md` — adicionados `scripts/player/prop_grabber.gd` e `scripts/interactables/grabbable_prop.gd` na árvore e especificadas as salvaguardas técnicas na Seção 4.1 (física sem atravessar paredes, prevenção de elevação/empurrão anômalo do jogador, compatibilidade com portas/navmesh, reset de fase e gancho para `StimulusBus`).
+  * `ROTEIRO_MVP.md` — criada a **Tarefa #6.1 — Manipulação Física de Objetos do Cenário (Lixeiras, Cadeiras e Carrinho/Maca)** com checklist completo de verificação e critério de aceite.
+  * `STATUS.md` — atualizado encerrando a sessão do dia com **Tarefa #6** ainda em aberto.
+* **Próximo passo ao retomar:** Concluir a Tarefa #6 (eventuais cômodos laterais restantes conforme decisão do usuário, `wing_north_controller.tscn`, variação sombria `wing_north_present.tscn`, `NavigationRegion3D` excluindo a Safe Room e waypoints) e, em seguida, implementar a **Tarefa #6.1** (manipulação física de lixeiras, cadeiras e maca).
