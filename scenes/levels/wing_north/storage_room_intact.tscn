@@ -1,0 +1,740 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_door.tscn" id="HospitalDoorScene"]
+[ext_resource type="Script" path="res://scripts/interactables/light_switch_interactable.gd" id="SwitchScript"]
+
+[ext_resource type="PackedScene" path="res://assets/models/metal_dustpan.glb" id="Dustpan1Model"]
+
+[ext_resource type="PackedScene" path="res://assets/models/molded_dustpan.glb" id="Dustpan2Model"]
+
+[ext_resource type="PackedScene" path="res://assets/models/angle_broom.glb" id="BroomModel"]
+
+[ext_resource type="PackedScene" path="res://assets/models/floor_squeegee.glb" id="SqueegeeModel"]
+
+[ext_resource type="PackedScene" path="res://assets/models/push_broom.glb" id="PushBroomModel"]
+
+[sub_resource type="StandardMaterial3D" id="FloorMat"]
+albedo_color = Color(0.54, 0.54, 0.52, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="CeilingMat"]
+albedo_color = Color(0.86, 0.86, 0.84, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.78, 0.79, 0.77, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="BaseboardMat"]
+albedo_color = Color(0.5, 0.49, 0.46, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="LampFixtureMat"]
+albedo_color = Color(0.96, 0.95, 0.9, 1)
+emission_enabled = true
+emission = Color(1, 0.96, 0.89, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="StandardMaterial3D" id="SwitchPlateMat"]
+albedo_color = Color(0.86, 0.85, 0.81, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="SwitchRockerMat"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="CabinetBodyMat"]
+albedo_color = Color(0.54, 0.57, 0.55, 1)
+metallic = 0.28
+roughness = 0.58
+
+[sub_resource type="StandardMaterial3D" id="CabinetDoorMat"]
+albedo_color = Color(0.61, 0.64, 0.62, 1)
+metallic = 0.25
+roughness = 0.54
+
+[sub_resource type="StandardMaterial3D" id="CabinetTrimMat"]
+albedo_color = Color(0.36, 0.39, 0.38, 1)
+metallic = 0.35
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="HandleMat"]
+albedo_color = Color(0.24, 0.26, 0.28, 1)
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="CartMetalMat"]
+albedo_color = Color(0.68, 0.71, 0.73, 1)
+metallic = 0.65
+roughness = 0.36
+
+[sub_resource type="StandardMaterial3D" id="CartTrayMat"]
+albedo_color = Color(0.55, 0.58, 0.6, 1)
+metallic = 0.45
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="CartWheelMat"]
+albedo_color = Color(0.14, 0.15, 0.16, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StretcherMattressMat"]
+albedo_color = Color(0.82, 0.84, 0.83, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="StretcherBlanketMat"]
+albedo_color = Color(0.62, 0.68, 0.69, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StretcherPillowMat"]
+albedo_color = Color(0.9, 0.9, 0.88, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="BlueBinMat"]
+albedo_color = Color(0.11, 0.35, 0.71, 1)
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="BlueBinLidMat"]
+albedo_color = Color(0.09, 0.3, 0.63, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="BlueBinRibMat"]
+albedo_color = Color(0.08, 0.27, 0.56, 1)
+roughness = 0.48
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("FloorMat")
+size = Vector3(5.02, 0.2, 5.4)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(5.02, 0.2, 5.4)
+
+[sub_resource type="BoxMesh" id="CeilingMesh"]
+material = SubResource("CeilingMat")
+size = Vector3(5.04, 0.2, 5.4)
+
+[sub_resource type="BoxShape3D" id="CeilingShape"]
+size = Vector3(5.04, 0.2, 5.4)
+
+[sub_resource type="BoxMesh" id="WestWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 2.9, 5.4)
+
+[sub_resource type="BoxShape3D" id="WestWallShape"]
+size = Vector3(0.24, 2.9, 5.4)
+
+[sub_resource type="BoxMesh" id="NorthSouthWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(4.56, 2.9, 0.24)
+
+[sub_resource type="BoxShape3D" id="NorthSouthWallShape"]
+size = Vector3(4.56, 2.9, 0.24)
+
+[sub_resource type="BoxMesh" id="EntryNorthMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 2.9, 1.13)
+
+[sub_resource type="BoxShape3D" id="EntryNorthShape"]
+size = Vector3(0.24, 2.9, 1.13)
+
+[sub_resource type="BoxMesh" id="EntrySouthMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 2.9, 3.23)
+
+[sub_resource type="BoxShape3D" id="EntrySouthShape"]
+size = Vector3(0.24, 2.9, 3.23)
+
+[sub_resource type="BoxMesh" id="OverDoorMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 0.75, 1.04)
+
+[sub_resource type="BoxShape3D" id="OverDoorShape"]
+size = Vector3(0.24, 0.75, 1.04)
+
+[sub_resource type="BoxMesh" id="BaseboardNorthSouthMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(4.56, 0.1, 0.024)
+
+[sub_resource type="BoxMesh" id="BaseboardWestMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 4.92)
+
+[sub_resource type="BoxMesh" id="BaseboardEastNorthMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 0.89)
+
+[sub_resource type="BoxMesh" id="BaseboardEastSouthMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 2.99)
+
+[sub_resource type="BoxMesh" id="LampFixtureMesh"]
+material = SubResource("LampFixtureMat")
+size = Vector3(0.9, 0.06, 0.3)
+
+[sub_resource type="BoxMesh" id="SwitchPlateMesh"]
+material = SubResource("SwitchPlateMat")
+size = Vector3(0.085, 0.13, 0.012)
+
+[sub_resource type="BoxMesh" id="SwitchRockerMesh"]
+material = SubResource("SwitchRockerMat")
+size = Vector3(0.028, 0.046, 0.018)
+
+[sub_resource type="BoxShape3D" id="SwitchInteractShape"]
+size = Vector3(0.2, 0.24, 0.08)
+
+[sub_resource type="BoxMesh" id="CabinetPlinthMesh"]
+material = SubResource("CabinetTrimMat")
+size = Vector3(0.76, 0.08, 1.5)
+
+[sub_resource type="BoxMesh" id="CabinetBodyMesh"]
+material = SubResource("CabinetBodyMat")
+size = Vector3(0.8, 2.04, 1.56)
+
+[sub_resource type="BoxMesh" id="CabinetCrownMesh"]
+material = SubResource("CabinetTrimMat")
+size = Vector3(0.83, 0.06, 1.58)
+
+[sub_resource type="BoxMesh" id="CabinetDoorHalfMesh"]
+material = SubResource("CabinetDoorMat")
+size = Vector3(0.026, 1.94, 0.745)
+
+[sub_resource type="BoxMesh" id="CabinetVentSlotMesh"]
+material = SubResource("CabinetTrimMat")
+size = Vector3(0.012, 0.022, 0.42)
+
+[sub_resource type="BoxMesh" id="CabinetHandleMesh"]
+material = SubResource("HandleMat")
+size = Vector3(0.036, 0.18, 0.028)
+
+[sub_resource type="BoxShape3D" id="CabinetShape"]
+size = Vector3(0.84, 2.18, 1.58)
+
+[sub_resource type="CylinderMesh" id="CartWheelMesh"]
+material = SubResource("CartWheelMat")
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.04
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="CartLegMesh"]
+material = SubResource("CartMetalMat")
+size = Vector3(0.04, 0.56, 0.04)
+
+[sub_resource type="BoxMesh" id="CartLowerTrayMesh"]
+material = SubResource("CartTrayMat")
+size = Vector3(1.86, 0.035, 0.68)
+
+[sub_resource type="BoxMesh" id="CartDeckMesh"]
+material = SubResource("CartMetalMat")
+size = Vector3(2.04, 0.06, 0.84)
+
+[sub_resource type="BoxMesh" id="CartEndBarTopMesh"]
+material = SubResource("CartMetalMat")
+size = Vector3(0.035, 0.035, 0.78)
+
+[sub_resource type="BoxMesh" id="CartEndPostMesh"]
+material = SubResource("CartMetalMat")
+size = Vector3(0.032, 0.22, 0.032)
+
+[sub_resource type="BoxMesh" id="CartSideRailMesh"]
+material = SubResource("CartMetalMat")
+size = Vector3(1.18, 0.03, 0.03)
+
+[sub_resource type="BoxMesh" id="CartSideRailPostMesh"]
+material = SubResource("CartMetalMat")
+size = Vector3(0.028, 0.19, 0.028)
+
+[sub_resource type="BoxMesh" id="StretcherMattressMesh"]
+material = SubResource("StretcherMattressMat")
+size = Vector3(1.94, 0.14, 0.78)
+
+[sub_resource type="BoxMesh" id="StretcherBlanketMesh"]
+material = SubResource("StretcherBlanketMat")
+size = Vector3(1.22, 0.03, 0.8)
+
+[sub_resource type="BoxMesh" id="StretcherPillowMesh"]
+material = SubResource("StretcherPillowMat")
+size = Vector3(0.36, 0.09, 0.56)
+
+[sub_resource type="BoxShape3D" id="StretcherCartShape"]
+size = Vector3(2.08, 0.92, 0.88)
+
+[sub_resource type="BoxMesh" id="BlueBinBaseMesh"]
+material = SubResource("BlueBinMat")
+size = Vector3(0.72, 0.42, 0.46)
+
+[sub_resource type="BoxMesh" id="BlueBinUpperMesh"]
+material = SubResource("BlueBinMat")
+size = Vector3(0.78, 0.4, 0.52)
+
+[sub_resource type="BoxMesh" id="BlueBinRimMesh"]
+material = SubResource("BlueBinRibMat")
+size = Vector3(0.84, 0.06, 0.58)
+
+[sub_resource type="BoxMesh" id="BlueBinRibMesh"]
+material = SubResource("BlueBinRibMat")
+size = Vector3(0.035, 0.72, 0.024)
+
+[sub_resource type="BoxMesh" id="BlueBinLidBaseMesh"]
+material = SubResource("BlueBinLidMat")
+size = Vector3(0.82, 0.05, 0.56)
+
+[sub_resource type="BoxMesh" id="BlueBinLidDomeMesh"]
+material = SubResource("BlueBinLidMat")
+size = Vector3(0.68, 0.055, 0.42)
+
+[sub_resource type="BoxMesh" id="BlueBinLidHandleMesh"]
+material = SubResource("BlueBinRibMat")
+size = Vector3(0.24, 0.025, 0.04)
+
+[sub_resource type="BoxMesh" id="BlueBinSideHandleMesh"]
+material = SubResource("HandleMat")
+size = Vector3(0.04, 0.04, 0.16)
+
+[sub_resource type="CylinderMesh" id="BinWheelMesh"]
+material = SubResource("CartWheelMat")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.045
+radial_segments = 16
+
+[sub_resource type="BoxShape3D" id="BlueBinShape"]
+size = Vector3(0.86, 0.96, 0.58)
+
+[sub_resource type="BoxShape3D" id="BroomShape"]
+size = Vector3(0.32, 1.4, 0.24)
+
+[sub_resource type="BoxShape3D" id="SqueegeeShape"]
+size = Vector3(0.44, 1.38, 0.24)
+
+[sub_resource type="BoxShape3D" id="PushBroomShape"]
+size = Vector3(0.48, 1.44, 0.24)
+
+[sub_resource type="BoxShape3D" id="DustpanShape"]
+size = Vector3(0.32, 0.9, 0.3)
+
+[node name="StorageRoomIntact" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.29, -0.1, 2.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/Floor"]
+mesh = SubResource("FloorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Ceiling" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.28, 3, 2.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/Ceiling"]
+mesh = SubResource("CeilingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/Ceiling"]
+shape = SubResource("CeilingShape")
+
+[node name="WestWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(-0.12, 1.45, 2.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WestWall"]
+mesh = SubResource("WestWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/WestWall"]
+shape = SubResource("WestWallShape")
+
+[node name="NorthWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.28, 1.45, 0.12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/NorthWall"]
+mesh = SubResource("NorthSouthWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/NorthWall"]
+shape = SubResource("NorthSouthWallShape")
+
+[node name="SouthWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.28, 1.45, 5.28)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/SouthWall"]
+mesh = SubResource("NorthSouthWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthWall"]
+shape = SubResource("NorthSouthWallShape")
+
+[node name="EntryNorth" type="StaticBody3D" parent="Structure"]
+position = Vector3(4.68, 1.45, 0.565)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EntryNorth"]
+mesh = SubResource("EntryNorthMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EntryNorth"]
+shape = SubResource("EntryNorthShape")
+
+[node name="EntrySouth" type="StaticBody3D" parent="Structure"]
+position = Vector3(4.68, 1.45, 3.785)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EntrySouth"]
+mesh = SubResource("EntrySouthMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EntrySouth"]
+shape = SubResource("EntrySouthShape")
+
+[node name="OverDoor" type="StaticBody3D" parent="Structure"]
+position = Vector3(4.68, 2.525, 1.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/OverDoor"]
+mesh = SubResource("OverDoorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/OverDoor"]
+shape = SubResource("OverDoorShape")
+
+[node name="Baseboards" type="Node3D" parent="Structure"]
+
+[node name="North" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(2.28, 0.05, 0.252)
+mesh = SubResource("BaseboardNorthSouthMesh")
+
+[node name="South" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(2.28, 0.05, 5.148)
+mesh = SubResource("BaseboardNorthSouthMesh")
+
+[node name="West" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(0.012, 0.05, 2.7)
+mesh = SubResource("BaseboardWestMesh")
+
+[node name="EastNorth" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(4.548, 0.05, 0.685)
+mesh = SubResource("BaseboardEastNorthMesh")
+
+[node name="EastSouth" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(4.548, 0.05, 3.665)
+mesh = SubResource("BaseboardEastSouthMesh")
+
+[node name="Doorway" type="Node3D" parent="."]
+
+[node name="StorageDoor" parent="Doorway" instance=ExtResource("HospitalDoorScene")]
+position = Vector3(4.68, 0, 1.65)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="RoomFixture" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(2.28, 2.87, 2.7)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="RoomLight" type="OmniLight3D" parent="Lighting"]
+position = Vector3(2.28, 2.66, 2.7)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.15
+shadow_enabled = true
+omni_range = 7.5
+
+[node name="LightSwitch" type="Node3D" parent="."]
+position = Vector3(4.56, 1.15, 0.98)
+rotation = Vector3(0, -1.5707963, 0)
+script = ExtResource("SwitchScript")
+target_light_path = NodePath("../Lighting/RoomLight")
+fixture_mesh_path = NodePath("../Lighting/RoomFixture")
+
+[node name="Plate" type="MeshInstance3D" parent="LightSwitch"]
+position = Vector3(0, 0, 0.006)
+mesh = SubResource("SwitchPlateMesh")
+
+[node name="Rocker" type="MeshInstance3D" parent="LightSwitch"]
+position = Vector3(0, 0, 0.015)
+mesh = SubResource("SwitchRockerMesh")
+
+[node name="InteractionBody" type="StaticBody3D" parent="LightSwitch"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightSwitch/InteractionBody"]
+position = Vector3(0, 0, 0.04)
+shape = SubResource("SwitchInteractShape")
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="LargeDoubleCabinet" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.42, 0, 1.08)
+
+[node name="Plinth" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(-0.02, 0.04, 0)
+mesh = SubResource("CabinetPlinthMesh")
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0, 1.1, 0)
+mesh = SubResource("CabinetBodyMesh")
+
+[node name="Crown" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.01, 2.15, 0)
+mesh = SubResource("CabinetCrownMesh")
+
+[node name="DoorNorth" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.413, 1.1, -0.382)
+mesh = SubResource("CabinetDoorHalfMesh")
+
+[node name="DoorSouth" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.413, 1.1, 0.382)
+mesh = SubResource("CabinetDoorHalfMesh")
+
+[node name="VentN1" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.425, 1.88, -0.382)
+mesh = SubResource("CabinetVentSlotMesh")
+
+[node name="VentN2" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.425, 1.83, -0.382)
+mesh = SubResource("CabinetVentSlotMesh")
+
+[node name="VentN3" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.425, 1.78, -0.382)
+mesh = SubResource("CabinetVentSlotMesh")
+
+[node name="VentS1" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.425, 1.88, 0.382)
+mesh = SubResource("CabinetVentSlotMesh")
+
+[node name="VentS2" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.425, 1.83, 0.382)
+mesh = SubResource("CabinetVentSlotMesh")
+
+[node name="VentS3" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.425, 1.78, 0.382)
+mesh = SubResource("CabinetVentSlotMesh")
+
+[node name="HandleNorth" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.436, 1.08, -0.065)
+mesh = SubResource("CabinetHandleMesh")
+
+[node name="HandleSouth" type="MeshInstance3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0.436, 1.08, 0.065)
+mesh = SubResource("CabinetHandleMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/LargeDoubleCabinet"]
+position = Vector3(0, 1.09, 0)
+shape = SubResource("CabinetShape")
+
+[node name="StorageStretcher" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.5, 0, 4.0)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="WheelNW" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-0.92, 0.075, -0.34)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CartWheelMesh")
+
+[node name="WheelSW" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-0.92, 0.075, 0.34)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CartWheelMesh")
+
+[node name="WheelNE" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0.92, 0.075, -0.34)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CartWheelMesh")
+
+[node name="WheelSE" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0.92, 0.075, 0.34)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CartWheelMesh")
+
+[node name="LegNW" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-0.92, 0.39, -0.34)
+mesh = SubResource("CartLegMesh")
+
+[node name="LegSW" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-0.92, 0.39, 0.34)
+mesh = SubResource("CartLegMesh")
+
+[node name="LegNE" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0.92, 0.39, -0.34)
+mesh = SubResource("CartLegMesh")
+
+[node name="LegSE" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0.92, 0.39, 0.34)
+mesh = SubResource("CartLegMesh")
+
+[node name="LowerTray" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0, 0.25, 0)
+mesh = SubResource("CartLowerTrayMesh")
+
+[node name="UpperDeck" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0, 0.67, 0)
+mesh = SubResource("CartDeckMesh")
+
+[node name="FootBarTop" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-1.0, 0.89, 0)
+mesh = SubResource("CartEndBarTopMesh")
+
+[node name="FootPostN" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-1.0, 0.78, -0.37)
+mesh = SubResource("CartEndPostMesh")
+
+[node name="FootPostS" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-1.0, 0.78, 0.37)
+mesh = SubResource("CartEndPostMesh")
+
+[node name="HeadBarTop" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(1.0, 0.89, 0)
+mesh = SubResource("CartEndBarTopMesh")
+
+[node name="HeadPostN" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(1.0, 0.78, -0.37)
+mesh = SubResource("CartEndPostMesh")
+
+[node name="HeadPostS" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(1.0, 0.78, 0.37)
+mesh = SubResource("CartEndPostMesh")
+
+[node name="SideRailN" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0, 0.85, -0.415)
+mesh = SubResource("CartSideRailMesh")
+
+[node name="SideRailNPostW" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-0.52, 0.76, -0.415)
+mesh = SubResource("CartSideRailPostMesh")
+
+[node name="SideRailNPostE" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0.52, 0.76, -0.415)
+mesh = SubResource("CartSideRailPostMesh")
+
+[node name="SideRailS" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0, 0.85, 0.415)
+mesh = SubResource("CartSideRailMesh")
+
+[node name="SideRailSPostW" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-0.52, 0.76, 0.415)
+mesh = SubResource("CartSideRailPostMesh")
+
+[node name="SideRailSPostE" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0.52, 0.76, 0.415)
+mesh = SubResource("CartSideRailPostMesh")
+
+[node name="Mattress" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0, 0.77, 0)
+mesh = SubResource("StretcherMattressMesh")
+
+[node name="Blanket" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(-0.34, 0.842, 0)
+mesh = SubResource("StretcherBlanketMesh")
+
+[node name="Pillow" type="MeshInstance3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0.72, 0.88, 0)
+mesh = SubResource("StretcherPillowMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/StorageStretcher"]
+position = Vector3(0, 0.46, 0)
+shape = SubResource("StretcherCartShape")
+
+[node name="BlueWasteBin" type="StaticBody3D" parent="Furniture"]
+position = Vector3(4.02, 0, 0.56)
+
+[node name="LowerBody" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0, 0.23, 0)
+mesh = SubResource("BlueBinBaseMesh")
+
+[node name="UpperBody" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0, 0.62, 0)
+mesh = SubResource("BlueBinUpperMesh")
+
+[node name="Rim" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0, 0.83, 0)
+mesh = SubResource("BlueBinRimMesh")
+
+[node name="FrontRibLeft" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(-0.22, 0.44, 0.258)
+mesh = SubResource("BlueBinRibMesh")
+
+[node name="FrontRibCenter" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0, 0.44, 0.258)
+mesh = SubResource("BlueBinRibMesh")
+
+[node name="FrontRibRight" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0.22, 0.44, 0.258)
+mesh = SubResource("BlueBinRibMesh")
+
+[node name="LidBase" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0, 0.885, 0)
+mesh = SubResource("BlueBinLidBaseMesh")
+
+[node name="LidDome" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0, 0.935, 0)
+mesh = SubResource("BlueBinLidDomeMesh")
+
+[node name="LidHandle" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0, 0.915, 0.275)
+mesh = SubResource("BlueBinLidHandleMesh")
+
+[node name="SideHandleWest" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(-0.425, 0.78, 0)
+mesh = SubResource("BlueBinSideHandleMesh")
+
+[node name="SideHandleEast" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0.425, 0.78, 0)
+mesh = SubResource("BlueBinSideHandleMesh")
+
+[node name="WheelWest" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(-0.37, 0.08, -0.18)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("BinWheelMesh")
+
+[node name="WheelEast" type="MeshInstance3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0.37, 0.08, -0.18)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("BinWheelMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/BlueWasteBin"]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("BlueBinShape")
+
+[node name="CleaningTools" type="Node3D" parent="Furniture"]
+
+[node name="Dustpan1" type="StaticBody3D" parent="Furniture/CleaningTools"]
+position = Vector3(2.42, 0, 0.43)
+rotation = Vector3(0, 0.18, 0)
+
+[node name="Model" parent="Furniture/CleaningTools/Dustpan1" instance=ExtResource("Dustpan1Model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CleaningTools/Dustpan1"]
+position = Vector3(0.02, 0.45, -0.02)
+shape = SubResource("DustpanShape")
+
+[node name="Dustpan2" type="StaticBody3D" parent="Furniture/CleaningTools"]
+position = Vector3(2.86, 0, 0.44)
+rotation = Vector3(0, -0.24, 0)
+
+[node name="Model" parent="Furniture/CleaningTools/Dustpan2" instance=ExtResource("Dustpan2Model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CleaningTools/Dustpan2"]
+position = Vector3(-0.02, 0.45, -0.02)
+shape = SubResource("DustpanShape")
+
+[node name="Broom" type="StaticBody3D" parent="Furniture/CleaningTools"]
+position = Vector3(2.55, 0, 4.86)
+rotation = Vector3(0, 0.1, 0)
+
+[node name="Model" parent="Furniture/CleaningTools/Broom" instance=ExtResource("BroomModel")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CleaningTools/Broom"]
+position = Vector3(0, 0.7, 0.12)
+shape = SubResource("BroomShape")
+
+[node name="Squeegee" type="StaticBody3D" parent="Furniture/CleaningTools"]
+position = Vector3(3.08, 0, 4.86)
+rotation = Vector3(0, -0.12, 0)
+
+[node name="Model" parent="Furniture/CleaningTools/Squeegee" instance=ExtResource("SqueegeeModel")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CleaningTools/Squeegee"]
+position = Vector3(0, 0.69, 0.12)
+shape = SubResource("SqueegeeShape")
+
+[node name="PushBroom" type="StaticBody3D" parent="Furniture/CleaningTools"]
+position = Vector3(3.64, 0, 4.85)
+rotation = Vector3(0, -0.16, 0)
+
+[node name="Model" parent="Furniture/CleaningTools/PushBroom" instance=ExtResource("PushBroomModel")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CleaningTools/PushBroom"]
+position = Vector3(0, 0.72, 0.12)
+shape = SubResource("PushBroomShape")

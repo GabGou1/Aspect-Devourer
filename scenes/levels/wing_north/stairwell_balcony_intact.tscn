@@ -1,0 +1,945 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/grand_stair_steps.obj" id="StairStepsMesh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grand_stair_glass.obj" id="StairGlassMesh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/grand_stair_handrails.obj" id="StairHandrailsMesh"]
+[ext_resource type="Script" path="res://scripts/interactables/light_switch_interactable.gd" id="SwitchScript"]
+
+[sub_resource type="StandardMaterial3D" id="FloorMat"]
+albedo_color = Color(0.54, 0.54, 0.52, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="LowerFloorMat"]
+albedo_color = Color(0.51, 0.52, 0.5, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="CeilingMat"]
+albedo_color = Color(0.86, 0.86, 0.84, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.78, 0.79, 0.77, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="BaseboardMat"]
+albedo_color = Color(0.5, 0.49, 0.46, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="StairStoneMat"]
+albedo_color = Color(0.68, 0.67, 0.64, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="CurtainMullionMat"]
+albedo_color = Color(0.24, 0.26, 0.28, 1)
+metallic = 0.55
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="CurtainGlassMat"]
+transparency = 1
+albedo_color = Color(0.74, 0.85, 0.9, 0.16)
+specular_mode = 2
+roughness = 0.24
+
+[sub_resource type="StandardMaterial3D" id="BalustradeGlassMat"]
+transparency = 1
+albedo_color = Color(0.7, 0.84, 0.89, 0.26)
+metallic_specular = 0.18
+roughness = 0.18
+
+[sub_resource type="StandardMaterial3D" id="StainlessMat"]
+albedo_color = Color(0.76, 0.79, 0.81, 1)
+metallic = 0.78
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="ElevDoorMat"]
+albedo_color = Color(0.66, 0.69, 0.71, 1)
+metallic = 0.72
+roughness = 0.34
+
+[sub_resource type="StandardMaterial3D" id="ElevFrameMat"]
+albedo_color = Color(0.28, 0.3, 0.32, 1)
+metallic = 0.55
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="ElevSeamMat"]
+albedo_color = Color(0.1, 0.11, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="ElevLedGreenMat"]
+albedo_color = Color(0.22, 0.88, 0.38, 1)
+emission_enabled = true
+emission = Color(0.22, 0.9, 0.38, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="ElevLedAmberMat"]
+albedo_color = Color(0.95, 0.68, 0.22, 1)
+emission_enabled = true
+emission = Color(0.95, 0.68, 0.22, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="StandardMaterial3D" id="TrashCanMat"]
+albedo_color = Color(0.31, 0.34, 0.36, 1)
+metallic = 0.25
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="TrashCanInteriorMat"]
+albedo_color = Color(0.08, 0.09, 0.1, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="LampFixtureMat"]
+albedo_color = Color(0.96, 0.95, 0.9, 1)
+emission_enabled = true
+emission = Color(1, 0.95, 0.86, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="SwitchPlateMat"]
+albedo_color = Color(0.86, 0.85, 0.81, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="SwitchRockerMat"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BalconyWestFloorMesh"]
+material = SubResource("FloorMat")
+size = Vector3(4.8, 0.24, 12.45)
+
+[sub_resource type="BoxShape3D" id="BalconyWestFloorShape"]
+size = Vector3(4.8, 0.24, 12.45)
+
+[sub_resource type="BoxMesh" id="BalconySouthFloorMesh"]
+material = SubResource("FloorMat")
+size = Vector3(10.4, 0.24, 4.6)
+
+[sub_resource type="BoxShape3D" id="BalconySouthFloorShape"]
+size = Vector3(10.4, 0.24, 4.6)
+
+[sub_resource type="BoxMesh" id="LowerFloorMesh"]
+material = SubResource("LowerFloorMat")
+size = Vector3(10.64, 0.24, 20.33)
+
+[sub_resource type="BoxShape3D" id="LowerFloorShape"]
+size = Vector3(10.64, 0.24, 20.33)
+
+[sub_resource type="BoxMesh" id="CeilingMesh"]
+material = SubResource("CeilingMat")
+size = Vector3(10.64, 0.2, 20.33)
+
+[sub_resource type="BoxShape3D" id="CeilingShape"]
+size = Vector3(10.64, 0.2, 20.33)
+
+[sub_resource type="BoxMesh" id="NorthGlassMesh"]
+material = SubResource("CurtainGlassMat")
+size = Vector3(10.4, 6.3, 0.05)
+
+[sub_resource type="BoxShape3D" id="NorthGlassShape"]
+size = Vector3(10.4, 6.3, 0.08)
+
+[sub_resource type="BoxMesh" id="NorthMullionVertMesh"]
+material = SubResource("CurtainMullionMat")
+size = Vector3(0.1, 6.3, 0.16)
+
+[sub_resource type="BoxMesh" id="NorthMullionHorizMesh"]
+material = SubResource("CurtainMullionMat")
+size = Vector3(10.48, 0.1, 0.16)
+
+[sub_resource type="BoxMesh" id="EastGlassMesh"]
+material = SubResource("CurtainGlassMat")
+size = Vector3(0.05, 6.3, 12.45)
+
+[sub_resource type="BoxShape3D" id="EastGlassShape"]
+size = Vector3(0.08, 6.3, 12.45)
+
+[sub_resource type="BoxMesh" id="EastMullionVertMesh"]
+material = SubResource("CurtainMullionMat")
+size = Vector3(0.16, 6.3, 0.1)
+
+[sub_resource type="BoxMesh" id="EastMullionHorizMesh"]
+material = SubResource("CurtainMullionMat")
+size = Vector3(0.16, 0.1, 12.53)
+
+[sub_resource type="BoxMesh" id="EastSolidWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 6.3, 7.64)
+
+[sub_resource type="BoxShape3D" id="EastSolidWallShape"]
+size = Vector3(0.24, 6.3, 7.64)
+
+[sub_resource type="BoxMesh" id="ElevBankMassMesh"]
+material = SubResource("WallMat")
+size = Vector3(10.4, 6.3, 3.04)
+
+[sub_resource type="BoxShape3D" id="ElevBankMassShape"]
+size = Vector3(10.4, 6.3, 3.04)
+
+[sub_resource type="BoxMesh" id="RailGlassNorthVoidMesh"]
+material = SubResource("BalustradeGlassMat")
+size = Vector3(0.024, 0.96, 1.9)
+
+[sub_resource type="BoxMesh" id="RailTopNorthVoidMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.064, 0.055, 1.94)
+
+[sub_resource type="BoxMesh" id="RailBaseNorthVoidMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.056, 0.055, 1.92)
+
+[sub_resource type="BoxShape3D" id="RailNorthVoidShape"]
+size = Vector3(0.1, 1.12, 1.92)
+
+[sub_resource type="BoxMesh" id="RailGlassInnerWestMesh"]
+material = SubResource("BalustradeGlassMat")
+size = Vector3(0.024, 0.96, 6.25)
+
+[sub_resource type="BoxMesh" id="RailTopInnerWestMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.064, 0.055, 6.3)
+
+[sub_resource type="BoxMesh" id="RailBaseInnerWestMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.056, 0.055, 6.28)
+
+[sub_resource type="BoxShape3D" id="RailInnerWestShape"]
+size = Vector3(0.1, 1.12, 6.28)
+
+[sub_resource type="BoxMesh" id="RailGlassSouthVoidMesh"]
+material = SubResource("BalustradeGlassMat")
+size = Vector3(5.6, 0.96, 0.024)
+
+[sub_resource type="BoxMesh" id="RailTopSouthVoidMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(5.64, 0.055, 0.064)
+
+[sub_resource type="BoxMesh" id="RailBaseSouthVoidMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(5.62, 0.055, 0.056)
+
+[sub_resource type="BoxShape3D" id="RailSouthVoidShape"]
+size = Vector3(5.64, 1.12, 0.1)
+
+[sub_resource type="BoxMesh" id="RailPostMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.048, 1.04, 0.048)
+
+[sub_resource type="ConcavePolygonShape3D" id="StairRampCollisionShape"]
+data = PackedVector3Array(4.8000, -0.0000, 6.1521, 4.8000, -0.0000, 1.9340, 5.1623, -0.1417, 1.9565, 4.8000, -0.0000, 6.1521, 5.1623, -0.1417, 1.9565, 4.9563, -0.1417, 6.1656, 4.8000, -0.0000, 6.1521, 4.9563, -0.1417, 6.1656, 4.9563, 0.9783, 6.1656, 4.8000, -0.0000, 6.1521, 4.9563, 0.9783, 6.1656, 4.8000, 1.1200, 6.1521, 4.8000, -0.0000, 6.1521, 4.9563, 0.9783, 6.1656, 4.9563, -0.1417, 6.1656, 4.8000, -0.0000, 6.1521, 4.8000, 1.1200, 6.1521, 4.9563, 0.9783, 6.1656, 4.8000, -0.0000, 1.9340, 5.1623, 0.9783, 1.9565, 5.1623, -0.1417, 1.9565, 4.8000, -0.0000, 1.9340, 4.8000, 1.1200, 1.9340, 5.1623, 0.9783, 1.9565, 4.8000, -0.0000, 1.9340, 5.1623, -0.1417, 1.9565, 5.1623, 0.9783, 1.9565, 4.8000, -0.0000, 1.9340, 5.1623, 0.9783, 1.9565, 4.8000, 1.1200, 1.9340, 4.9563, -0.1417, 6.1656, 5.1623, -0.1417, 1.9565, 5.5231, -0.2833, 2.0240, 4.9563, -0.1417, 6.1656, 5.5231, -0.2833, 2.0240, 5.1120, -0.2833, 6.2060, 4.9563, -0.1417, 6.1656, 5.1120, -0.2833, 6.2060, 5.1120, 0.8367, 6.2060, 4.9563, -0.1417, 6.1656, 5.1120, 0.8367, 6.2060, 4.9563, 0.9783, 6.1656, 4.9563, -0.1417, 6.1656, 5.1120, 0.8367, 6.2060, 5.1120, -0.2833, 6.2060, 4.9563, -0.1417, 6.1656, 4.9563, 0.9783, 6.1656, 5.1120, 0.8367, 6.2060, 5.1623, -0.1417, 1.9565, 5.5231, 0.8367, 2.0240, 5.5231, -0.2833, 2.0240, 5.1623, -0.1417, 1.9565, 5.1623, 0.9783, 1.9565, 5.5231, 0.8367, 2.0240, 5.1623, -0.1417, 1.9565, 5.5231, -0.2833, 2.0240, 5.5231, 0.8367, 2.0240, 5.1623, -0.1417, 1.9565, 5.5231, 0.8367, 2.0240, 5.1623, 0.9783, 1.9565, 5.1120, -0.2833, 6.2060, 5.5231, -0.2833, 2.0240, 5.8808, -0.4250, 2.1361, 5.1120, -0.2833, 6.2060, 5.8808, -0.4250, 2.1361, 5.2663, -0.4250, 6.2731, 5.1120, -0.2833, 6.2060, 5.2663, -0.4250, 6.2731, 5.2663, 0.6950, 6.2731, 5.1120, -0.2833, 6.2060, 5.2663, 0.6950, 6.2731, 5.1120, 0.8367, 6.2060, 5.1120, -0.2833, 6.2060, 5.2663, 0.6950, 6.2731, 5.2663, -0.4250, 6.2731, 5.1120, -0.2833, 6.2060, 5.1120, 0.8367, 6.2060, 5.2663, 0.6950, 6.2731, 5.5231, -0.2833, 2.0240, 5.8808, 0.6950, 2.1361, 5.8808, -0.4250, 2.1361, 5.5231, -0.2833, 2.0240, 5.5231, 0.8367, 2.0240, 5.8808, 0.6950, 2.1361, 5.5231, -0.2833, 2.0240, 5.8808, -0.4250, 2.1361, 5.8808, 0.6950, 2.1361, 5.5231, -0.2833, 2.0240, 5.8808, 0.6950, 2.1361, 5.5231, 0.8367, 2.0240, 5.2663, -0.4250, 6.2731, 5.8808, -0.4250, 2.1361, 6.2339, -0.5667, 2.2924, 5.2663, -0.4250, 6.2731, 6.2339, -0.5667, 2.2924, 5.4186, -0.5667, 6.3667, 5.2663, -0.4250, 6.2731, 5.4186, -0.5667, 6.3667, 5.4186, 0.5533, 6.3667, 5.2663, -0.4250, 6.2731, 5.4186, 0.5533, 6.3667, 5.2663, 0.6950, 6.2731, 5.2663, -0.4250, 6.2731, 5.4186, 0.5533, 6.3667, 5.4186, -0.5667, 6.3667, 5.2663, -0.4250, 6.2731, 5.2663, 0.6950, 6.2731, 5.4186, 0.5533, 6.3667, 5.8808, -0.4250, 2.1361, 6.2339, 0.5533, 2.2924, 6.2339, -0.5667, 2.2924, 5.8808, -0.4250, 2.1361, 5.8808, 0.6950, 2.1361, 6.2339, 0.5533, 2.2924, 5.8808, -0.4250, 2.1361, 6.2339, -0.5667, 2.2924, 6.2339, 0.5533, 2.2924, 5.8808, -0.4250, 2.1361, 6.2339, 0.5533, 2.2924, 5.8808, 0.6950, 2.1361, 5.4186, -0.5667, 6.3667, 6.2339, -0.5667, 2.2924, 6.5808, -0.7083, 2.4921, 5.4186, -0.5667, 6.3667, 6.5808, -0.7083, 2.4921, 5.5682, -0.7083, 6.4864, 5.4186, -0.5667, 6.3667, 5.5682, -0.7083, 6.4864, 5.5682, 0.4117, 6.4864, 5.4186, -0.5667, 6.3667, 5.5682, 0.4117, 6.4864, 5.4186, 0.5533, 6.3667, 5.4186, -0.5667, 6.3667, 5.5682, 0.4117, 6.4864, 5.5682, -0.7083, 6.4864, 5.4186, -0.5667, 6.3667, 5.4186, 0.5533, 6.3667, 5.5682, 0.4117, 6.4864, 6.2339, -0.5667, 2.2924, 6.5808, 0.4117, 2.4921, 6.5808, -0.7083, 2.4921, 6.2339, -0.5667, 2.2924, 6.2339, 0.5533, 2.2924, 6.5808, 0.4117, 2.4921, 6.2339, -0.5667, 2.2924, 6.5808, -0.7083, 2.4921, 6.5808, 0.4117, 2.4921, 6.2339, -0.5667, 2.2924, 6.5808, 0.4117, 2.4921, 6.2339, 0.5533, 2.2924, 5.5682, -0.7083, 6.4864, 6.5808, -0.7083, 2.4921, 6.9201, -0.8500, 2.7345, 5.5682, -0.7083, 6.4864, 6.9201, -0.8500, 2.7345, 5.7146, -0.8500, 6.6315, 5.5682, -0.7083, 6.4864, 5.7146, -0.8500, 6.6315, 5.7146, 0.2700, 6.6315, 5.5682, -0.7083, 6.4864, 5.7146, 0.2700, 6.6315, 5.5682, 0.4117, 6.4864, 5.5682, -0.7083, 6.4864, 5.7146, 0.2700, 6.6315, 5.7146, -0.8500, 6.6315, 5.5682, -0.7083, 6.4864, 5.5682, 0.4117, 6.4864, 5.7146, 0.2700, 6.6315, 6.5808, -0.7083, 2.4921, 6.9201, 0.2700, 2.7345, 6.9201, -0.8500, 2.7345, 6.5808, -0.7083, 2.4921, 6.5808, 0.4117, 2.4921, 6.9201, 0.2700, 2.7345, 6.5808, -0.7083, 2.4921, 6.9201, -0.8500, 2.7345, 6.9201, 0.2700, 2.7345, 6.5808, -0.7083, 2.4921, 6.9201, 0.2700, 2.7345, 6.5808, 0.4117, 2.4921, 5.7146, -0.8500, 6.6315, 6.9201, -0.8500, 2.7345, 7.2503, -0.9917, 3.0185, 5.7146, -0.8500, 6.6315, 7.2503, -0.9917, 3.0185, 5.8571, -0.9917, 6.8016, 5.7146, -0.8500, 6.6315, 5.8571, -0.9917, 6.8016, 5.8571, 0.1283, 6.8016, 5.7146, -0.8500, 6.6315, 5.8571, 0.1283, 6.8016, 5.7146, 0.2700, 6.6315, 5.7146, -0.8500, 6.6315, 5.8571, 0.1283, 6.8016, 5.8571, -0.9917, 6.8016, 5.7146, -0.8500, 6.6315, 5.7146, 0.2700, 6.6315, 5.8571, 0.1283, 6.8016, 6.9201, -0.8500, 2.7345, 7.2503, 0.1283, 3.0185, 7.2503, -0.9917, 3.0185, 6.9201, -0.8500, 2.7345, 6.9201, 0.2700, 2.7345, 7.2503, 0.1283, 3.0185, 6.9201, -0.8500, 2.7345, 7.2503, -0.9917, 3.0185, 7.2503, 0.1283, 3.0185, 6.9201, -0.8500, 2.7345, 7.2503, 0.1283, 3.0185, 6.9201, 0.2700, 2.7345, 5.8571, -0.9917, 6.8016, 7.2503, -0.9917, 3.0185, 7.5700, -1.1333, 3.3429, 5.8571, -0.9917, 6.8016, 7.5700, -1.1333, 3.3429, 5.9950, -1.1333, 6.9959, 5.8571, -0.9917, 6.8016, 5.9950, -1.1333, 6.9959, 5.9950, -0.0133, 6.9959, 5.8571, -0.9917, 6.8016, 5.9950, -0.0133, 6.9959, 5.8571, 0.1283, 6.8016, 5.8571, -0.9917, 6.8016, 5.9950, -0.0133, 6.9959, 5.9950, -1.1333, 6.9959, 5.8571, -0.9917, 6.8016, 5.8571, 0.1283, 6.8016, 5.9950, -0.0133, 6.9959, 7.2503, -0.9917, 3.0185, 7.5700, -0.0133, 3.3429, 7.5700, -1.1333, 3.3429, 7.2503, -0.9917, 3.0185, 7.2503, 0.1283, 3.0185, 7.5700, -0.0133, 3.3429, 7.2503, -0.9917, 3.0185, 7.5700, -1.1333, 3.3429, 7.5700, -0.0133, 3.3429, 7.2503, -0.9917, 3.0185, 7.5700, -0.0133, 3.3429, 7.2503, 0.1283, 3.0185, 5.9950, -1.1333, 6.9959, 7.5700, -1.1333, 3.3429, 7.8779, -1.2750, 3.7063, 5.9950, -1.1333, 6.9959, 7.8779, -1.2750, 3.7063, 6.1278, -1.2750, 7.2135, 5.9950, -1.1333, 6.9959, 6.1278, -1.2750, 7.2135, 6.1278, -0.1550, 7.2135, 5.9950, -1.1333, 6.9959, 6.1278, -0.1550, 7.2135, 5.9950, -0.0133, 6.9959, 5.9950, -1.1333, 6.9959, 6.1278, -0.1550, 7.2135, 6.1278, -1.2750, 7.2135, 5.9950, -1.1333, 6.9959, 5.9950, -0.0133, 6.9959, 6.1278, -0.1550, 7.2135, 7.5700, -1.1333, 3.3429, 7.8779, -0.1550, 3.7063, 7.8779, -1.2750, 3.7063, 7.5700, -1.1333, 3.3429, 7.5700, -0.0133, 3.3429, 7.8779, -0.1550, 3.7063, 7.5700, -1.1333, 3.3429, 7.8779, -1.2750, 3.7063, 7.8779, -0.1550, 3.7063, 7.5700, -1.1333, 3.3429, 7.8779, -0.1550, 3.7063, 7.5700, -0.0133, 3.3429, 6.1278, -1.2750, 7.2135, 7.8779, -1.2750, 3.7063, 8.1725, -1.4167, 4.1071, 6.1278, -1.2750, 7.2135, 8.1725, -1.4167, 4.1071, 6.2549, -1.4167, 7.4536, 6.1278, -1.2750, 7.2135, 6.2549, -1.4167, 7.4536, 6.2549, -0.2967, 7.4536, 6.1278, -1.2750, 7.2135, 6.2549, -0.2967, 7.4536, 6.1278, -0.1550, 7.2135, 6.1278, -1.2750, 7.2135, 6.2549, -0.2967, 7.4536, 6.2549, -1.4167, 7.4536, 6.1278, -1.2750, 7.2135, 6.1278, -0.1550, 7.2135, 6.2549, -0.2967, 7.4536, 7.8779, -1.2750, 3.7063, 8.1725, -0.2967, 4.1071, 8.1725, -1.4167, 4.1071, 7.8779, -1.2750, 3.7063, 7.8779, -0.1550, 3.7063, 8.1725, -0.2967, 4.1071, 7.8779, -1.2750, 3.7063, 8.1725, -1.4167, 4.1071, 8.1725, -0.2967, 4.1071, 7.8779, -1.2750, 3.7063, 8.1725, -0.2967, 4.1071, 7.8779, -0.1550, 3.7063, 6.2549, -1.4167, 7.4536, 8.1725, -1.4167, 4.1071, 8.4528, -1.5583, 4.5437, 6.2549, -1.4167, 7.4536, 8.4528, -1.5583, 4.5437, 6.3758, -1.5583, 7.7150, 6.2549, -1.4167, 7.4536, 6.3758, -1.5583, 7.7150, 6.3758, -0.4383, 7.7150, 6.2549, -1.4167, 7.4536, 6.3758, -0.4383, 7.7150, 6.2549, -0.2967, 7.4536, 6.2549, -1.4167, 7.4536, 6.3758, -0.4383, 7.7150, 6.3758, -1.5583, 7.7150, 6.2549, -1.4167, 7.4536, 6.2549, -0.2967, 7.4536, 6.3758, -0.4383, 7.7150, 8.1725, -1.4167, 4.1071, 8.4528, -0.4383, 4.5437, 8.4528, -1.5583, 4.5437, 8.1725, -1.4167, 4.1071, 8.1725, -0.2967, 4.1071, 8.4528, -0.4383, 4.5437, 8.1725, -1.4167, 4.1071, 8.4528, -1.5583, 4.5437, 8.4528, -0.4383, 4.5437, 8.1725, -1.4167, 4.1071, 8.4528, -0.4383, 4.5437, 8.1725, -0.2967, 4.1071, 6.3758, -1.5583, 7.7150, 8.4528, -1.5583, 4.5437, 8.7174, -1.7000, 5.0141, 6.3758, -1.5583, 7.7150, 8.7174, -1.7000, 5.0141, 6.4900, -1.7000, 7.9967, 6.3758, -1.5583, 7.7150, 6.4900, -1.7000, 7.9967, 6.4900, -0.5800, 7.9967, 6.3758, -1.5583, 7.7150, 6.4900, -0.5800, 7.9967, 6.3758, -0.4383, 7.7150, 6.3758, -1.5583, 7.7150, 6.4900, -0.5800, 7.9967, 6.4900, -1.7000, 7.9967, 6.3758, -1.5583, 7.7150, 6.3758, -0.4383, 7.7150, 6.4900, -0.5800, 7.9967, 8.4528, -1.5583, 4.5437, 8.7174, -0.5800, 5.0141, 8.7174, -1.7000, 5.0141, 8.4528, -1.5583, 4.5437, 8.4528, -0.4383, 4.5437, 8.7174, -0.5800, 5.0141, 8.4528, -1.5583, 4.5437, 8.7174, -1.7000, 5.0141, 8.7174, -0.5800, 5.0141, 8.4528, -1.5583, 4.5437, 8.7174, -0.5800, 5.0141, 8.4528, -0.4383, 4.5437, 6.4900, -1.7000, 7.9967, 8.7174, -1.7000, 5.0141, 8.9652, -1.8417, 5.5163, 6.4900, -1.7000, 7.9967, 8.9652, -1.8417, 5.5163, 6.5969, -1.8417, 8.2975, 6.4900, -1.7000, 7.9967, 6.5969, -1.8417, 8.2975, 6.5969, -0.7217, 8.2975, 6.4900, -1.7000, 7.9967, 6.5969, -0.7217, 8.2975, 6.4900, -0.5800, 7.9967, 6.4900, -1.7000, 7.9967, 6.5969, -0.7217, 8.2975, 6.5969, -1.8417, 8.2975, 6.4900, -1.7000, 7.9967, 6.4900, -0.5800, 7.9967, 6.5969, -0.7217, 8.2975, 8.7174, -1.7000, 5.0141, 8.9652, -0.7217, 5.5163, 8.9652, -1.8417, 5.5163, 8.7174, -1.7000, 5.0141, 8.7174, -0.5800, 5.0141, 8.9652, -0.7217, 5.5163, 8.7174, -1.7000, 5.0141, 8.9652, -1.8417, 5.5163, 8.9652, -0.7217, 5.5163, 8.7174, -1.7000, 5.0141, 8.9652, -0.7217, 5.5163, 8.7174, -0.5800, 5.0141, 6.5969, -1.8417, 8.2975, 8.9652, -1.8417, 5.5163, 9.1952, -1.9833, 6.0483, 6.5969, -1.8417, 8.2975, 9.1952, -1.9833, 6.0483, 6.6961, -1.9833, 8.6161, 6.5969, -1.8417, 8.2975, 6.6961, -1.9833, 8.6161, 6.6961, -0.8633, 8.6161, 6.5969, -1.8417, 8.2975, 6.6961, -0.8633, 8.6161, 6.5969, -0.7217, 8.2975, 6.5969, -1.8417, 8.2975, 6.6961, -0.8633, 8.6161, 6.6961, -1.9833, 8.6161, 6.5969, -1.8417, 8.2975, 6.5969, -0.7217, 8.2975, 6.6961, -0.8633, 8.6161, 8.9652, -1.8417, 5.5163, 9.1952, -0.8633, 6.0483, 9.1952, -1.9833, 6.0483, 8.9652, -1.8417, 5.5163, 8.9652, -0.7217, 5.5163, 9.1952, -0.8633, 6.0483, 8.9652, -1.8417, 5.5163, 9.1952, -1.9833, 6.0483, 9.1952, -0.8633, 6.0483, 8.9652, -1.8417, 5.5163, 9.1952, -0.8633, 6.0483, 8.9652, -0.7217, 5.5163, 6.6961, -1.9833, 8.6161, 9.1952, -1.9833, 6.0483, 9.4063, -2.1250, 6.6076, 6.6961, -1.9833, 8.6161, 9.4063, -2.1250, 6.6076, 6.7872, -2.1250, 8.9511, 6.6961, -1.9833, 8.6161, 6.7872, -2.1250, 8.9511, 6.7872, -1.0050, 8.9511, 6.6961, -1.9833, 8.6161, 6.7872, -1.0050, 8.9511, 6.6961, -0.8633, 8.6161, 6.6961, -1.9833, 8.6161, 6.7872, -1.0050, 8.9511, 6.7872, -2.1250, 8.9511, 6.6961, -1.9833, 8.6161, 6.6961, -0.8633, 8.6161, 6.7872, -1.0050, 8.9511, 9.1952, -1.9833, 6.0483, 9.4063, -1.0050, 6.6076, 9.4063, -2.1250, 6.6076, 9.1952, -1.9833, 6.0483, 9.1952, -0.8633, 6.0483, 9.4063, -1.0050, 6.6076, 9.1952, -1.9833, 6.0483, 9.4063, -2.1250, 6.6076, 9.4063, -1.0050, 6.6076, 9.1952, -1.9833, 6.0483, 9.4063, -1.0050, 6.6076, 9.1952, -0.8633, 6.0483, 6.7872, -2.1250, 8.9511, 9.4063, -2.1250, 6.6076, 9.5978, -2.2667, 7.1920, 6.7872, -2.1250, 8.9511, 9.5978, -2.2667, 7.1920, 6.8698, -2.2667, 9.3011, 6.7872, -2.1250, 8.9511, 6.8698, -2.2667, 9.3011, 6.8698, -1.1467, 9.3011, 6.7872, -2.1250, 8.9511, 6.8698, -1.1467, 9.3011, 6.7872, -1.0050, 8.9511, 6.7872, -2.1250, 8.9511, 6.8698, -1.1467, 9.3011, 6.8698, -2.2667, 9.3011, 6.7872, -2.1250, 8.9511, 6.7872, -1.0050, 8.9511, 6.8698, -1.1467, 9.3011, 9.4063, -2.1250, 6.6076, 9.5978, -1.1467, 7.1920, 9.5978, -2.2667, 7.1920, 9.4063, -2.1250, 6.6076, 9.4063, -1.0050, 6.6076, 9.5978, -1.1467, 7.1920, 9.4063, -2.1250, 6.6076, 9.5978, -2.2667, 7.1920, 9.5978, -1.1467, 7.1920, 9.4063, -2.1250, 6.6076, 9.5978, -1.1467, 7.1920, 9.4063, -1.0050, 6.6076, 6.8698, -2.2667, 9.3011, 9.5978, -2.2667, 7.1920, 9.7687, -2.4083, 7.7989, 6.8698, -2.2667, 9.3011, 9.7687, -2.4083, 7.7989, 6.9435, -2.4083, 9.6645, 6.8698, -2.2667, 9.3011, 6.9435, -2.4083, 9.6645, 6.9435, -1.2883, 9.6645, 6.8698, -2.2667, 9.3011, 6.9435, -1.2883, 9.6645, 6.8698, -1.1467, 9.3011, 6.8698, -2.2667, 9.3011, 6.9435, -1.2883, 9.6645, 6.9435, -2.4083, 9.6645, 6.8698, -2.2667, 9.3011, 6.8698, -1.1467, 9.3011, 6.9435, -1.2883, 9.6645, 9.5978, -2.2667, 7.1920, 9.7687, -1.2883, 7.7989, 9.7687, -2.4083, 7.7989, 9.5978, -2.2667, 7.1920, 9.5978, -1.1467, 7.1920, 9.7687, -1.2883, 7.7989, 9.5978, -2.2667, 7.1920, 9.7687, -2.4083, 7.7989, 9.7687, -1.2883, 7.7989, 9.5978, -2.2667, 7.1920, 9.7687, -1.2883, 7.7989, 9.5978, -1.1467, 7.1920, 6.9435, -2.4083, 9.6645, 9.7687, -2.4083, 7.7989, 9.9183, -2.5500, 8.4257, 6.9435, -2.4083, 9.6645, 9.9183, -2.5500, 8.4257, 7.0081, -2.5500, 10.0399, 6.9435, -2.4083, 9.6645, 7.0081, -2.5500, 10.0399, 7.0081, -1.4300, 10.0399, 6.9435, -2.4083, 9.6645, 7.0081, -1.4300, 10.0399, 6.9435, -1.2883, 9.6645, 6.9435, -2.4083, 9.6645, 7.0081, -1.4300, 10.0399, 7.0081, -2.5500, 10.0399, 6.9435, -2.4083, 9.6645, 6.9435, -1.2883, 9.6645, 7.0081, -1.4300, 10.0399, 9.7687, -2.4083, 7.7989, 9.9183, -1.4300, 8.4257, 9.9183, -2.5500, 8.4257, 9.7687, -2.4083, 7.7989, 9.7687, -1.2883, 7.7989, 9.9183, -1.4300, 8.4257, 9.7687, -2.4083, 7.7989, 9.9183, -2.5500, 8.4257, 9.9183, -1.4300, 8.4257, 9.7687, -2.4083, 7.7989, 9.9183, -1.4300, 8.4257, 9.7687, -1.2883, 7.7989, 7.0081, -2.5500, 10.0399, 9.9183, -2.5500, 8.4257, 10.0460, -2.6917, 9.0698, 7.0081, -2.5500, 10.0399, 10.0460, -2.6917, 9.0698, 7.0632, -2.6917, 10.4256, 7.0081, -2.5500, 10.0399, 7.0632, -2.6917, 10.4256, 7.0632, -1.5717, 10.4256, 7.0081, -2.5500, 10.0399, 7.0632, -1.5717, 10.4256, 7.0081, -1.4300, 10.0399, 7.0081, -2.5500, 10.0399, 7.0632, -1.5717, 10.4256, 7.0632, -2.6917, 10.4256, 7.0081, -2.5500, 10.0399, 7.0081, -1.4300, 10.0399, 7.0632, -1.5717, 10.4256, 9.9183, -2.5500, 8.4257, 10.0460, -1.5717, 9.0698, 10.0460, -2.6917, 9.0698, 9.9183, -2.5500, 8.4257, 9.9183, -1.4300, 8.4257, 10.0460, -1.5717, 9.0698, 9.9183, -2.5500, 8.4257, 10.0460, -2.6917, 9.0698, 10.0460, -1.5717, 9.0698, 9.9183, -2.5500, 8.4257, 10.0460, -1.5717, 9.0698, 9.9183, -1.4300, 8.4257, 7.0632, -2.6917, 10.4256, 10.0460, -2.6917, 9.0698, 10.1512, -2.8333, 9.7283, 7.0632, -2.6917, 10.4256, 10.1512, -2.8333, 9.7283, 7.1086, -2.8333, 10.8200, 7.0632, -2.6917, 10.4256, 7.1086, -2.8333, 10.8200, 7.1086, -1.7133, 10.8200, 7.0632, -2.6917, 10.4256, 7.1086, -1.7133, 10.8200, 7.0632, -1.5717, 10.4256, 7.0632, -2.6917, 10.4256, 7.1086, -1.7133, 10.8200, 7.1086, -2.8333, 10.8200, 7.0632, -2.6917, 10.4256, 7.0632, -1.5717, 10.4256, 7.1086, -1.7133, 10.8200, 10.0460, -2.6917, 9.0698, 10.1512, -1.7133, 9.7283, 10.1512, -2.8333, 9.7283, 10.0460, -2.6917, 9.0698, 10.0460, -1.5717, 9.0698, 10.1512, -1.7133, 9.7283, 10.0460, -2.6917, 9.0698, 10.1512, -2.8333, 9.7283, 10.1512, -1.7133, 9.7283, 10.0460, -2.6917, 9.0698, 10.1512, -1.7133, 9.7283, 10.0460, -1.5717, 9.0698, 7.1086, -2.8333, 10.8200, 10.1512, -2.8333, 9.7283, 10.2336, -2.9750, 10.3984, 7.1086, -2.8333, 10.8200, 10.2336, -2.9750, 10.3984, 7.1441, -2.9750, 11.2213, 7.1086, -2.8333, 10.8200, 7.1441, -2.9750, 11.2213, 7.1441, -1.8550, 11.2213, 7.1086, -2.8333, 10.8200, 7.1441, -1.8550, 11.2213, 7.1086, -1.7133, 10.8200, 7.1086, -2.8333, 10.8200, 7.1441, -1.8550, 11.2213, 7.1441, -2.9750, 11.2213, 7.1086, -2.8333, 10.8200, 7.1086, -1.7133, 10.8200, 7.1441, -1.8550, 11.2213, 10.1512, -2.8333, 9.7283, 10.2336, -1.8550, 10.3984, 10.2336, -2.9750, 10.3984, 10.1512, -2.8333, 9.7283, 10.1512, -1.7133, 9.7283, 10.2336, -1.8550, 10.3984, 10.1512, -2.8333, 9.7283, 10.2336, -2.9750, 10.3984, 10.2336, -1.8550, 10.3984, 10.1512, -2.8333, 9.7283, 10.2336, -1.8550, 10.3984, 10.1512, -1.7133, 9.7283, 7.1441, -2.9750, 11.2213, 10.2336, -2.9750, 10.3984, 10.2926, -3.1167, 11.0774, 7.1441, -2.9750, 11.2213, 10.2926, -3.1167, 11.0774, 7.1696, -3.1167, 11.6280, 7.1441, -2.9750, 11.2213, 7.1696, -3.1167, 11.6280, 7.1696, -1.9967, 11.6280, 7.1441, -2.9750, 11.2213, 7.1696, -1.9967, 11.6280, 7.1441, -1.8550, 11.2213, 7.1441, -2.9750, 11.2213, 7.1696, -1.9967, 11.6280, 7.1696, -3.1167, 11.6280, 7.1441, -2.9750, 11.2213, 7.1441, -1.8550, 11.2213, 7.1696, -1.9967, 11.6280, 10.2336, -2.9750, 10.3984, 10.2926, -1.9967, 11.0774, 10.2926, -3.1167, 11.0774, 10.2336, -2.9750, 10.3984, 10.2336, -1.8550, 10.3984, 10.2926, -1.9967, 11.0774, 10.2336, -2.9750, 10.3984, 10.2926, -3.1167, 11.0774, 10.2926, -1.9967, 11.0774, 10.2336, -2.9750, 10.3984, 10.2926, -1.9967, 11.0774, 10.2336, -1.8550, 10.3984, 7.1696, -3.1167, 11.6280, 10.2926, -3.1167, 11.0774, 10.3281, -3.2583, 11.7622, 7.1696, -3.1167, 11.6280, 10.3281, -3.2583, 11.7622, 7.1849, -3.2583, 12.0381, 7.1696, -3.1167, 11.6280, 7.1849, -3.2583, 12.0381, 7.1849, -2.1383, 12.0381, 7.1696, -3.1167, 11.6280, 7.1849, -2.1383, 12.0381, 7.1696, -1.9967, 11.6280, 7.1696, -3.1167, 11.6280, 7.1849, -2.1383, 12.0381, 7.1849, -3.2583, 12.0381, 7.1696, -3.1167, 11.6280, 7.1696, -1.9967, 11.6280, 7.1849, -2.1383, 12.0381, 10.2926, -3.1167, 11.0774, 10.3281, -2.1383, 11.7622, 10.3281, -3.2583, 11.7622, 10.2926, -3.1167, 11.0774, 10.2926, -1.9967, 11.0774, 10.3281, -2.1383, 11.7622, 10.2926, -3.1167, 11.0774, 10.3281, -3.2583, 11.7622, 10.3281, -2.1383, 11.7622, 10.2926, -3.1167, 11.0774, 10.3281, -2.1383, 11.7622, 10.2926, -1.9967, 11.0774, 7.1849, -3.2583, 12.0381, 10.3281, -3.2583, 11.7622, 10.3400, -3.4000, 12.4500, 7.1849, -3.2583, 12.0381, 10.3400, -3.4000, 12.4500, 7.1900, -3.4000, 12.4500, 7.1849, -3.2583, 12.0381, 7.1900, -3.4000, 12.4500, 7.1900, -2.2800, 12.4500, 7.1849, -3.2583, 12.0381, 7.1900, -2.2800, 12.4500, 7.1849, -2.1383, 12.0381, 7.1849, -3.2583, 12.0381, 7.1900, -2.2800, 12.4500, 7.1900, -3.4000, 12.4500, 7.1849, -3.2583, 12.0381, 7.1849, -2.1383, 12.0381, 7.1900, -2.2800, 12.4500, 10.3281, -3.2583, 11.7622, 10.3400, -2.2800, 12.4500, 10.3400, -3.4000, 12.4500, 10.3281, -3.2583, 11.7622, 10.3281, -2.1383, 11.7622, 10.3400, -2.2800, 12.4500, 10.3281, -3.2583, 11.7622, 10.3400, -3.4000, 12.4500, 10.3400, -2.2800, 12.4500, 10.3281, -3.2583, 11.7622, 10.3400, -2.2800, 12.4500, 10.3281, -2.1383, 11.7622, 7.1900, -3.4000, 12.4500, 10.3400, -3.4000, 12.4500, 10.3400, -3.4400, 12.7000, 7.1900, -3.4000, 12.4500, 10.3400, -3.4400, 12.7000, 7.1900, -3.4400, 12.7000)
+backface_collision = true
+
+[sub_resource type="BoxMesh" id="ElevFrameTopMesh"]
+material = SubResource("ElevFrameMat")
+size = Vector3(1.88, 0.12, 0.14)
+
+[sub_resource type="BoxMesh" id="ElevFrameSideMesh"]
+material = SubResource("ElevFrameMat")
+size = Vector3(0.14, 2.32, 0.14)
+
+[sub_resource type="BoxMesh" id="ElevDoorLeafMesh"]
+material = SubResource("ElevDoorMat")
+size = Vector3(0.78, 2.2, 0.06)
+
+[sub_resource type="BoxMesh" id="ElevSeamMesh"]
+material = SubResource("ElevSeamMat")
+size = Vector3(0.018, 2.2, 0.07)
+
+[sub_resource type="BoxMesh" id="ElevIndicatorBoxMesh"]
+material = SubResource("ElevFrameMat")
+size = Vector3(0.56, 0.14, 0.05)
+
+[sub_resource type="BoxMesh" id="ElevLedGreenMesh"]
+material = SubResource("ElevLedGreenMat")
+size = Vector3(0.05, 0.05, 0.02)
+
+[sub_resource type="BoxMesh" id="ElevLedAmberMesh"]
+material = SubResource("ElevLedAmberMat")
+size = Vector3(0.06, 0.06, 0.02)
+
+[sub_resource type="BoxMesh" id="CallPlateMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.14, 0.24, 0.02)
+
+[sub_resource type="CylinderMesh" id="CallBtnMesh"]
+material = SubResource("ElevLedAmberMat")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.018
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="TrashCanMesh"]
+material = SubResource("TrashCanMat")
+top_radius = 0.21
+bottom_radius = 0.18
+height = 0.62
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="TrashCanRimMesh"]
+material = SubResource("TrashCanMat")
+inner_radius = 0.195
+outer_radius = 0.225
+
+[sub_resource type="CylinderMesh" id="TrashCanInteriorMesh"]
+material = SubResource("TrashCanInteriorMat")
+top_radius = 0.195
+bottom_radius = 0.195
+height = 0.006
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="TrashCanShape"]
+height = 0.62
+radius = 0.22
+
+[sub_resource type="BoxMesh" id="BaseboardWestNorthMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 3.46)
+
+[sub_resource type="BoxMesh" id="BaseboardWestSouthMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 11.41)
+
+[sub_resource type="BoxMesh" id="BaseboardEastSolidMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 4.5)
+
+[sub_resource type="BoxMesh" id="LampFixtureMesh"]
+material = SubResource("LampFixtureMat")
+size = Vector3(0.95, 0.06, 0.34)
+
+[sub_resource type="BoxMesh" id="SwitchPlateMesh"]
+material = SubResource("SwitchPlateMat")
+size = Vector3(0.085, 0.13, 0.012)
+
+[sub_resource type="BoxMesh" id="SwitchRockerMesh"]
+material = SubResource("SwitchRockerMat")
+size = Vector3(0.028, 0.046, 0.018)
+
+[sub_resource type="BoxShape3D" id="SwitchInteractShape"]
+size = Vector3(0.2, 0.24, 0.08)
+
+[node name="StairwellBalconyIntact" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="BalconyWestFloor" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.4, -0.12, 6.225)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/BalconyWestFloor"]
+mesh = SubResource("BalconyWestFloorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/BalconyWestFloor"]
+shape = SubResource("BalconyWestFloorShape")
+
+[node name="BalconySouthFloor" type="StaticBody3D" parent="Structure"]
+position = Vector3(5.2, -0.12, 14.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/BalconySouthFloor"]
+mesh = SubResource("BalconySouthFloorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/BalconySouthFloor"]
+shape = SubResource("BalconySouthFloorShape")
+
+[node name="LowerFloor" type="StaticBody3D" parent="Structure"]
+position = Vector3(5.32, -3.52, 9.925)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/LowerFloor"]
+mesh = SubResource("LowerFloorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/LowerFloor"]
+shape = SubResource("LowerFloorShape")
+
+[node name="Ceiling" type="StaticBody3D" parent="Structure"]
+position = Vector3(5.32, 3, 9.925)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/Ceiling"]
+mesh = SubResource("CeilingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/Ceiling"]
+shape = SubResource("CeilingShape")
+
+[node name="NorthGlassWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(5.2, -0.25, -0.12)
+
+[node name="Glass" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+cast_shadow = 0
+mesh = SubResource("NorthGlassMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/NorthGlassWall"]
+shape = SubResource("NorthGlassShape")
+
+[node name="Mullion1" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(-5.15, 0, 0)
+mesh = SubResource("NorthMullionVertMesh")
+
+[node name="Mullion2" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(-2.6, 0, 0)
+mesh = SubResource("NorthMullionVertMesh")
+
+[node name="Mullion3" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("NorthMullionVertMesh")
+
+[node name="Mullion4" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(2.6, 0, 0)
+mesh = SubResource("NorthMullionVertMesh")
+
+[node name="Mullion5" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(5.2, 0, 0)
+mesh = SubResource("NorthMullionVertMesh")
+
+[node name="TransomBottom" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(0, -3.1, 0)
+mesh = SubResource("NorthMullionHorizMesh")
+
+[node name="TransomLowMid" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(0, -1.45, 0)
+mesh = SubResource("NorthMullionHorizMesh")
+
+[node name="TransomSlab" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(0, 0.13, 0)
+mesh = SubResource("NorthMullionHorizMesh")
+
+[node name="TransomHighMid" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(0, 1.7, 0)
+mesh = SubResource("NorthMullionHorizMesh")
+
+[node name="TransomTop" type="MeshInstance3D" parent="Structure/NorthGlassWall"]
+position = Vector3(0, 3.1, 0)
+mesh = SubResource("NorthMullionHorizMesh")
+
+[node name="EastGlassWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(10.52, -0.25, 6.225)
+
+[node name="Glass" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+cast_shadow = 0
+mesh = SubResource("EastGlassMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EastGlassWall"]
+shape = SubResource("EastGlassShape")
+
+[node name="Mullion1" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, 0, -3.735)
+mesh = SubResource("EastMullionVertMesh")
+
+[node name="Mullion2" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, 0, -1.245)
+mesh = SubResource("EastMullionVertMesh")
+
+[node name="Mullion3" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, 0, 1.245)
+mesh = SubResource("EastMullionVertMesh")
+
+[node name="Mullion4" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, 0, 3.735)
+mesh = SubResource("EastMullionVertMesh")
+
+[node name="MullionEnd" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, 0, 6.175)
+mesh = SubResource("EastMullionVertMesh")
+
+[node name="TransomBottom" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, -3.1, 0)
+mesh = SubResource("EastMullionHorizMesh")
+
+[node name="TransomLowMid" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, -1.45, 0)
+mesh = SubResource("EastMullionHorizMesh")
+
+[node name="TransomSlab" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, 0.13, 0)
+mesh = SubResource("EastMullionHorizMesh")
+
+[node name="TransomHighMid" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, 1.7, 0)
+mesh = SubResource("EastMullionHorizMesh")
+
+[node name="TransomTop" type="MeshInstance3D" parent="Structure/EastGlassWall"]
+position = Vector3(0, 3.1, 0)
+mesh = SubResource("EastMullionHorizMesh")
+
+[node name="EastSolidWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(10.52, -0.25, 16.27)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EastSolidWall"]
+mesh = SubResource("EastSolidWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EastSolidWall"]
+shape = SubResource("EastSolidWallShape")
+
+[node name="ElevatorShaftMass" type="StaticBody3D" parent="Structure"]
+position = Vector3(5.2, -0.25, 18.57)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/ElevatorShaftMass"]
+mesh = SubResource("ElevBankMassMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/ElevatorShaftMass"]
+shape = SubResource("ElevBankMassShape")
+
+[node name="Baseboards" type="Node3D" parent="Structure"]
+
+[node name="UpperWestNorth" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(0.012, 0.05, 1.73)
+mesh = SubResource("BaseboardWestNorthMesh")
+
+[node name="UpperWestSouth" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(0.012, 0.05, 11.245)
+mesh = SubResource("BaseboardWestSouthMesh")
+
+[node name="UpperEastSolid" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(10.388, 0.05, 14.7)
+mesh = SubResource("BaseboardEastSolidMesh")
+
+[node name="LowerEastSolid" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(10.388, -3.35, 14.7)
+mesh = SubResource("BaseboardEastSolidMesh")
+
+[node name="BalconyGlassRailings" type="Node3D" parent="."]
+
+[node name="RailingNorthVoid" type="StaticBody3D" parent="BalconyGlassRailings"]
+position = Vector3(4.78, 0, 0.95)
+
+[node name="Glass" type="MeshInstance3D" parent="BalconyGlassRailings/RailingNorthVoid"]
+position = Vector3(0, 0.52, 0)
+cast_shadow = 0
+mesh = SubResource("RailGlassNorthVoidMesh")
+
+[node name="TopRail" type="MeshInstance3D" parent="BalconyGlassRailings/RailingNorthVoid"]
+position = Vector3(0, 1.028, 0)
+mesh = SubResource("RailTopNorthVoidMesh")
+
+[node name="BaseChannel" type="MeshInstance3D" parent="BalconyGlassRailings/RailingNorthVoid"]
+position = Vector3(0, 0.028, 0)
+mesh = SubResource("RailBaseNorthVoidMesh")
+
+[node name="PostA" type="MeshInstance3D" parent="BalconyGlassRailings/RailingNorthVoid"]
+position = Vector3(0, 0.52, -0.92)
+mesh = SubResource("RailPostMesh")
+
+[node name="PostB" type="MeshInstance3D" parent="BalconyGlassRailings/RailingNorthVoid"]
+position = Vector3(0, 0.52, 0)
+mesh = SubResource("RailPostMesh")
+
+[node name="PostC" type="MeshInstance3D" parent="BalconyGlassRailings/RailingNorthVoid"]
+position = Vector3(0, 0.52, 0.92)
+mesh = SubResource("RailPostMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BalconyGlassRailings/RailingNorthVoid"]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("RailNorthVoidShape")
+
+[node name="RailingInnerWest" type="StaticBody3D" parent="BalconyGlassRailings"]
+position = Vector3(4.78, 0, 9.325)
+
+[node name="Glass" type="MeshInstance3D" parent="BalconyGlassRailings/RailingInnerWest"]
+position = Vector3(0, 0.52, 0)
+cast_shadow = 0
+mesh = SubResource("RailGlassInnerWestMesh")
+
+[node name="TopRail" type="MeshInstance3D" parent="BalconyGlassRailings/RailingInnerWest"]
+position = Vector3(0, 1.028, 0)
+mesh = SubResource("RailTopInnerWestMesh")
+
+[node name="BaseChannel" type="MeshInstance3D" parent="BalconyGlassRailings/RailingInnerWest"]
+position = Vector3(0, 0.028, 0)
+mesh = SubResource("RailBaseInnerWestMesh")
+
+[node name="Post1" type="MeshInstance3D" parent="BalconyGlassRailings/RailingInnerWest"]
+position = Vector3(0, 0.52, -3.1)
+mesh = SubResource("RailPostMesh")
+
+[node name="Post2" type="MeshInstance3D" parent="BalconyGlassRailings/RailingInnerWest"]
+position = Vector3(0, 0.52, -1.55)
+mesh = SubResource("RailPostMesh")
+
+[node name="Post3" type="MeshInstance3D" parent="BalconyGlassRailings/RailingInnerWest"]
+position = Vector3(0, 0.52, 0)
+mesh = SubResource("RailPostMesh")
+
+[node name="Post4" type="MeshInstance3D" parent="BalconyGlassRailings/RailingInnerWest"]
+position = Vector3(0, 0.52, 1.55)
+mesh = SubResource("RailPostMesh")
+
+[node name="Post5" type="MeshInstance3D" parent="BalconyGlassRailings/RailingInnerWest"]
+position = Vector3(0, 0.52, 3.1)
+mesh = SubResource("RailPostMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BalconyGlassRailings/RailingInnerWest"]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("RailInnerWestShape")
+
+[node name="RailingSouthVoid" type="StaticBody3D" parent="BalconyGlassRailings"]
+position = Vector3(7.6, 0, 12.47)
+
+[node name="Glass" type="MeshInstance3D" parent="BalconyGlassRailings/RailingSouthVoid"]
+position = Vector3(0, 0.52, 0)
+cast_shadow = 0
+mesh = SubResource("RailGlassSouthVoidMesh")
+
+[node name="TopRail" type="MeshInstance3D" parent="BalconyGlassRailings/RailingSouthVoid"]
+position = Vector3(0, 1.028, 0)
+mesh = SubResource("RailTopSouthVoidMesh")
+
+[node name="BaseChannel" type="MeshInstance3D" parent="BalconyGlassRailings/RailingSouthVoid"]
+position = Vector3(0, 0.028, 0)
+mesh = SubResource("RailBaseSouthVoidMesh")
+
+[node name="Post1" type="MeshInstance3D" parent="BalconyGlassRailings/RailingSouthVoid"]
+position = Vector3(-1.4, 0.52, 0)
+mesh = SubResource("RailPostMesh")
+
+[node name="Post2" type="MeshInstance3D" parent="BalconyGlassRailings/RailingSouthVoid"]
+position = Vector3(0, 0.52, 0)
+mesh = SubResource("RailPostMesh")
+
+[node name="Post3" type="MeshInstance3D" parent="BalconyGlassRailings/RailingSouthVoid"]
+position = Vector3(1.4, 0.52, 0)
+mesh = SubResource("RailPostMesh")
+
+[node name="Post4" type="MeshInstance3D" parent="BalconyGlassRailings/RailingSouthVoid"]
+position = Vector3(2.76, 0.52, 0)
+mesh = SubResource("RailPostMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BalconyGlassRailings/RailingSouthVoid"]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("RailSouthVoidShape")
+
+[node name="GrandStaircase" type="StaticBody3D" parent="."]
+
+[node name="Steps" type="MeshInstance3D" parent="GrandStaircase"]
+mesh = ExtResource("StairStepsMesh")
+surface_material_override/0 = SubResource("StairStoneMat")
+
+[node name="GlassRailings" type="MeshInstance3D" parent="GrandStaircase"]
+cast_shadow = 0
+mesh = ExtResource("StairGlassMesh")
+surface_material_override/0 = SubResource("BalustradeGlassMat")
+
+[node name="Handrails" type="MeshInstance3D" parent="GrandStaircase"]
+mesh = ExtResource("StairHandrailsMesh")
+surface_material_override/0 = SubResource("StainlessMat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GrandStaircase"]
+shape = SubResource("StairRampCollisionShape")
+
+[node name="Elevators" type="Node3D" parent="."]
+
+[node name="UpperElevatorLeft" type="Node3D" parent="Elevators"]
+position = Vector3(2.75, 0.0, 16.95)
+
+[node name="FrameTop" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(0, 2.26, 0.02)
+mesh = SubResource("ElevFrameTopMesh")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(-0.86, 1.16, 0.02)
+mesh = SubResource("ElevFrameSideMesh")
+
+[node name="FrameRight" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(0.86, 1.16, 0.02)
+mesh = SubResource("ElevFrameSideMesh")
+
+[node name="DoorLeft" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(-0.395, 1.1, 0.07)
+mesh = SubResource("ElevDoorLeafMesh")
+
+[node name="DoorRight" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(0.395, 1.1, 0.07)
+mesh = SubResource("ElevDoorLeafMesh")
+
+[node name="CenterSeam" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(0, 1.1, 0.055)
+mesh = SubResource("ElevSeamMesh")
+
+[node name="HeaderBox" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(0, 2.48, -0.02)
+mesh = SubResource("ElevIndicatorBoxMesh")
+
+[node name="UpLed" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(-0.14, 2.48, -0.042)
+mesh = SubResource("ElevLedGreenMesh")
+
+[node name="FloorLed" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(0, 2.48, -0.042)
+mesh = SubResource("ElevLedAmberMesh")
+
+[node name="DownLed" type="MeshInstance3D" parent="Elevators/UpperElevatorLeft"]
+position = Vector3(0.14, 2.48, -0.042)
+mesh = SubResource("ElevLedAmberMesh")
+
+
+[node name="UpperElevatorRight" type="Node3D" parent="Elevators"]
+position = Vector3(7.65, 0.0, 16.95)
+
+[node name="FrameTop" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(0, 2.26, 0.02)
+mesh = SubResource("ElevFrameTopMesh")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(-0.86, 1.16, 0.02)
+mesh = SubResource("ElevFrameSideMesh")
+
+[node name="FrameRight" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(0.86, 1.16, 0.02)
+mesh = SubResource("ElevFrameSideMesh")
+
+[node name="DoorLeft" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(-0.395, 1.1, 0.07)
+mesh = SubResource("ElevDoorLeafMesh")
+
+[node name="DoorRight" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(0.395, 1.1, 0.07)
+mesh = SubResource("ElevDoorLeafMesh")
+
+[node name="CenterSeam" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(0, 1.1, 0.055)
+mesh = SubResource("ElevSeamMesh")
+
+[node name="HeaderBox" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(0, 2.48, -0.02)
+mesh = SubResource("ElevIndicatorBoxMesh")
+
+[node name="UpLed" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(-0.14, 2.48, -0.042)
+mesh = SubResource("ElevLedGreenMesh")
+
+[node name="FloorLed" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(0, 2.48, -0.042)
+mesh = SubResource("ElevLedAmberMesh")
+
+[node name="DownLed" type="MeshInstance3D" parent="Elevators/UpperElevatorRight"]
+position = Vector3(0.14, 2.48, -0.042)
+mesh = SubResource("ElevLedAmberMesh")
+
+
+[node name="UpperElevatorCallPanel" type="Node3D" parent="Elevators"]
+position = Vector3(5.2, 1.15, 16.935)
+
+[node name="Plate" type="MeshInstance3D" parent="Elevators/UpperElevatorCallPanel"]
+mesh = SubResource("CallPlateMesh")
+
+[node name="BtnUp" type="MeshInstance3D" parent="Elevators/UpperElevatorCallPanel"]
+position = Vector3(0, 0.045, -0.014)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CallBtnMesh")
+
+[node name="BtnDown" type="MeshInstance3D" parent="Elevators/UpperElevatorCallPanel"]
+position = Vector3(0, -0.045, -0.014)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CallBtnMesh")
+
+
+[node name="LowerElevatorLeft" type="Node3D" parent="Elevators"]
+position = Vector3(2.75, -3.4, 16.95)
+
+[node name="FrameTop" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(0, 2.26, 0.02)
+mesh = SubResource("ElevFrameTopMesh")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(-0.86, 1.16, 0.02)
+mesh = SubResource("ElevFrameSideMesh")
+
+[node name="FrameRight" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(0.86, 1.16, 0.02)
+mesh = SubResource("ElevFrameSideMesh")
+
+[node name="DoorLeft" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(-0.395, 1.1, 0.07)
+mesh = SubResource("ElevDoorLeafMesh")
+
+[node name="DoorRight" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(0.395, 1.1, 0.07)
+mesh = SubResource("ElevDoorLeafMesh")
+
+[node name="CenterSeam" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(0, 1.1, 0.055)
+mesh = SubResource("ElevSeamMesh")
+
+[node name="HeaderBox" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(0, 2.48, -0.02)
+mesh = SubResource("ElevIndicatorBoxMesh")
+
+[node name="UpLed" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(-0.14, 2.48, -0.042)
+mesh = SubResource("ElevLedGreenMesh")
+
+[node name="FloorLed" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(0, 2.48, -0.042)
+mesh = SubResource("ElevLedAmberMesh")
+
+[node name="DownLed" type="MeshInstance3D" parent="Elevators/LowerElevatorLeft"]
+position = Vector3(0.14, 2.48, -0.042)
+mesh = SubResource("ElevLedAmberMesh")
+
+
+[node name="LowerElevatorRight" type="Node3D" parent="Elevators"]
+position = Vector3(7.65, -3.4, 16.95)
+
+[node name="FrameTop" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(0, 2.26, 0.02)
+mesh = SubResource("ElevFrameTopMesh")
+
+[node name="FrameLeft" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(-0.86, 1.16, 0.02)
+mesh = SubResource("ElevFrameSideMesh")
+
+[node name="FrameRight" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(0.86, 1.16, 0.02)
+mesh = SubResource("ElevFrameSideMesh")
+
+[node name="DoorLeft" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(-0.395, 1.1, 0.07)
+mesh = SubResource("ElevDoorLeafMesh")
+
+[node name="DoorRight" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(0.395, 1.1, 0.07)
+mesh = SubResource("ElevDoorLeafMesh")
+
+[node name="CenterSeam" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(0, 1.1, 0.055)
+mesh = SubResource("ElevSeamMesh")
+
+[node name="HeaderBox" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(0, 2.48, -0.02)
+mesh = SubResource("ElevIndicatorBoxMesh")
+
+[node name="UpLed" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(-0.14, 2.48, -0.042)
+mesh = SubResource("ElevLedGreenMesh")
+
+[node name="FloorLed" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(0, 2.48, -0.042)
+mesh = SubResource("ElevLedAmberMesh")
+
+[node name="DownLed" type="MeshInstance3D" parent="Elevators/LowerElevatorRight"]
+position = Vector3(0.14, 2.48, -0.042)
+mesh = SubResource("ElevLedAmberMesh")
+
+
+[node name="LowerElevatorCallPanel" type="Node3D" parent="Elevators"]
+position = Vector3(5.2, -2.25, 16.935)
+
+[node name="Plate" type="MeshInstance3D" parent="Elevators/LowerElevatorCallPanel"]
+mesh = SubResource("CallPlateMesh")
+
+[node name="BtnUp" type="MeshInstance3D" parent="Elevators/LowerElevatorCallPanel"]
+position = Vector3(0, 0.045, -0.014)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CallBtnMesh")
+
+[node name="BtnDown" type="MeshInstance3D" parent="Elevators/LowerElevatorCallPanel"]
+position = Vector3(0, -0.045, -0.014)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("CallBtnMesh")
+
+
+[node name="AtriumTrashCan" type="StaticBody3D" parent="."]
+position = Vector3(9.92, 0, 13.05)
+
+[node name="Body" type="MeshInstance3D" parent="AtriumTrashCan"]
+position = Vector3(0, 0.31, 0)
+mesh = SubResource("TrashCanMesh")
+
+[node name="Rim" type="MeshInstance3D" parent="AtriumTrashCan"]
+position = Vector3(0, 0.62, 0)
+mesh = SubResource("TrashCanRimMesh")
+
+[node name="InteriorTop" type="MeshInstance3D" parent="AtriumTrashCan"]
+position = Vector3(0, 0.621, 0)
+mesh = SubResource("TrashCanInteriorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AtriumTrashCan"]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("TrashCanShape")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="AtriumFixtureNW" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(2.6, 2.87, 6.2)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="AtriumLampNW" type="OmniLight3D" parent="Lighting"]
+position = Vector3(2.6, 2.66, 6.2)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 10.5
+
+[node name="AtriumFixtureSW" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(2.6, 2.87, 14.5)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="AtriumLampSW" type="OmniLight3D" parent="Lighting"]
+position = Vector3(2.6, 2.66, 14.5)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.15
+omni_range = 10.5
+
+[node name="AtriumFixtureSE" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(7.6, 2.87, 14.5)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="AtriumLampSE" type="OmniLight3D" parent="Lighting"]
+position = Vector3(7.6, 2.66, 14.5)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.15
+omni_range = 10.5
+
+[node name="AtriumFixtureStair" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(7.6, 2.87, 6.2)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="AtriumLampStair" type="OmniLight3D" parent="Lighting"]
+position = Vector3(7.6, 2.66, 6.2)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.25
+shadow_enabled = true
+omni_range = 12.0
+
+[node name="LowerFixtureW" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(2.6, -0.28, 14.5)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="LowerLampW" type="OmniLight3D" parent="Lighting"]
+position = Vector3(2.6, -0.5, 14.5)
+light_color = Color(1, 0.94, 0.85, 1)
+light_energy = 1.1
+omni_range = 10.0
+
+[node name="LowerFixtureE" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(7.6, -0.28, 14.5)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="LowerLampE" type="OmniLight3D" parent="Lighting"]
+position = Vector3(7.6, -0.5, 14.5)
+light_color = Color(1, 0.94, 0.85, 1)
+light_energy = 1.1
+omni_range = 10.0
+
+[node name="LightSwitch" type="Node3D" parent="."]
+position = Vector3(0, 1.15, 5.82)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("SwitchScript")
+target_light_path = NodePath("../Lighting/AtriumLampNW")
+additional_light_paths = Array[NodePath]([NodePath("../Lighting/AtriumLampSW"), NodePath("../Lighting/AtriumLampSE"), NodePath("../Lighting/AtriumLampStair")])
+fixture_mesh_path = NodePath("../Lighting/AtriumFixtureNW")
+additional_fixture_paths = Array[NodePath]([NodePath("../Lighting/AtriumFixtureSW"), NodePath("../Lighting/AtriumFixtureSE"), NodePath("../Lighting/AtriumFixtureStair")])
+
+[node name="Plate" type="MeshInstance3D" parent="LightSwitch"]
+position = Vector3(0, 0, 0.006)
+mesh = SubResource("SwitchPlateMesh")
+
+[node name="Rocker" type="MeshInstance3D" parent="LightSwitch"]
+position = Vector3(0, 0, 0.015)
+mesh = SubResource("SwitchRockerMesh")
+
+[node name="InteractionBody" type="StaticBody3D" parent="LightSwitch"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightSwitch/InteractionBody"]
+position = Vector3(0, 0, 0.04)
+shape = SubResource("SwitchInteractShape")

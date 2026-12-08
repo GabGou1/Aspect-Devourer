@@ -34,12 +34,28 @@ res://
 │   ├── monster/
 │   │   └── monster_devourer.tscn
 │   ├── levels/
+│   │   ├── ground_floor/
+│   │   │   ├── hospital_parking_intact.tscn # portão duplo acionado na guarita, estacionamento gradeado e acesso reto ao depósito no extremo sul da lateral leste
+│   │   │   ├── ground_floor_corridors_intact.tscn # piso dos corredores/recepção, entrada principal, pilastra e balcão circular do 1º andar
+│   │   │   ├── consult_room_a_intact.tscn         # consultório médico A (corredor sul, oeste)
+│   │   │   ├── consult_room_b_intact.tscn         # consultório médico B (corredor sul, leste)
+│   │   │   ├── consult_room_c_intact.tscn         # consultório médico C (corredor norte, leste)
+│   │   │   ├── consult_room_d_intact.tscn         # consultório médico D (corredor norte, oeste)
+│   │   │   ├── archive_room_intact.tscn           # sala de arquivos (canto noroeste do 1º andar / Safe Room do Ato 2)
+│   │   │   ├── staff_room_intact.tscn             # sala dos funcionários abaixo dos consultórios A e B
+│   │   │   ├── rest_ward_west_intact.tscn         # sala de repouso oeste no centro dos corredores
+│   │   │   ├── rest_ward_east_intact.tscn         # sala de repouso leste no centro dos corredores
+│   │   │   ├── restroom_west_intact.tscn          # banheiro oeste (masculino) no canto SO do térreo (sem rodapé interno)
+│   │   │   └── restroom_east_intact.tscn          # banheiro leste (feminino) no canto SO do térreo (sem rodapé interno)
 │   │   └── wing_north/
 │   │       ├── father_room_intact.tscn
 │   │       ├── patient_room_a_intact.tscn
 │   │       ├── patient_room_b_intact.tscn
 │   │       ├── patient_room_c_intact.tscn
 │   │       ├── padded_room_intact.tscn         # quarto acolchoado ao sul do depósito
+│   │       ├── storage_room_intact.tscn        # depósito ao norte do quarto acolchoado, com cinco modelos GLB de utensílios em assets/models
+│   │       ├── kitchen_intact.tscn             # cozinha e área de serviço ao leste do corredor direito
+│   │       ├── stairwell_balcony_intact.tscn   # varanda interna com escada curva, parapeitos de vidro, fachadas envidraçadas e elevadores
 │   │       ├── patient_bathrooms_intact.tscn # banheiros A+C e B+Pai com grade fixa única na divisória
 │   │       ├── bathroom_sink.tscn           # pia e espelho instanciados em ambos os banheiros
 │   │       ├── safe_room_intact.tscn
@@ -55,6 +71,7 @@ res://
 │   │   ├── hospital_door_right_hinged.tscn  # variante para dobradiça à direita
 │   │   ├── padded_room_door.tscn           # porta hospitalar com visor transparente
 │   │   ├── hospital_double_door.tscn
+│   │   ├── kitchen_service_door.tscn   # variante branca com duas vigias de vidro
 │   │   ├── fallen_door_intro.tscn      # cutscene única (Fase 5)
 │   │   ├── document_pickup.tscn
 │   │   ├── investigation_table.tscn
@@ -126,7 +143,17 @@ res://
     ├── models/
     │   ├── hanging_lab_coat.glb       # jaleco estático compartilhado pelas araras da Safe Room
     │   ├── hospital_washbasin.obj
-    │   └── washbasin_spout.obj
+    │   ├── washbasin_spout.obj
+    │   ├── grand_stair_steps.obj      # degraus curvos da escada grande da varanda interna
+    │   ├── grand_stair_glass.obj      # painéis curvos do parapeito de vidro da escada
+    │   ├── grand_stair_handrails.obj  # corrimãos e montantes inox da escada curva
+    │   ├── estate_gate_leaf.obj         # folha arqueada do portão da guarita
+    │   ├── parking_fence_panel.obj      # painel modular da grade do estacionamento
+    │   ├── reception_corridor_floor.obj # superfície contínua do piso da recepção e dos corredores do térreo
+    │   ├── reception_desk_body.obj    # corpo curvo em madeira do balcão circular da recepção
+    │   ├── reception_desk_plinth.obj  # rodapé e frisos metálicos do balcão da recepção
+    │   ├── reception_desk_top.obj     # tampo elevado curvo do balcão da recepção
+    │   └── reception_desk_inner.obj   # bancada interna inferior do balcão da recepção
     ├── audio/
     │   ├── sfx/
     │   └── ambience/

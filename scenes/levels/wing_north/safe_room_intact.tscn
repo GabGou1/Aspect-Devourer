@@ -7,11 +7,11 @@
 [ext_resource type="PackedScene" path="res://assets/models/hanging_lab_coat.glb" id="LabCoat"]
 
 [sub_resource type="StandardMaterial3D" id="FloorMat"]
-albedo_color = Color(0.56, 0.56, 0.54, 1)
-roughness = 0.84
+albedo_color = Color(0.54, 0.54, 0.52, 1)
+roughness = 0.85
 
 [sub_resource type="StandardMaterial3D" id="WallMat"]
-albedo_color = Color(0.79, 0.8, 0.78, 1)
+albedo_color = Color(0.78, 0.79, 0.77, 1)
 roughness = 0.9
 
 [sub_resource type="StandardMaterial3D" id="CeilingMat"]
@@ -114,10 +114,10 @@ emission_energy_multiplier = 1.35
 
 [sub_resource type="BoxMesh" id="FloorMesh"]
 material = SubResource("FloorMat")
-size = Vector3(10.72, 0.2, 3.62)
+size = Vector3(10.7, 0.2, 3.6)
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
-size = Vector3(10.72, 0.2, 3.62)
+size = Vector3(10.7, 0.2, 3.6)
 
 [sub_resource type="BoxMesh" id="CeilingMesh"]
 material = SubResource("CeilingMat")
@@ -445,7 +445,7 @@ size = Vector3(10.1, 2.8, 3.0)
 [node name="Structure" type="Node3D" parent="."]
 
 [node name="Floor" type="StaticBody3D" parent="Structure"]
-position = Vector3(5.12, -0.1, 1.57)
+position = Vector3(5.13, -0.1, 1.58)
 
 [node name="Mesh" type="MeshInstance3D" parent="Structure/Floor"]
 mesh = SubResource("FloorMesh")

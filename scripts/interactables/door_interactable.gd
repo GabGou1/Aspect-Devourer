@@ -22,14 +22,15 @@ signal locked_interaction_attempted(actor: Node3D)
 @export var manual_locked_message: String = "Porta trancada (Segure [F] para destrancar)"
 @export var locked_feedback_duration: float = 1.6
 @export var open_angle_degrees: float = 90.0
+@export var hinge_path: NodePath = ^"Hinge"
 @export var secondary_hinge_path: NodePath = NodePath("")
 @export var secondary_open_angle_degrees: float = -90.0
 @export var swing_duration: float = 0.25
 @export_flags_3d_physics var doorway_check_mask: int = 2
 @export var bolt_node_path: NodePath = NodePath("")
 
-@onready var _hinge: AnimatableBody3D = $Hinge
-@onready var _collider: CollisionShape3D = $Hinge/CollisionShape3D
+@onready var _hinge: AnimatableBody3D = get_node(hinge_path) as AnimatableBody3D
+@onready var _collider: CollisionShape3D = _hinge.get_node("CollisionShape3D") as CollisionShape3D
 
 var state: DoorState = DoorState.CLOSED
 var _manually_locked: bool = false

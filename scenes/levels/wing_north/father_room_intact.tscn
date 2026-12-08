@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/interactables/light_switch_interactable.gd" id="SwitchScript"]
 
 [sub_resource type="StandardMaterial3D" id="FloorMat"]
-albedo_color = Color(0.62, 0.61, 0.58, 1)
+albedo_color = Color(0.54, 0.54, 0.52, 1)
 roughness = 0.85
 
 [sub_resource type="StandardMaterial3D" id="WallMat"]
@@ -156,10 +156,10 @@ emission_energy_multiplier = 1.4
 
 [sub_resource type="BoxMesh" id="FloorMesh"]
 material = SubResource("FloorMat")
-size = Vector3(5.36, 0.2, 5.77)
+size = Vector3(5.36, 0.2, 5.75)
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
-size = Vector3(5.36, 0.2, 5.77)
+size = Vector3(5.36, 0.2, 5.75)
 
 [sub_resource type="BoxMesh" id="CeilingMesh"]
 material = SubResource("CeilingMat")
@@ -558,7 +558,7 @@ size = Vector3(0.75, 0.06, 0.35)
 [node name="Structure" type="Node3D" parent="."]
 
 [node name="Floor" type="StaticBody3D" parent="Structure"]
-position = Vector3(2.5, -0.1, 2.705)
+position = Vector3(2.5, -0.1, 2.695)
 
 [node name="Mesh" type="MeshInstance3D" parent="Structure/Floor"]
 mesh = SubResource("FloorMesh")

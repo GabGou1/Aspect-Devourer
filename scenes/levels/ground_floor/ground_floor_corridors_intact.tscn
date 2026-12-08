@@ -1,0 +1,1248 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_double_door.tscn" id="HospitalDoubleDoorScene"]
+[ext_resource type="ArrayMesh" path="res://assets/models/reception_desk_body.obj" id="DeskBodyMesh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/reception_desk_plinth.obj" id="DeskPlinthMesh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/reception_desk_top.obj" id="DeskTopMesh"]
+[ext_resource type="ArrayMesh" path="res://assets/models/reception_desk_inner.obj" id="DeskInnerMesh"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/reception_corridor_floor.obj" id="ContinuousFloor"]
+[ext_resource type="Script" path="res://scripts/interactables/light_switch_interactable.gd" id="SwitchScript"]
+
+[sub_resource type="StandardMaterial3D" id="ReceptionFloorMat"]
+albedo_color = Color(0.51, 0.52, 0.5, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="CeilingFinishMat"]
+albedo_color = Color(0.86, 0.86, 0.84, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.78, 0.79, 0.77, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="BaseboardMat"]
+albedo_color = Color(0.5, 0.49, 0.46, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="PillarMat"]
+albedo_color = Color(0.76, 0.76, 0.73, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="PillarTrimMat"]
+albedo_color = Color(0.42, 0.42, 0.4, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="BenchWoodMat"]
+albedo_color = Color(0.5, 0.36, 0.24, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="BenchMetalMat"]
+albedo_color = Color(0.28, 0.3, 0.32, 1)
+metallic = 0.55
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="WaitingCushionMat"]
+albedo_color = Color(0.24, 0.33, 0.36, 1)
+roughness = 0.76
+
+[sub_resource type="StandardMaterial3D" id="WaitingChromeMat"]
+albedo_color = Color(0.72, 0.75, 0.77, 1)
+metallic = 0.72
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="EntranceMatMat"]
+albedo_color = Color(0.22, 0.23, 0.24, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="DeskWoodMat"]
+albedo_color = Color(0.46, 0.34, 0.23, 1)
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="DeskPlinthMat"]
+albedo_color = Color(0.26, 0.27, 0.28, 1)
+metallic = 0.35
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="DeskTopMat"]
+albedo_color = Color(0.84, 0.82, 0.78, 1)
+roughness = 0.52
+
+[sub_resource type="StandardMaterial3D" id="DeskInnerMat"]
+albedo_color = Color(0.56, 0.43, 0.31, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="OfficeChairMat"]
+albedo_color = Color(0.24, 0.27, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="MonitorBodyMat"]
+albedo_color = Color(0.72, 0.71, 0.66, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="MonitorScreenMat"]
+albedo_color = Color(0.14, 0.2, 0.22, 1)
+emission_enabled = true
+emission = Color(0.18, 0.3, 0.34, 1)
+emission_energy_multiplier = 0.45
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="PhoneMat"]
+albedo_color = Color(0.2, 0.21, 0.23, 1)
+roughness = 0.52
+
+[sub_resource type="StandardMaterial3D" id="BlankPaperMat"]
+albedo_color = Color(0.94, 0.93, 0.89, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="TrashCanMat"]
+albedo_color = Color(0.31, 0.34, 0.36, 1)
+metallic = 0.25
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="TrashCanInteriorMat"]
+albedo_color = Color(0.08, 0.09, 0.1, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="LampFixtureMat"]
+albedo_color = Color(0.96, 0.95, 0.9, 1)
+emission_enabled = true
+emission = Color(1, 0.95, 0.86, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="PlaneMesh" id="MainSoffitMesh"]
+material = SubResource("CeilingFinishMat")
+size = Vector2(25.84, 19.85)
+flip_faces = true
+
+[sub_resource type="PlaneMesh" id="BalconyWestSoffitMesh"]
+material = SubResource("CeilingFinishMat")
+size = Vector2(4.8, 12.45)
+flip_faces = true
+
+[sub_resource type="PlaneMesh" id="BalconySouthSoffitMesh"]
+material = SubResource("CeilingFinishMat")
+size = Vector2(10.4, 4.6)
+flip_faces = true
+
+[sub_resource type="BoxShape3D" id="ReceptionFloorShape"]
+size = Vector3(9.94, 0.24, 19.85)
+
+[sub_resource type="BoxShape3D" id="NorthCorridorFloorShape"]
+size = Vector3(15.9, 0.24, 2.5)
+
+[sub_resource type="BoxShape3D" id="SouthCorridorFloorShape"]
+size = Vector3(15.9, 0.24, 2.65)
+
+[sub_resource type="BoxShape3D" id="WestCorridorFloorShape"]
+size = Vector3(2.1, 0.24, 3.75)
+
+[sub_resource type="BoxMesh" id="NorthEntranceWallWestMesh"]
+material = SubResource("WallMat")
+size = Vector3(6.96, 3.2, 0.24)
+
+[sub_resource type="BoxShape3D" id="NorthEntranceWallWestShape"]
+size = Vector3(6.96, 3.2, 0.24)
+
+[sub_resource type="BoxMesh" id="NorthEntranceWallEastMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.9, 3.2, 0.24)
+
+[sub_resource type="BoxShape3D" id="NorthEntranceWallEastShape"]
+size = Vector3(0.9, 3.2, 0.24)
+
+[sub_resource type="BoxMesh" id="DoorHeaderMesh"]
+material = SubResource("WallMat")
+size = Vector3(2.08, 1.05, 0.24)
+
+[sub_resource type="BoxShape3D" id="DoorHeaderShape"]
+size = Vector3(2.08, 1.05, 0.24)
+
+[sub_resource type="BoxMesh" id="SouthRearWallWestMesh"]
+material = SubResource("WallMat")
+size = Vector3(5.41, 3.2, 0.24)
+
+[sub_resource type="BoxShape3D" id="SouthRearWallWestShape"]
+size = Vector3(5.41, 3.2, 0.24)
+
+[sub_resource type="BoxMesh" id="SouthRearWallEastMesh"]
+material = SubResource("WallMat")
+size = Vector3(2.45, 3.2, 0.24)
+
+[sub_resource type="BoxShape3D" id="SouthRearWallEastShape"]
+size = Vector3(2.45, 3.2, 0.24)
+
+[sub_resource type="BoxMesh" id="WestCorridorOuterWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 3.2, 8.9)
+
+[sub_resource type="BoxShape3D" id="WestCorridorOuterWallShape"]
+size = Vector3(0.24, 3.2, 8.9)
+
+[sub_resource type="BoxMesh" id="ExteriorSlabBandNS_Mesh"]
+material = SubResource("WallMat")
+size = Vector3(26.08, 0.2, 0.02)
+
+[sub_resource type="BoxMesh" id="ExteriorSlabBandW_Mesh"]
+material = SubResource("WallMat")
+size = Vector3(0.02, 0.2, 20.29)
+
+[sub_resource type="BoxMesh" id="BaseboardWestCorridorMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 8.9)
+
+[sub_resource type="BoxMesh" id="BaseboardNorthWestMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(6.96, 0.1, 0.024)
+
+[sub_resource type="BoxMesh" id="BaseboardNorthEastMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.9, 0.1, 0.024)
+
+[sub_resource type="BoxMesh" id="BaseboardSouthWestMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(5.41, 0.1, 0.024)
+
+[sub_resource type="BoxMesh" id="BaseboardSouthEastMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(2.45, 0.1, 0.024)
+
+[sub_resource type="BoxMesh" id="EntranceMatMesh"]
+material = SubResource("EntranceMatMat")
+size = Vector3(2.1, 0.016, 0.9)
+
+[sub_resource type="CylinderMesh" id="PillarShaftMesh"]
+material = SubResource("PillarMat")
+top_radius = 2.0
+bottom_radius = 2.0
+height = 3.2
+radial_segments = 40
+
+[sub_resource type="CylinderMesh" id="PillarTrimRingMesh"]
+material = SubResource("PillarTrimMat")
+top_radius = 2.05
+bottom_radius = 2.05
+height = 0.14
+radial_segments = 40
+
+[sub_resource type="CylinderShape3D" id="PillarShape"]
+height = 3.2
+radius = 2.04
+
+[sub_resource type="BoxMesh" id="BenchSeatMesh"]
+material = SubResource("BenchWoodMat")
+size = Vector3(1.18, 0.06, 0.4)
+
+[sub_resource type="BoxMesh" id="BenchLegMesh"]
+material = SubResource("BenchMetalMat")
+size = Vector3(0.06, 0.42, 0.32)
+
+[sub_resource type="BoxShape3D" id="BenchShape"]
+size = Vector3(1.2, 0.46, 0.42)
+
+[sub_resource type="BoxMesh" id="WaitingLegMesh"]
+material = SubResource("BenchMetalMat")
+size = Vector3(0.06, 0.37, 0.44)
+
+[sub_resource type="BoxMesh" id="WaitingArmMesh"]
+material = SubResource("WaitingChromeMat")
+size = Vector3(0.04, 0.16, 0.44)
+
+[sub_resource type="BoxMesh" id="WaitingNorthBeamMesh"]
+material = SubResource("BenchMetalMat")
+size = Vector3(3.6, 0.055, 0.1)
+
+[sub_resource type="BoxMesh" id="WaitingNorthWoodSeatMesh"]
+material = SubResource("BenchWoodMat")
+size = Vector3(3.68, 0.045, 0.48)
+
+[sub_resource type="BoxMesh" id="WaitingNorthCushionSeatMesh"]
+material = SubResource("WaitingCushionMat")
+size = Vector3(3.58, 0.055, 0.44)
+
+[sub_resource type="BoxMesh" id="WaitingNorthWoodBackMesh"]
+material = SubResource("BenchWoodMat")
+size = Vector3(3.68, 0.38, 0.045)
+
+[sub_resource type="BoxMesh" id="WaitingNorthCushionBackMesh"]
+material = SubResource("WaitingCushionMat")
+size = Vector3(3.58, 0.34, 0.05)
+
+[sub_resource type="BoxShape3D" id="WaitingNorthShape"]
+size = Vector3(3.72, 0.88, 0.6)
+
+[sub_resource type="BoxMesh" id="WaitingStairBeamMesh"]
+material = SubResource("BenchMetalMat")
+size = Vector3(5.05, 0.055, 0.1)
+
+[sub_resource type="BoxMesh" id="WaitingStairWoodSeatMesh"]
+material = SubResource("BenchWoodMat")
+size = Vector3(5.16, 0.045, 0.48)
+
+[sub_resource type="BoxMesh" id="WaitingStairCushionSeatMesh"]
+material = SubResource("WaitingCushionMat")
+size = Vector3(5.06, 0.055, 0.44)
+
+[sub_resource type="BoxMesh" id="WaitingStairWoodBackMesh"]
+material = SubResource("BenchWoodMat")
+size = Vector3(5.16, 0.38, 0.045)
+
+[sub_resource type="BoxMesh" id="WaitingStairCushionBackMesh"]
+material = SubResource("WaitingCushionMat")
+size = Vector3(5.06, 0.34, 0.05)
+
+[sub_resource type="BoxShape3D" id="WaitingStairShape"]
+size = Vector3(5.2, 0.88, 0.6)
+
+[sub_resource type="BoxMesh" id="SideTableTopMesh"]
+material = SubResource("BenchWoodMat")
+size = Vector3(0.56, 0.04, 0.48)
+
+[sub_resource type="BoxMesh" id="SideTableLegMesh"]
+material = SubResource("BenchMetalMat")
+size = Vector3(0.04, 0.42, 0.04)
+
+[sub_resource type="BoxShape3D" id="SideTableShape"]
+size = Vector3(0.58, 0.46, 0.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ReceptionDeskCollisionShape"]
+data = PackedVector3Array(2.8287, 0.0000, 1.6996, 2.4905, 0.0000, 2.1650, 2.4905, 1.1200, 2.1650, 2.8287, 0.0000, 1.6996, 2.4905, 1.1200, 2.1650, 2.8287, 1.1200, 1.6996, 2.0572, 0.0000, 1.2361, 1.8113, 1.1200, 1.5745, 1.8113, 0.0000, 1.5745, 2.0572, 0.0000, 1.2361, 2.0572, 1.1200, 1.2361, 1.8113, 1.1200, 1.5745, 2.0572, 1.1200, 1.2361, 2.8287, 1.1200, 1.6996, 2.4905, 1.1200, 2.1650, 2.0572, 1.1200, 1.2361, 2.4905, 1.1200, 2.1650, 1.8113, 1.1200, 1.5745, 2.4905, 0.0000, 2.1650, 2.0768, 0.0000, 2.5646, 2.0768, 1.1200, 2.5646, 2.4905, 0.0000, 2.1650, 2.0768, 1.1200, 2.5646, 2.4905, 1.1200, 2.1650, 1.8113, 0.0000, 1.5745, 1.5104, 1.1200, 1.8652, 1.5104, 0.0000, 1.8652, 1.8113, 0.0000, 1.5745, 1.8113, 1.1200, 1.5745, 1.5104, 1.1200, 1.8652, 1.8113, 1.1200, 1.5745, 2.4905, 1.1200, 2.1650, 2.0768, 1.1200, 2.5646, 1.8113, 1.1200, 1.5745, 2.0768, 1.1200, 2.5646, 1.5104, 1.1200, 1.8652, 2.0768, 0.0000, 2.5646, 1.5999, 0.0000, 2.8862, 1.5999, 1.1200, 2.8862, 2.0768, 0.0000, 2.5646, 1.5999, 1.1200, 2.8862, 2.0768, 1.1200, 2.5646, 1.5104, 0.0000, 1.8652, 1.1635, 1.1200, 2.0991, 1.1635, 0.0000, 2.0991, 1.5104, 0.0000, 1.8652, 1.5104, 1.1200, 1.8652, 1.1635, 1.1200, 2.0991, 1.5104, 1.1200, 1.8652, 2.0768, 1.1200, 2.5646, 1.5999, 1.1200, 2.8862, 1.5104, 1.1200, 1.8652, 1.5999, 1.1200, 2.8862, 1.1635, 1.1200, 2.0991, 1.5999, 0.0000, 2.8862, 1.0744, 0.0000, 3.1202, 1.0744, 1.1200, 3.1202, 1.5999, 0.0000, 2.8862, 1.0744, 1.1200, 3.1202, 1.5999, 1.1200, 2.8862, 1.1635, 0.0000, 2.0991, 0.7814, 1.1200, 2.2692, 0.7814, 0.0000, 2.2692, 1.1635, 0.0000, 2.0991, 1.1635, 1.1200, 2.0991, 0.7814, 1.1200, 2.2692, 1.1635, 1.1200, 2.0991, 1.5999, 1.1200, 2.8862, 1.0744, 1.1200, 3.1202, 1.1635, 1.1200, 2.0991, 1.0744, 1.1200, 3.1202, 0.7814, 1.1200, 2.2692, 1.0744, 0.0000, 3.1202, 0.5162, 0.0000, 3.2594, 0.5162, 1.1200, 3.2594, 1.0744, 0.0000, 3.1202, 0.5162, 1.1200, 3.2594, 1.0744, 1.1200, 3.1202, 0.7814, 0.0000, 2.2692, 0.3754, 1.1200, 2.3705, 0.3754, 0.0000, 2.3705, 0.7814, 0.0000, 2.2692, 0.7814, 1.1200, 2.2692, 0.3754, 1.1200, 2.3705, 0.7814, 1.1200, 2.2692, 1.0744, 1.1200, 3.1202, 0.5162, 1.1200, 3.2594, 0.7814, 1.1200, 2.2692, 0.5162, 1.1200, 3.2594, 0.3754, 1.1200, 2.3705, 0.5162, 0.0000, 3.2594, -0.0576, 0.0000, 3.2995, -0.0576, 1.1200, 3.2995, 0.5162, 0.0000, 3.2594, -0.0576, 1.1200, 3.2995, 0.5162, 1.1200, 3.2594, 0.3754, 0.0000, 2.3705, -0.0419, 1.1200, 2.3996, -0.0419, 0.0000, 2.3996, 0.3754, 0.0000, 2.3705, 0.3754, 1.1200, 2.3705, -0.0419, 1.1200, 2.3996, 0.3754, 1.1200, 2.3705, 0.5162, 1.1200, 3.2594, -0.0576, 1.1200, 3.2995, 0.3754, 1.1200, 2.3705, -0.0576, 1.1200, 3.2995, -0.0419, 1.1200, 2.3996, -0.0576, 0.0000, 3.2995, -0.6297, 0.0000, 3.2394, -0.6297, 1.1200, 3.2394, -0.0576, 0.0000, 3.2995, -0.6297, 1.1200, 3.2394, -0.0576, 1.1200, 3.2995, -0.0419, 0.0000, 2.3996, -0.4579, 1.1200, 2.3559, -0.4579, 0.0000, 2.3559, -0.0419, 0.0000, 2.3996, -0.0419, 1.1200, 2.3996, -0.4579, 1.1200, 2.3559, -0.0419, 1.1200, 2.3996, -0.0576, 1.1200, 3.2995, -0.6297, 1.1200, 3.2394, -0.0419, 1.1200, 2.3996, -0.6297, 1.1200, 3.2394, -0.4579, 1.1200, 2.3559, -0.6297, 0.0000, 3.2394, -1.1826, 0.0000, 3.0808, -1.1826, 1.1200, 3.0808, -0.6297, 0.0000, 3.2394, -1.1826, 1.1200, 3.0808, -0.6297, 1.1200, 3.2394, -0.4579, 0.0000, 2.3559, -0.8601, 1.1200, 2.2406, -0.8601, 0.0000, 2.2406, -0.4579, 0.0000, 2.3559, -0.4579, 1.1200, 2.3559, -0.8601, 1.1200, 2.2406, -0.4579, 1.1200, 2.3559, -0.6297, 1.1200, 3.2394, -1.1826, 1.1200, 3.0808, -0.4579, 1.1200, 2.3559, -1.1826, 1.1200, 3.0808, -0.8601, 1.1200, 2.2406, -1.1826, 0.0000, 3.0808, -1.6996, 0.0000, 2.8287, -1.6996, 1.1200, 2.8287, -1.1826, 0.0000, 3.0808, -1.6996, 1.1200, 2.8287, -1.1826, 1.1200, 3.0808, -0.8601, 0.0000, 2.2406, -1.2361, 1.1200, 2.0572, -1.2361, 0.0000, 2.0572, -0.8601, 0.0000, 2.2406, -0.8601, 1.1200, 2.2406, -1.2361, 1.1200, 2.0572, -0.8601, 1.1200, 2.2406, -1.1826, 1.1200, 3.0808, -1.6996, 1.1200, 2.8287, -0.8601, 1.1200, 2.2406, -1.6996, 1.1200, 2.8287, -1.2361, 1.1200, 2.0572, -1.6996, 0.0000, 2.8287, -2.1650, 0.0000, 2.4905, -2.1650, 1.1200, 2.4905, -1.6996, 0.0000, 2.8287, -2.1650, 1.1200, 2.4905, -1.6996, 1.1200, 2.8287, -1.2361, 0.0000, 2.0572, -1.5745, 1.1200, 1.8113, -1.5745, 0.0000, 1.8113, -1.2361, 0.0000, 2.0572, -1.2361, 1.1200, 2.0572, -1.5745, 1.1200, 1.8113, -1.2361, 1.1200, 2.0572, -1.6996, 1.1200, 2.8287, -2.1650, 1.1200, 2.4905, -1.2361, 1.1200, 2.0572, -2.1650, 1.1200, 2.4905, -1.5745, 1.1200, 1.8113, -2.1650, 0.0000, 2.4905, -2.5646, 0.0000, 2.0768, -2.5646, 1.1200, 2.0768, -2.1650, 0.0000, 2.4905, -2.5646, 1.1200, 2.0768, -2.1650, 1.1200, 2.4905, -1.5745, 0.0000, 1.8113, -1.8652, 1.1200, 1.5104, -1.8652, 0.0000, 1.5104, -1.5745, 0.0000, 1.8113, -1.5745, 1.1200, 1.8113, -1.8652, 1.1200, 1.5104, -1.5745, 1.1200, 1.8113, -2.1650, 1.1200, 2.4905, -2.5646, 1.1200, 2.0768, -1.5745, 1.1200, 1.8113, -2.5646, 1.1200, 2.0768, -1.8652, 1.1200, 1.5104, -2.5646, 0.0000, 2.0768, -2.8862, 0.0000, 1.5999, -2.8862, 1.1200, 1.5999, -2.5646, 0.0000, 2.0768, -2.8862, 1.1200, 1.5999, -2.5646, 1.1200, 2.0768, -1.8652, 0.0000, 1.5104, -2.0991, 1.1200, 1.1635, -2.0991, 0.0000, 1.1635, -1.8652, 0.0000, 1.5104, -1.8652, 1.1200, 1.5104, -2.0991, 1.1200, 1.1635, -1.8652, 1.1200, 1.5104, -2.5646, 1.1200, 2.0768, -2.8862, 1.1200, 1.5999, -1.8652, 1.1200, 1.5104, -2.8862, 1.1200, 1.5999, -2.0991, 1.1200, 1.1635, -2.8862, 0.0000, 1.5999, -3.1202, 0.0000, 1.0744, -3.1202, 1.1200, 1.0744, -2.8862, 0.0000, 1.5999, -3.1202, 1.1200, 1.0744, -2.8862, 1.1200, 1.5999, -2.0991, 0.0000, 1.1635, -2.2692, 1.1200, 0.7814, -2.2692, 0.0000, 0.7814, -2.0991, 0.0000, 1.1635, -2.0991, 1.1200, 1.1635, -2.2692, 1.1200, 0.7814, -2.0991, 1.1200, 1.1635, -2.8862, 1.1200, 1.5999, -3.1202, 1.1200, 1.0744, -2.0991, 1.1200, 1.1635, -3.1202, 1.1200, 1.0744, -2.2692, 1.1200, 0.7814, -3.1202, 0.0000, 1.0744, -3.2594, 0.0000, 0.5162, -3.2594, 1.1200, 0.5162, -3.1202, 0.0000, 1.0744, -3.2594, 1.1200, 0.5162, -3.1202, 1.1200, 1.0744, -2.2692, 0.0000, 0.7814, -2.3705, 1.1200, 0.3754, -2.3705, 0.0000, 0.3754, -2.2692, 0.0000, 0.7814, -2.2692, 1.1200, 0.7814, -2.3705, 1.1200, 0.3754, -2.2692, 1.1200, 0.7814, -3.1202, 1.1200, 1.0744, -3.2594, 1.1200, 0.5162, -2.2692, 1.1200, 0.7814, -3.2594, 1.1200, 0.5162, -2.3705, 1.1200, 0.3754, -3.2594, 0.0000, 0.5162, -3.2995, 0.0000, -0.0576, -3.2995, 1.1200, -0.0576, -3.2594, 0.0000, 0.5162, -3.2995, 1.1200, -0.0576, -3.2594, 1.1200, 0.5162, -2.3705, 0.0000, 0.3754, -2.3996, 1.1200, -0.0419, -2.3996, 0.0000, -0.0419, -2.3705, 0.0000, 0.3754, -2.3705, 1.1200, 0.3754, -2.3996, 1.1200, -0.0419, -2.3705, 1.1200, 0.3754, -3.2594, 1.1200, 0.5162, -3.2995, 1.1200, -0.0576, -2.3705, 1.1200, 0.3754, -3.2995, 1.1200, -0.0576, -2.3996, 1.1200, -0.0419, -3.2995, 0.0000, -0.0576, -3.2394, 0.0000, -0.6297, -3.2394, 1.1200, -0.6297, -3.2995, 0.0000, -0.0576, -3.2394, 1.1200, -0.6297, -3.2995, 1.1200, -0.0576, -2.3996, 0.0000, -0.0419, -2.3559, 1.1200, -0.4579, -2.3559, 0.0000, -0.4579, -2.3996, 0.0000, -0.0419, -2.3996, 1.1200, -0.0419, -2.3559, 1.1200, -0.4579, -2.3996, 1.1200, -0.0419, -3.2995, 1.1200, -0.0576, -3.2394, 1.1200, -0.6297, -2.3996, 1.1200, -0.0419, -3.2394, 1.1200, -0.6297, -2.3559, 1.1200, -0.4579, 2.0572, 0.0000, 1.2361, 2.8287, 0.0000, 1.6996, 2.8287, 1.1200, 1.6996, 2.0572, 0.0000, 1.2361, 2.8287, 1.1200, 1.6996, 2.0572, 1.1200, 1.2361, -2.3559, 0.0000, -0.4579, -3.2394, 1.1200, -0.6297, -3.2394, 0.0000, -0.6297, -2.3559, 0.0000, -0.4579, -2.3559, 1.1200, -0.4579, -3.2394, 1.1200, -0.6297, -2.8287, 0.0000, -1.6996, -2.4905, 0.0000, -2.1650, -2.4905, 1.1200, -2.1650, -2.8287, 0.0000, -1.6996, -2.4905, 1.1200, -2.1650, -2.8287, 1.1200, -1.6996, -2.0572, 0.0000, -1.2361, -1.8113, 1.1200, -1.5745, -1.8113, 0.0000, -1.5745, -2.0572, 0.0000, -1.2361, -2.0572, 1.1200, -1.2361, -1.8113, 1.1200, -1.5745, -2.0572, 1.1200, -1.2361, -2.8287, 1.1200, -1.6996, -2.4905, 1.1200, -2.1650, -2.0572, 1.1200, -1.2361, -2.4905, 1.1200, -2.1650, -1.8113, 1.1200, -1.5745, -2.4905, 0.0000, -2.1650, -2.0768, 0.0000, -2.5646, -2.0768, 1.1200, -2.5646, -2.4905, 0.0000, -2.1650, -2.0768, 1.1200, -2.5646, -2.4905, 1.1200, -2.1650, -1.8113, 0.0000, -1.5745, -1.5104, 1.1200, -1.8652, -1.5104, 0.0000, -1.8652, -1.8113, 0.0000, -1.5745, -1.8113, 1.1200, -1.5745, -1.5104, 1.1200, -1.8652, -1.8113, 1.1200, -1.5745, -2.4905, 1.1200, -2.1650, -2.0768, 1.1200, -2.5646, -1.8113, 1.1200, -1.5745, -2.0768, 1.1200, -2.5646, -1.5104, 1.1200, -1.8652, -2.0768, 0.0000, -2.5646, -1.5999, 0.0000, -2.8862, -1.5999, 1.1200, -2.8862, -2.0768, 0.0000, -2.5646, -1.5999, 1.1200, -2.8862, -2.0768, 1.1200, -2.5646, -1.5104, 0.0000, -1.8652, -1.1635, 1.1200, -2.0991, -1.1635, 0.0000, -2.0991, -1.5104, 0.0000, -1.8652, -1.5104, 1.1200, -1.8652, -1.1635, 1.1200, -2.0991, -1.5104, 1.1200, -1.8652, -2.0768, 1.1200, -2.5646, -1.5999, 1.1200, -2.8862, -1.5104, 1.1200, -1.8652, -1.5999, 1.1200, -2.8862, -1.1635, 1.1200, -2.0991, -1.5999, 0.0000, -2.8862, -1.0744, 0.0000, -3.1202, -1.0744, 1.1200, -3.1202, -1.5999, 0.0000, -2.8862, -1.0744, 1.1200, -3.1202, -1.5999, 1.1200, -2.8862, -1.1635, 0.0000, -2.0991, -0.7814, 1.1200, -2.2692, -0.7814, 0.0000, -2.2692, -1.1635, 0.0000, -2.0991, -1.1635, 1.1200, -2.0991, -0.7814, 1.1200, -2.2692, -1.1635, 1.1200, -2.0991, -1.5999, 1.1200, -2.8862, -1.0744, 1.1200, -3.1202, -1.1635, 1.1200, -2.0991, -1.0744, 1.1200, -3.1202, -0.7814, 1.1200, -2.2692, -1.0744, 0.0000, -3.1202, -0.5162, 0.0000, -3.2594, -0.5162, 1.1200, -3.2594, -1.0744, 0.0000, -3.1202, -0.5162, 1.1200, -3.2594, -1.0744, 1.1200, -3.1202, -0.7814, 0.0000, -2.2692, -0.3754, 1.1200, -2.3705, -0.3754, 0.0000, -2.3705, -0.7814, 0.0000, -2.2692, -0.7814, 1.1200, -2.2692, -0.3754, 1.1200, -2.3705, -0.7814, 1.1200, -2.2692, -1.0744, 1.1200, -3.1202, -0.5162, 1.1200, -3.2594, -0.7814, 1.1200, -2.2692, -0.5162, 1.1200, -3.2594, -0.3754, 1.1200, -2.3705, -0.5162, 0.0000, -3.2594, 0.0576, 0.0000, -3.2995, 0.0576, 1.1200, -3.2995, -0.5162, 0.0000, -3.2594, 0.0576, 1.1200, -3.2995, -0.5162, 1.1200, -3.2594, -0.3754, 0.0000, -2.3705, 0.0419, 1.1200, -2.3996, 0.0419, 0.0000, -2.3996, -0.3754, 0.0000, -2.3705, -0.3754, 1.1200, -2.3705, 0.0419, 1.1200, -2.3996, -0.3754, 1.1200, -2.3705, -0.5162, 1.1200, -3.2594, 0.0576, 1.1200, -3.2995, -0.3754, 1.1200, -2.3705, 0.0576, 1.1200, -3.2995, 0.0419, 1.1200, -2.3996, 0.0576, 0.0000, -3.2995, 0.6297, 0.0000, -3.2394, 0.6297, 1.1200, -3.2394, 0.0576, 0.0000, -3.2995, 0.6297, 1.1200, -3.2394, 0.0576, 1.1200, -3.2995, 0.0419, 0.0000, -2.3996, 0.4579, 1.1200, -2.3559, 0.4579, 0.0000, -2.3559, 0.0419, 0.0000, -2.3996, 0.0419, 1.1200, -2.3996, 0.4579, 1.1200, -2.3559, 0.0419, 1.1200, -2.3996, 0.0576, 1.1200, -3.2995, 0.6297, 1.1200, -3.2394, 0.0419, 1.1200, -2.3996, 0.6297, 1.1200, -3.2394, 0.4579, 1.1200, -2.3559, 0.6297, 0.0000, -3.2394, 1.1826, 0.0000, -3.0808, 1.1826, 1.1200, -3.0808, 0.6297, 0.0000, -3.2394, 1.1826, 1.1200, -3.0808, 0.6297, 1.1200, -3.2394, 0.4579, 0.0000, -2.3559, 0.8601, 1.1200, -2.2406, 0.8601, 0.0000, -2.2406, 0.4579, 0.0000, -2.3559, 0.4579, 1.1200, -2.3559, 0.8601, 1.1200, -2.2406, 0.4579, 1.1200, -2.3559, 0.6297, 1.1200, -3.2394, 1.1826, 1.1200, -3.0808, 0.4579, 1.1200, -2.3559, 1.1826, 1.1200, -3.0808, 0.8601, 1.1200, -2.2406, 1.1826, 0.0000, -3.0808, 1.6996, 0.0000, -2.8287, 1.6996, 1.1200, -2.8287, 1.1826, 0.0000, -3.0808, 1.6996, 1.1200, -2.8287, 1.1826, 1.1200, -3.0808, 0.8601, 0.0000, -2.2406, 1.2361, 1.1200, -2.0572, 1.2361, 0.0000, -2.0572, 0.8601, 0.0000, -2.2406, 0.8601, 1.1200, -2.2406, 1.2361, 1.1200, -2.0572, 0.8601, 1.1200, -2.2406, 1.1826, 1.1200, -3.0808, 1.6996, 1.1200, -2.8287, 0.8601, 1.1200, -2.2406, 1.6996, 1.1200, -2.8287, 1.2361, 1.1200, -2.0572, 1.6996, 0.0000, -2.8287, 2.1650, 0.0000, -2.4905, 2.1650, 1.1200, -2.4905, 1.6996, 0.0000, -2.8287, 2.1650, 1.1200, -2.4905, 1.6996, 1.1200, -2.8287, 1.2361, 0.0000, -2.0572, 1.5745, 1.1200, -1.8113, 1.5745, 0.0000, -1.8113, 1.2361, 0.0000, -2.0572, 1.2361, 1.1200, -2.0572, 1.5745, 1.1200, -1.8113, 1.2361, 1.1200, -2.0572, 1.6996, 1.1200, -2.8287, 2.1650, 1.1200, -2.4905, 1.2361, 1.1200, -2.0572, 2.1650, 1.1200, -2.4905, 1.5745, 1.1200, -1.8113, 2.1650, 0.0000, -2.4905, 2.5646, 0.0000, -2.0768, 2.5646, 1.1200, -2.0768, 2.1650, 0.0000, -2.4905, 2.5646, 1.1200, -2.0768, 2.1650, 1.1200, -2.4905, 1.5745, 0.0000, -1.8113, 1.8652, 1.1200, -1.5104, 1.8652, 0.0000, -1.5104, 1.5745, 0.0000, -1.8113, 1.5745, 1.1200, -1.8113, 1.8652, 1.1200, -1.5104, 1.5745, 1.1200, -1.8113, 2.1650, 1.1200, -2.4905, 2.5646, 1.1200, -2.0768, 1.5745, 1.1200, -1.8113, 2.5646, 1.1200, -2.0768, 1.8652, 1.1200, -1.5104, 2.5646, 0.0000, -2.0768, 2.8862, 0.0000, -1.5999, 2.8862, 1.1200, -1.5999, 2.5646, 0.0000, -2.0768, 2.8862, 1.1200, -1.5999, 2.5646, 1.1200, -2.0768, 1.8652, 0.0000, -1.5104, 2.0991, 1.1200, -1.1635, 2.0991, 0.0000, -1.1635, 1.8652, 0.0000, -1.5104, 1.8652, 1.1200, -1.5104, 2.0991, 1.1200, -1.1635, 1.8652, 1.1200, -1.5104, 2.5646, 1.1200, -2.0768, 2.8862, 1.1200, -1.5999, 1.8652, 1.1200, -1.5104, 2.8862, 1.1200, -1.5999, 2.0991, 1.1200, -1.1635, 2.8862, 0.0000, -1.5999, 3.1202, 0.0000, -1.0744, 3.1202, 1.1200, -1.0744, 2.8862, 0.0000, -1.5999, 3.1202, 1.1200, -1.0744, 2.8862, 1.1200, -1.5999, 2.0991, 0.0000, -1.1635, 2.2692, 1.1200, -0.7814, 2.2692, 0.0000, -0.7814, 2.0991, 0.0000, -1.1635, 2.0991, 1.1200, -1.1635, 2.2692, 1.1200, -0.7814, 2.0991, 1.1200, -1.1635, 2.8862, 1.1200, -1.5999, 3.1202, 1.1200, -1.0744, 2.0991, 1.1200, -1.1635, 3.1202, 1.1200, -1.0744, 2.2692, 1.1200, -0.7814, 3.1202, 0.0000, -1.0744, 3.2594, 0.0000, -0.5162, 3.2594, 1.1200, -0.5162, 3.1202, 0.0000, -1.0744, 3.2594, 1.1200, -0.5162, 3.1202, 1.1200, -1.0744, 2.2692, 0.0000, -0.7814, 2.3705, 1.1200, -0.3754, 2.3705, 0.0000, -0.3754, 2.2692, 0.0000, -0.7814, 2.2692, 1.1200, -0.7814, 2.3705, 1.1200, -0.3754, 2.2692, 1.1200, -0.7814, 3.1202, 1.1200, -1.0744, 3.2594, 1.1200, -0.5162, 2.2692, 1.1200, -0.7814, 3.2594, 1.1200, -0.5162, 2.3705, 1.1200, -0.3754, 3.2594, 0.0000, -0.5162, 3.2995, 0.0000, 0.0576, 3.2995, 1.1200, 0.0576, 3.2594, 0.0000, -0.5162, 3.2995, 1.1200, 0.0576, 3.2594, 1.1200, -0.5162, 2.3705, 0.0000, -0.3754, 2.3996, 1.1200, 0.0419, 2.3996, 0.0000, 0.0419, 2.3705, 0.0000, -0.3754, 2.3705, 1.1200, -0.3754, 2.3996, 1.1200, 0.0419, 2.3705, 1.1200, -0.3754, 3.2594, 1.1200, -0.5162, 3.2995, 1.1200, 0.0576, 2.3705, 1.1200, -0.3754, 3.2995, 1.1200, 0.0576, 2.3996, 1.1200, 0.0419, 3.2995, 0.0000, 0.0576, 3.2394, 0.0000, 0.6297, 3.2394, 1.1200, 0.6297, 3.2995, 0.0000, 0.0576, 3.2394, 1.1200, 0.6297, 3.2995, 1.1200, 0.0576, 2.3996, 0.0000, 0.0419, 2.3559, 1.1200, 0.4579, 2.3559, 0.0000, 0.4579, 2.3996, 0.0000, 0.0419, 2.3996, 1.1200, 0.0419, 2.3559, 1.1200, 0.4579, 2.3996, 1.1200, 0.0419, 3.2995, 1.1200, 0.0576, 3.2394, 1.1200, 0.6297, 2.3996, 1.1200, 0.0419, 3.2394, 1.1200, 0.6297, 2.3559, 1.1200, 0.4579, -2.0572, 0.0000, -1.2361, -2.8287, 0.0000, -1.6996, -2.8287, 1.1200, -1.6996, -2.0572, 0.0000, -1.2361, -2.8287, 1.1200, -1.6996, -2.0572, 1.1200, -1.2361, 2.3559, 0.0000, 0.4579, 3.2394, 1.1200, 0.6297, 3.2394, 0.0000, 0.6297, 2.3559, 0.0000, 0.4579, 2.3559, 1.1200, 0.4579, 3.2394, 1.1200, 0.6297)
+backface_collision = true
+
+[sub_resource type="CylinderMesh" id="OfficeChairStemMesh"]
+material = SubResource("BenchMetalMat")
+top_radius = 0.028
+bottom_radius = 0.032
+height = 0.36
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="OfficeChairBaseBarMesh"]
+material = SubResource("BenchMetalMat")
+size = Vector3(0.52, 0.04, 0.045)
+
+[sub_resource type="BoxMesh" id="OfficeChairSeatMesh"]
+material = SubResource("OfficeChairMat")
+size = Vector3(0.48, 0.07, 0.46)
+
+[sub_resource type="BoxMesh" id="OfficeChairBackStemMesh"]
+material = SubResource("BenchMetalMat")
+size = Vector3(0.06, 0.3, 0.03)
+
+[sub_resource type="BoxMesh" id="OfficeChairBackMesh"]
+material = SubResource("OfficeChairMat")
+size = Vector3(0.46, 0.36, 0.06)
+
+[sub_resource type="BoxShape3D" id="OfficeChairShape"]
+size = Vector3(0.54, 0.96, 0.54)
+
+[sub_resource type="BoxMesh" id="MonitorStandMesh"]
+material = SubResource("MonitorBodyMat")
+size = Vector3(0.07, 0.1, 0.06)
+
+[sub_resource type="BoxMesh" id="MonitorBaseMesh"]
+material = SubResource("MonitorBodyMat")
+size = Vector3(0.22, 0.02, 0.18)
+
+[sub_resource type="BoxMesh" id="MonitorBodyMesh"]
+material = SubResource("MonitorBodyMat")
+size = Vector3(0.46, 0.34, 0.06)
+
+[sub_resource type="BoxMesh" id="MonitorScreenMesh"]
+material = SubResource("MonitorScreenMat")
+size = Vector3(0.4, 0.28, 0.022)
+
+[sub_resource type="BoxMesh" id="KeyboardMesh"]
+material = SubResource("MonitorBodyMat")
+size = Vector3(0.42, 0.024, 0.14)
+
+[sub_resource type="BoxMesh" id="PhoneBaseMesh"]
+material = SubResource("PhoneMat")
+size = Vector3(0.18, 0.06, 0.2)
+
+[sub_resource type="BoxMesh" id="PhoneHandsetMesh"]
+material = SubResource("PhoneMat")
+size = Vector3(0.05, 0.036, 0.22)
+
+[sub_resource type="BoxMesh" id="FolderStackMesh"]
+material = SubResource("BlankPaperMat")
+size = Vector3(0.24, 0.022, 0.31)
+
+[sub_resource type="CylinderMesh" id="TrashCanMesh"]
+material = SubResource("TrashCanMat")
+top_radius = 0.21
+bottom_radius = 0.18
+height = 0.62
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="TrashCanRimMesh"]
+material = SubResource("TrashCanMat")
+inner_radius = 0.195
+outer_radius = 0.225
+
+[sub_resource type="CylinderMesh" id="TrashCanInteriorMesh"]
+material = SubResource("TrashCanInteriorMat")
+top_radius = 0.195
+bottom_radius = 0.195
+height = 0.006
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="TrashCanShape"]
+height = 0.62
+radius = 0.22
+
+[sub_resource type="BoxMesh" id="LampFixtureMesh"]
+material = SubResource("LampFixtureMat")
+size = Vector3(0.95, 0.06, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="SwitchPlateMat"]
+albedo_color = Color(0.86, 0.85, 0.81, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="SwitchRockerMat"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="SwitchPlateMesh"]
+material = SubResource("SwitchPlateMat")
+size = Vector3(0.085, 0.13, 0.012)
+
+[sub_resource type="BoxMesh" id="SwitchRockerMesh"]
+material = SubResource("SwitchRockerMat")
+size = Vector3(0.028, 0.046, 0.018)
+
+[sub_resource type="BoxShape3D" id="SwitchInteractShape"]
+size = Vector3(0.2, 0.24, 0.08)
+
+[sub_resource type="BoxMesh" id="ThresholdMesh"]
+material = SubResource("ReceptionFloorMat")
+size = Vector3(3.15, 0.12, 0.24)
+
+[sub_resource type="BoxShape3D" id="ThresholdShape"]
+size = Vector3(3.15, 0.12, 0.24)
+
+[node name="GroundFloorCorridorsIntact" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="MainSoffit" type="MeshInstance3D" parent="Structure"]
+position = Vector3(12.92, 3.145, 9.925)
+mesh = SubResource("MainSoffitMesh")
+
+[node name="BalconyWestSoffit" type="MeshInstance3D" parent="Structure"]
+position = Vector3(28.24, 3.145, 6.225)
+mesh = SubResource("BalconyWestSoffitMesh")
+
+[node name="BalconySouthSoffit" type="MeshInstance3D" parent="Structure"]
+position = Vector3(31.04, 3.145, 14.75)
+mesh = SubResource("BalconySouthSoffitMesh")
+
+[node name="ContinuousFloor" type="MeshInstance3D" parent="Structure"]
+material_override = SubResource("ReceptionFloorMat")
+mesh = ExtResource("ContinuousFloor")
+
+[node name="ReceptionFloor" type="StaticBody3D" parent="Structure"]
+position = Vector3(20.87, -0.12, 9.925)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/ReceptionFloor"]
+shape = SubResource("ReceptionFloorShape")
+
+[node name="NorthCorridorFloor" type="StaticBody3D" parent="Structure"]
+position = Vector3(7.95, -0.12, 4.45)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/NorthCorridorFloor"]
+shape = SubResource("NorthCorridorFloorShape")
+
+[node name="SouthCorridorFloor" type="StaticBody3D" parent="Structure"]
+position = Vector3(7.95, -0.12, 10.775)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthCorridorFloor"]
+shape = SubResource("SouthCorridorFloorShape")
+
+[node name="WestCorridorFloor" type="StaticBody3D" parent="Structure"]
+position = Vector3(1.05, -0.12, 7.575)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/WestCorridorFloor"]
+shape = SubResource("WestCorridorFloorShape")
+
+[node name="NorthEntranceWallWest" type="StaticBody3D" parent="Structure"]
+position = Vector3(19.38, 1.6, -0.12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/NorthEntranceWallWest"]
+mesh = SubResource("NorthEntranceWallWestMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/NorthEntranceWallWest"]
+shape = SubResource("NorthEntranceWallWestShape")
+
+[node name="NorthEntranceWallEast" type="StaticBody3D" parent="Structure"]
+position = Vector3(25.39, 1.6, -0.12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/NorthEntranceWallEast"]
+mesh = SubResource("NorthEntranceWallEastMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/NorthEntranceWallEast"]
+shape = SubResource("NorthEntranceWallEastShape")
+
+[node name="NorthEntranceHeader" type="StaticBody3D" parent="Structure"]
+position = Vector3(23.9, 2.675, -0.12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/NorthEntranceHeader"]
+mesh = SubResource("DoorHeaderMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/NorthEntranceHeader"]
+shape = SubResource("DoorHeaderShape")
+
+[node name="SouthRearWallWest" type="StaticBody3D" parent="Structure"]
+position = Vector3(18.605, 1.6, 19.97)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/SouthRearWallWest"]
+mesh = SubResource("SouthRearWallWestMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthRearWallWest"]
+shape = SubResource("SouthRearWallWestShape")
+
+[node name="SouthRearWallEast" type="StaticBody3D" parent="Structure"]
+position = Vector3(24.615, 1.6, 19.97)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/SouthRearWallEast"]
+mesh = SubResource("SouthRearWallEastMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthRearWallEast"]
+shape = SubResource("SouthRearWallEastShape")
+
+[node name="SouthRearHeader" type="StaticBody3D" parent="Structure"]
+position = Vector3(22.35, 2.675, 19.97)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/SouthRearHeader"]
+mesh = SubResource("DoorHeaderMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthRearHeader"]
+shape = SubResource("DoorHeaderShape")
+
+[node name="WestCorridorOuterWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(-0.12, 1.6, 7.65)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WestCorridorOuterWall"]
+mesh = SubResource("WestCorridorOuterWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/WestCorridorOuterWall"]
+shape = SubResource("WestCorridorOuterWallShape")
+
+[node name="ExteriorSlabBandNorth" type="MeshInstance3D" parent="Structure"]
+position = Vector3(12.8, 3.3, -0.23)
+mesh = SubResource("ExteriorSlabBandNS_Mesh")
+
+[node name="ExteriorSlabBandWest" type="MeshInstance3D" parent="Structure"]
+position = Vector3(-0.23, 3.3, 9.925)
+mesh = SubResource("ExteriorSlabBandW_Mesh")
+
+[node name="ExteriorSlabBandSouth" type="MeshInstance3D" parent="Structure"]
+position = Vector3(12.8, 3.3, 20.08)
+mesh = SubResource("ExteriorSlabBandNS_Mesh")
+
+[node name="Baseboards" type="Node3D" parent="Structure"]
+
+[node name="NorthWest" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(19.38, 0.05, 0.012)
+mesh = SubResource("BaseboardNorthWestMesh")
+
+[node name="NorthEast" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(25.39, 0.05, 0.012)
+mesh = SubResource("BaseboardNorthEastMesh")
+
+[node name="SouthWest" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(18.605, 0.05, 19.838)
+mesh = SubResource("BaseboardSouthWestMesh")
+
+[node name="SouthEast" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(24.615, 0.05, 19.838)
+mesh = SubResource("BaseboardSouthEastMesh")
+
+[node name="WestCorridorOuter" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(0.012, 0.05, 7.65)
+mesh = SubResource("BaseboardWestCorridorMesh")
+
+[node name="EntranceThreshold" type="StaticBody3D" parent="Structure"]
+position = Vector3(23.9, -0.06, -0.12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EntranceThreshold"]
+shape = SubResource("ThresholdShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EntranceThreshold"]
+mesh = SubResource("ThresholdMesh")
+
+[node name="MainEntranceMat" type="MeshInstance3D" parent="Structure"]
+position = Vector3(23.9, 0.008, 0.65)
+mesh = SubResource("EntranceMatMesh")
+
+[node name="RearForestMat" type="MeshInstance3D" parent="Structure"]
+position = Vector3(22.35, 0.008, 19.2)
+mesh = SubResource("EntranceMatMesh")
+
+[node name="Doorway" type="Node3D" parent="."]
+
+[node name="MainEntranceDoubleDoor" parent="Doorway" instance=ExtResource("HospitalDoubleDoorScene")]
+position = Vector3(23.9, 0, -0.12)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="RearForestDoubleDoor" parent="Doorway" instance=ExtResource("HospitalDoubleDoorScene")]
+position = Vector3(22.35, 0, 19.97)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="ReceptionPillar" type="StaticBody3D" parent="."]
+position = Vector3(20.45, 0, 12.1)
+
+[node name="Shaft" type="MeshInstance3D" parent="ReceptionPillar"]
+position = Vector3(0, 1.6, 0)
+mesh = SubResource("PillarShaftMesh")
+
+[node name="BasePlinth" type="MeshInstance3D" parent="ReceptionPillar"]
+position = Vector3(0, 0.07, 0)
+mesh = SubResource("PillarTrimRingMesh")
+
+[node name="TopCapital" type="MeshInstance3D" parent="ReceptionPillar"]
+position = Vector3(0, 3.13, 0)
+mesh = SubResource("PillarTrimRingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReceptionPillar"]
+position = Vector3(0, 1.6, 0)
+shape = SubResource("PillarShape")
+
+[node name="NorthBench" type="StaticBody3D" parent="ReceptionPillar"]
+position = Vector3(0, 0, -2.18)
+
+[node name="Seat" type="MeshInstance3D" parent="ReceptionPillar/NorthBench"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BenchSeatMesh")
+
+[node name="LegL" type="MeshInstance3D" parent="ReceptionPillar/NorthBench"]
+position = Vector3(-0.46, 0.21, 0)
+mesh = SubResource("BenchLegMesh")
+
+[node name="LegR" type="MeshInstance3D" parent="ReceptionPillar/NorthBench"]
+position = Vector3(0.46, 0.21, 0)
+mesh = SubResource("BenchLegMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReceptionPillar/NorthBench"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("BenchShape")
+
+[node name="SouthBench" type="StaticBody3D" parent="ReceptionPillar"]
+position = Vector3(0, 0, 2.18)
+
+[node name="Seat" type="MeshInstance3D" parent="ReceptionPillar/SouthBench"]
+position = Vector3(0, 0.45, 0)
+mesh = SubResource("BenchSeatMesh")
+
+[node name="LegL" type="MeshInstance3D" parent="ReceptionPillar/SouthBench"]
+position = Vector3(-0.46, 0.21, 0)
+mesh = SubResource("BenchLegMesh")
+
+[node name="LegR" type="MeshInstance3D" parent="ReceptionPillar/SouthBench"]
+position = Vector3(0.46, 0.21, 0)
+mesh = SubResource("BenchLegMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReceptionPillar/SouthBench"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("BenchShape")
+
+[node name="PillarTrashCan" type="StaticBody3D" parent="."]
+position = Vector3(18.6, 0, 10.45)
+
+[node name="Body" type="MeshInstance3D" parent="PillarTrashCan"]
+position = Vector3(0, 0.31, 0)
+mesh = SubResource("TrashCanMesh")
+
+[node name="Rim" type="MeshInstance3D" parent="PillarTrashCan"]
+position = Vector3(0, 0.62, 0)
+mesh = SubResource("TrashCanRimMesh")
+
+[node name="InteriorTop" type="MeshInstance3D" parent="PillarTrashCan"]
+position = Vector3(0, 0.621, 0)
+mesh = SubResource("TrashCanInteriorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PillarTrashCan"]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("TrashCanShape")
+
+[node name="WaitingArea" type="Node3D" parent="."]
+
+[node name="WaitingBenchNorthWest" type="StaticBody3D" parent="WaitingArea"]
+position = Vector3(29.45, 0, 0.48)
+rotation = Vector3(0, 0, 0)
+
+[node name="Beam" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(0, 0.37, 0)
+mesh = SubResource("WaitingNorthBeamMesh")
+
+[node name="SeatBase" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(0, 0.425, 0.02)
+mesh = SubResource("WaitingNorthWoodSeatMesh")
+
+[node name="SeatCushion" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(0, 0.468, 0.02)
+mesh = SubResource("WaitingNorthCushionSeatMesh")
+
+[node name="BackBase" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(0, 0.69, -0.23)
+rotation = Vector3(-0.12, 0, 0)
+mesh = SubResource("WaitingNorthWoodBackMesh")
+
+[node name="BackCushion" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(0, 0.69, -0.195)
+rotation = Vector3(-0.12, 0, 0)
+mesh = SubResource("WaitingNorthCushionBackMesh")
+
+[node name="Leg1" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(-1.62, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Leg2" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(0.0, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Leg3" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(1.62, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Arm1" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(-1.81, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm2" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(-0.9, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm3" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(0.0, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm4" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(0.9, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm5" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(1.81, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaitingArea/WaitingBenchNorthWest"]
+position = Vector3(0, 0.44, 0)
+shape = SubResource("WaitingNorthShape")
+
+[node name="WaitingBenchNorthEast" type="StaticBody3D" parent="WaitingArea"]
+position = Vector3(33.85, 0, 0.48)
+rotation = Vector3(0, 0, 0)
+
+[node name="Beam" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(0, 0.37, 0)
+mesh = SubResource("WaitingNorthBeamMesh")
+
+[node name="SeatBase" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(0, 0.425, 0.02)
+mesh = SubResource("WaitingNorthWoodSeatMesh")
+
+[node name="SeatCushion" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(0, 0.468, 0.02)
+mesh = SubResource("WaitingNorthCushionSeatMesh")
+
+[node name="BackBase" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(0, 0.69, -0.23)
+rotation = Vector3(-0.12, 0, 0)
+mesh = SubResource("WaitingNorthWoodBackMesh")
+
+[node name="BackCushion" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(0, 0.69, -0.195)
+rotation = Vector3(-0.12, 0, 0)
+mesh = SubResource("WaitingNorthCushionBackMesh")
+
+[node name="Leg1" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(-1.62, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Leg2" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(0.0, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Leg3" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(1.62, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Arm1" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(-1.81, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm2" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(-0.9, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm3" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(0.0, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm4" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(0.9, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm5" type="MeshInstance3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(1.81, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaitingArea/WaitingBenchNorthEast"]
+position = Vector3(0, 0.44, 0)
+shape = SubResource("WaitingNorthShape")
+
+[node name="WaitingBenchStair" type="StaticBody3D" parent="WaitingArea"]
+position = Vector3(32.8, 0, 3.65)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="Beam" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(0, 0.37, 0)
+mesh = SubResource("WaitingStairBeamMesh")
+
+[node name="SeatBase" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(0, 0.425, 0.02)
+mesh = SubResource("WaitingStairWoodSeatMesh")
+
+[node name="SeatCushion" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(0, 0.468, 0.02)
+mesh = SubResource("WaitingStairCushionSeatMesh")
+
+[node name="BackBase" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(0, 0.69, -0.23)
+rotation = Vector3(-0.12, 0, 0)
+mesh = SubResource("WaitingStairWoodBackMesh")
+
+[node name="BackCushion" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(0, 0.69, -0.195)
+rotation = Vector3(-0.12, 0, 0)
+mesh = SubResource("WaitingStairCushionBackMesh")
+
+[node name="Leg1" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(-2.3, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Leg2" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(-0.78, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Leg3" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(0.78, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Leg4" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(2.3, 0.185, 0)
+mesh = SubResource("WaitingLegMesh")
+
+[node name="Arm1" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(-2.55, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm2" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(-1.28, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm3" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(0.0, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm4" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(1.28, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="Arm5" type="MeshInstance3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(2.55, 0.56, 0.02)
+mesh = SubResource("WaitingArmMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaitingArea/WaitingBenchStair"]
+position = Vector3(0, 0.44, 0)
+shape = SubResource("WaitingStairShape")
+
+[node name="WaitingSideTable" type="StaticBody3D" parent="WaitingArea"]
+position = Vector3(31.65, 0, 0.48)
+
+[node name="Top" type="MeshInstance3D" parent="WaitingArea/WaitingSideTable"]
+position = Vector3(0, 0.44, 0)
+mesh = SubResource("SideTableTopMesh")
+
+[node name="LegNW" type="MeshInstance3D" parent="WaitingArea/WaitingSideTable"]
+position = Vector3(-0.24, 0.21, -0.2)
+mesh = SubResource("SideTableLegMesh")
+
+[node name="LegNE" type="MeshInstance3D" parent="WaitingArea/WaitingSideTable"]
+position = Vector3(0.24, 0.21, -0.2)
+mesh = SubResource("SideTableLegMesh")
+
+[node name="LegSW" type="MeshInstance3D" parent="WaitingArea/WaitingSideTable"]
+position = Vector3(-0.24, 0.21, 0.2)
+mesh = SubResource("SideTableLegMesh")
+
+[node name="LegSE" type="MeshInstance3D" parent="WaitingArea/WaitingSideTable"]
+position = Vector3(0.24, 0.21, 0.2)
+mesh = SubResource("SideTableLegMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WaitingArea/WaitingSideTable"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("SideTableShape")
+
+[node name="ReceptionDesk" type="StaticBody3D" parent="."]
+position = Vector3(26.5, 0, 7.1)
+
+[node name="Body" type="MeshInstance3D" parent="ReceptionDesk"]
+mesh = ExtResource("DeskBodyMesh")
+surface_material_override/0 = SubResource("DeskWoodMat")
+
+[node name="PlinthAndTrim" type="MeshInstance3D" parent="ReceptionDesk"]
+mesh = ExtResource("DeskPlinthMesh")
+surface_material_override/0 = SubResource("DeskPlinthMat")
+
+[node name="CounterTop" type="MeshInstance3D" parent="ReceptionDesk"]
+mesh = ExtResource("DeskTopMesh")
+surface_material_override/0 = SubResource("DeskTopMat")
+
+[node name="InnerWorktop" type="MeshInstance3D" parent="ReceptionDesk"]
+mesh = ExtResource("DeskInnerMesh")
+surface_material_override/0 = SubResource("DeskInnerMat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReceptionDesk"]
+shape = SubResource("ReceptionDeskCollisionShape")
+
+[node name="ChairNorth" type="StaticBody3D" parent="ReceptionDesk"]
+position = Vector3(0, 0, -2.02)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="BaseHub" type="MeshInstance3D" parent="ReceptionDesk/ChairNorth"]
+position = Vector3(0, 0.21, 0)
+mesh = SubResource("OfficeChairStemMesh")
+
+[node name="LegBarX" type="MeshInstance3D" parent="ReceptionDesk/ChairNorth"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("OfficeChairBaseBarMesh")
+
+[node name="LegBarZ" type="MeshInstance3D" parent="ReceptionDesk/ChairNorth"]
+position = Vector3(0, 0.06, 0)
+rotation = Vector3(0, 1.5707963, 0)
+mesh = SubResource("OfficeChairBaseBarMesh")
+
+[node name="Seat" type="MeshInstance3D" parent="ReceptionDesk/ChairNorth"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("OfficeChairSeatMesh")
+
+[node name="BackStem" type="MeshInstance3D" parent="ReceptionDesk/ChairNorth"]
+position = Vector3(0, 0.64, -0.22)
+mesh = SubResource("OfficeChairBackStemMesh")
+
+[node name="Backrest" type="MeshInstance3D" parent="ReceptionDesk/ChairNorth"]
+position = Vector3(0, 0.78, -0.22)
+mesh = SubResource("OfficeChairBackMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReceptionDesk/ChairNorth"]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("OfficeChairShape")
+
+
+[node name="ChairSouth" type="StaticBody3D" parent="ReceptionDesk"]
+position = Vector3(0, 0, 2.02)
+rotation = Vector3(0, 0, 0)
+
+[node name="BaseHub" type="MeshInstance3D" parent="ReceptionDesk/ChairSouth"]
+position = Vector3(0, 0.21, 0)
+mesh = SubResource("OfficeChairStemMesh")
+
+[node name="LegBarX" type="MeshInstance3D" parent="ReceptionDesk/ChairSouth"]
+position = Vector3(0, 0.06, 0)
+mesh = SubResource("OfficeChairBaseBarMesh")
+
+[node name="LegBarZ" type="MeshInstance3D" parent="ReceptionDesk/ChairSouth"]
+position = Vector3(0, 0.06, 0)
+rotation = Vector3(0, 1.5707963, 0)
+mesh = SubResource("OfficeChairBaseBarMesh")
+
+[node name="Seat" type="MeshInstance3D" parent="ReceptionDesk/ChairSouth"]
+position = Vector3(0, 0.46, 0)
+mesh = SubResource("OfficeChairSeatMesh")
+
+[node name="BackStem" type="MeshInstance3D" parent="ReceptionDesk/ChairSouth"]
+position = Vector3(0, 0.64, -0.22)
+mesh = SubResource("OfficeChairBackStemMesh")
+
+[node name="Backrest" type="MeshInstance3D" parent="ReceptionDesk/ChairSouth"]
+position = Vector3(0, 0.78, -0.22)
+mesh = SubResource("OfficeChairBackMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReceptionDesk/ChairSouth"]
+position = Vector3(0, 0.48, 0)
+shape = SubResource("OfficeChairShape")
+
+
+[node name="WorkstationNorth" type="Node3D" parent="ReceptionDesk"]
+position = Vector3(0, 0.76, -2.66)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="MonitorStand" type="MeshInstance3D" parent="ReceptionDesk/WorkstationNorth"]
+position = Vector3(0, 0.05, 0.14)
+mesh = SubResource("MonitorStandMesh")
+
+[node name="MonitorBase" type="MeshInstance3D" parent="ReceptionDesk/WorkstationNorth"]
+position = Vector3(0, 0.01, 0.14)
+mesh = SubResource("MonitorBaseMesh")
+
+[node name="MonitorBody" type="MeshInstance3D" parent="ReceptionDesk/WorkstationNorth"]
+position = Vector3(0, 0.25, 0.14)
+mesh = SubResource("MonitorBodyMesh")
+
+[node name="MonitorScreen" type="MeshInstance3D" parent="ReceptionDesk/WorkstationNorth"]
+position = Vector3(0, 0.25, 0.118)
+mesh = SubResource("MonitorScreenMesh")
+
+[node name="Keyboard" type="MeshInstance3D" parent="ReceptionDesk/WorkstationNorth"]
+position = Vector3(0, 0.014, -0.06)
+mesh = SubResource("KeyboardMesh")
+
+[node name="PhoneBase" type="MeshInstance3D" parent="ReceptionDesk/WorkstationNorth"]
+position = Vector3(0.38, 0.032, 0.02)
+rotation = Vector3(0, -0.22, 0)
+mesh = SubResource("PhoneBaseMesh")
+
+[node name="PhoneHandset" type="MeshInstance3D" parent="ReceptionDesk/WorkstationNorth"]
+position = Vector3(0.38, 0.072, 0.02)
+rotation = Vector3(0, -0.22, 0)
+mesh = SubResource("PhoneHandsetMesh")
+
+[node name="FolderStack1" type="MeshInstance3D" parent="ReceptionDesk/WorkstationNorth"]
+position = Vector3(-0.4, 0.012, -0.02)
+rotation = Vector3(0, 0.14, 0)
+mesh = SubResource("FolderStackMesh")
+
+[node name="FolderStack2" type="MeshInstance3D" parent="ReceptionDesk/WorkstationNorth"]
+position = Vector3(-0.39, 0.034, -0.01)
+rotation = Vector3(0, -0.08, 0)
+mesh = SubResource("FolderStackMesh")
+
+
+[node name="WorkstationSouth" type="Node3D" parent="ReceptionDesk"]
+position = Vector3(0, 0.76, 2.66)
+rotation = Vector3(0, 0, 0)
+
+[node name="MonitorStand" type="MeshInstance3D" parent="ReceptionDesk/WorkstationSouth"]
+position = Vector3(0, 0.05, 0.14)
+mesh = SubResource("MonitorStandMesh")
+
+[node name="MonitorBase" type="MeshInstance3D" parent="ReceptionDesk/WorkstationSouth"]
+position = Vector3(0, 0.01, 0.14)
+mesh = SubResource("MonitorBaseMesh")
+
+[node name="MonitorBody" type="MeshInstance3D" parent="ReceptionDesk/WorkstationSouth"]
+position = Vector3(0, 0.25, 0.14)
+mesh = SubResource("MonitorBodyMesh")
+
+[node name="MonitorScreen" type="MeshInstance3D" parent="ReceptionDesk/WorkstationSouth"]
+position = Vector3(0, 0.25, 0.118)
+mesh = SubResource("MonitorScreenMesh")
+
+[node name="Keyboard" type="MeshInstance3D" parent="ReceptionDesk/WorkstationSouth"]
+position = Vector3(0, 0.014, -0.06)
+mesh = SubResource("KeyboardMesh")
+
+[node name="PhoneBase" type="MeshInstance3D" parent="ReceptionDesk/WorkstationSouth"]
+position = Vector3(0.38, 0.032, 0.02)
+rotation = Vector3(0, -0.22, 0)
+mesh = SubResource("PhoneBaseMesh")
+
+[node name="PhoneHandset" type="MeshInstance3D" parent="ReceptionDesk/WorkstationSouth"]
+position = Vector3(0.38, 0.072, 0.02)
+rotation = Vector3(0, -0.22, 0)
+mesh = SubResource("PhoneHandsetMesh")
+
+[node name="FolderStack1" type="MeshInstance3D" parent="ReceptionDesk/WorkstationSouth"]
+position = Vector3(-0.4, 0.012, -0.02)
+rotation = Vector3(0, 0.14, 0)
+mesh = SubResource("FolderStackMesh")
+
+[node name="FolderStack2" type="MeshInstance3D" parent="ReceptionDesk/WorkstationSouth"]
+position = Vector3(-0.39, 0.034, -0.01)
+rotation = Vector3(0, -0.08, 0)
+mesh = SubResource("FolderStackMesh")
+
+
+[node name="DeskTrashCan" type="StaticBody3D" parent="ReceptionDesk"]
+position = Vector3(2.12, 0, -0.1)
+
+[node name="Body" type="MeshInstance3D" parent="ReceptionDesk/DeskTrashCan"]
+position = Vector3(0, 0.31, 0)
+mesh = SubResource("TrashCanMesh")
+
+[node name="Rim" type="MeshInstance3D" parent="ReceptionDesk/DeskTrashCan"]
+position = Vector3(0, 0.62, 0)
+mesh = SubResource("TrashCanRimMesh")
+
+[node name="InteriorTop" type="MeshInstance3D" parent="ReceptionDesk/DeskTrashCan"]
+position = Vector3(0, 0.621, 0)
+mesh = SubResource("TrashCanInteriorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReceptionDesk/DeskTrashCan"]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("TrashCanShape")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="ReceptionFixtureNorthEntrance" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(23.5, 3.17, 2.4)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="ReceptionLampNorthEntrance" type="OmniLight3D" parent="Lighting"]
+position = Vector3(23.5, 2.95, 2.4)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.25
+shadow_enabled = true
+omni_range = 11.5
+
+[node name="ReceptionFixtureSouth" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(22.35, 3.17, 16.6)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="ReceptionLampSouth" type="OmniLight3D" parent="Lighting"]
+position = Vector3(22.35, 2.95, 16.6)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.25
+shadow_enabled = true
+omni_range = 11.5
+
+[node name="ReceptionFixtureWest" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(20.5, 3.17, 8.2)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="ReceptionLampWest" type="OmniLight3D" parent="Lighting"]
+position = Vector3(20.5, 2.95, 8.2)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.2
+omni_range = 11.0
+
+[node name="ReceptionFixtureDesk" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(26.5, 3.13, 7.1)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="ReceptionLampDesk" type="OmniLight3D" parent="Lighting"]
+position = Vector3(26.5, 2.95, 7.1)
+light_color = Color(1, 0.95, 0.87, 1)
+light_energy = 1.35
+shadow_enabled = true
+omni_range = 12.0
+
+[node name="NorthCorridorFixtureW" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(4.5, 3.115, 4.45)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="NorthCorridorLampW" type="OmniLight3D" parent="Lighting"]
+position = Vector3(4.5, 2.9, 4.45)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.05
+omni_range = 8.5
+
+[node name="NorthCorridorFixtureE" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(12.2, 3.115, 4.45)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="NorthCorridorLampE" type="OmniLight3D" parent="Lighting"]
+position = Vector3(12.2, 2.9, 4.45)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.05
+omni_range = 8.5
+
+[node name="SouthCorridorFixtureW" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(4.5, 3.115, 10.775)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="SouthCorridorLampW" type="OmniLight3D" parent="Lighting"]
+position = Vector3(4.5, 2.9, 10.775)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.05
+omni_range = 8.5
+
+[node name="SouthCorridorFixtureE" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(12.2, 3.115, 10.775)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="SouthCorridorLampE" type="OmniLight3D" parent="Lighting"]
+position = Vector3(12.2, 2.9, 10.775)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.05
+omni_range = 8.5
+
+[node name="Switches" type="Node3D" parent="."]
+
+[node name="NorthCorridorLightSwitch" type="Node3D" parent="Switches"]
+position = Vector3(15.9, 1.15, 2.75)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("SwitchScript")
+target_light_path = NodePath("../../Lighting/NorthCorridorLampW")
+additional_light_paths = Array[NodePath]([NodePath("../../Lighting/NorthCorridorLampE")])
+fixture_mesh_path = NodePath("../../Lighting/NorthCorridorFixtureW")
+additional_fixture_paths = Array[NodePath]([NodePath("../../Lighting/NorthCorridorFixtureE")])
+
+[node name="Plate" type="MeshInstance3D" parent="Switches/NorthCorridorLightSwitch"]
+position = Vector3(0, 0, 0.006)
+mesh = SubResource("SwitchPlateMesh")
+
+[node name="Rocker" type="MeshInstance3D" parent="Switches/NorthCorridorLightSwitch"]
+position = Vector3(0, 0, 0.015)
+mesh = SubResource("SwitchRockerMesh")
+
+[node name="InteractionBody" type="StaticBody3D" parent="Switches/NorthCorridorLightSwitch"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switches/NorthCorridorLightSwitch/InteractionBody"]
+position = Vector3(0, 0, 0.04)
+shape = SubResource("SwitchInteractShape")
+
+[node name="SouthCorridorLightSwitch" type="Node3D" parent="Switches"]
+position = Vector3(15.9, 1.15, 12.55)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("SwitchScript")
+target_light_path = NodePath("../../Lighting/SouthCorridorLampW")
+additional_light_paths = Array[NodePath]([NodePath("../../Lighting/SouthCorridorLampE")])
+fixture_mesh_path = NodePath("../../Lighting/SouthCorridorFixtureW")
+additional_fixture_paths = Array[NodePath]([NodePath("../../Lighting/SouthCorridorFixtureE")])
+
+[node name="Plate" type="MeshInstance3D" parent="Switches/SouthCorridorLightSwitch"]
+position = Vector3(0, 0, 0.006)
+mesh = SubResource("SwitchPlateMesh")
+
+[node name="Rocker" type="MeshInstance3D" parent="Switches/SouthCorridorLightSwitch"]
+position = Vector3(0, 0, 0.015)
+mesh = SubResource("SwitchRockerMesh")
+
+[node name="InteractionBody" type="StaticBody3D" parent="Switches/SouthCorridorLightSwitch"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Switches/SouthCorridorLightSwitch/InteractionBody"]
+position = Vector3(0, 0, 0.04)
+shape = SubResource("SwitchInteractShape")
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="MainEntrancePoint" type="Marker3D" parent="Markers"]
+position = Vector3(23.9, 0, 0.8)
+
+[node name="ReceptionCenter" type="Marker3D" parent="Markers"]
+position = Vector3(26.5, 0, 7.1)
+
+[node name="RearForestExitPoint" type="Marker3D" parent="Markers"]
+position = Vector3(22.35, 0, 19.1)
+
+[node name="NorthCorridorMid" type="Marker3D" parent="Markers"]
+position = Vector3(8.0, 0, 4.45)
+
+[node name="SouthCorridorMid" type="Marker3D" parent="Markers"]
+position = Vector3(8.0, 0, 10.775)
+
+[node name="WestCorridorMid" type="Marker3D" parent="Markers"]
+position = Vector3(1.05, 0, 7.575)

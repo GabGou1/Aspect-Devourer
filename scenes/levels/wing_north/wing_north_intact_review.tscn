@@ -1,18 +1,33 @@
 [gd_scene format=3 uid="uid://cts0e3mhgr2cm"]
 
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/archive_room_intact.tscn" id="ArchiveRoom"]
 [ext_resource type="Shader" uid="uid://brk7ywxv0c60v" path="res://shaders/north_coast_backdrop.gdshader" id="CoastShader"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/consult_room_a_intact.tscn" id="ConsultRoomA"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/consult_room_b_intact.tscn" id="ConsultRoomB"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/consult_room_c_intact.tscn" id="ConsultRoomC"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/consult_room_d_intact.tscn" id="ConsultRoomD"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/corridors_intact.tscn" id="CorridorsAndHall"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/father_room_intact.tscn" id="FatherRoom"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/ground_floor_corridors_intact.tscn" id="GroundFloorCorridors"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="HUD"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/kitchen_intact.tscn" id="Kitchen"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/opening_sunset.tscn" id="OpeningSunset"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/padded_room_intact.tscn" id="PaddedRoom"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/hospital_parking_intact.tscn" id="Parking"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_bathrooms_intact.tscn" id="PatientBathrooms"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="PauseMenu"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/restroom_east_intact.tscn" id="RestroomEast"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/restroom_west_intact.tscn" id="RestroomWest"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/rest_ward_east_intact.tscn" id="RestWardEast"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/rest_ward_west_intact.tscn" id="RestWardWest"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_room_a_intact.tscn" id="RoomA"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_room_b_intact.tscn" id="RoomB"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/patient_room_c_intact.tscn" id="RoomC"]
 [ext_resource type="PackedScene" path="res://scenes/levels/wing_north/safe_room_intact.tscn" id="SafeRoom"]
+[ext_resource type="PackedScene" path="res://scenes/levels/ground_floor/staff_room_intact.tscn" id="StaffRoom"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/stairwell_balcony_intact.tscn" id="StairwellBalcony"]
+[ext_resource type="PackedScene" path="res://scenes/levels/wing_north/storage_room_intact.tscn" id="StorageRoom"]
 
 [sub_resource type="StandardMaterial3D" id="ExteriorGroundMat"]
 albedo_color = Color(0.24, 0.29, 0.23, 1)
@@ -54,8 +69,53 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 0, 14.41)
 [node name="PatientBathroomsIntact" parent="." unique_id=316744278 instance=ExtResource("PatientBathrooms")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.41, 0, 14.41)
 
+[node name="StorageRoomIntact" parent="." unique_id=1997005903 instance=ExtResource("StorageRoom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.25)
+
 [node name="PaddedRoomIntact" parent="." unique_id=324609400 instance=ExtResource("PaddedRoom")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 14.65)
+
+[node name="KitchenIntact" parent="." unique_id=203217158 instance=ExtResource("Kitchen")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.15, 0, 9.25)
+
+[node name="StairwellBalconyIntact" parent="." unique_id=800309852 instance=ExtResource("StairwellBalcony")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.84, 0, 0)
+
+[node name="HospitalParkingIntact" parent="." unique_id=2112956877 instance=ExtResource("Parking")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.4, 0)
+
+[node name="GroundFloorCorridorsIntact" parent="." unique_id=1748028359 instance=ExtResource("GroundFloorCorridors")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.4, 0)
+
+[node name="ConsultRoomAIntact" parent="." unique_id=1619552599 instance=ExtResource("ConsultRoomA")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, -3.4, 12.1)
+
+[node name="ConsultRoomBIntact" parent="." unique_id=433839444 instance=ExtResource("ConsultRoomB")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.65, -3.4, 12.1)
+
+[node name="ConsultRoomCIntact" parent="." unique_id=1539579084 instance=ExtResource("ConsultRoomC")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.65, -3.4, 0)
+
+[node name="ConsultRoomDIntact" parent="." unique_id=1792161369 instance=ExtResource("ConsultRoomD")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, -3.4, 0)
+
+[node name="ArchiveRoomIntact" parent="." unique_id=270662772 instance=ExtResource("ArchiveRoom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.4, 0)
+
+[node name="StaffRoomIntact" parent="." unique_id=2130681945 instance=ExtResource("StaffRoom")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, -3.4, 15)
+
+[node name="RestWardWestIntact" parent="." unique_id=141909840 instance=ExtResource("RestWardWest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -3.4, 5.7)
+
+[node name="RestWardEastIntact" parent="." unique_id=193179674 instance=ExtResource("RestWardEast")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -3.4, 5.7)
+
+[node name="RestroomWestIntact" parent="." unique_id=626769500 instance=ExtResource("RestroomWest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.4, 12.1)
+
+[node name="RestroomEastIntact" parent="." unique_id=986157272 instance=ExtResource("RestroomEast")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.79, -3.4, 12.1)
 
 [node name="CorridorsAndHall" parent="." unique_id=147941521 instance=ExtResource("CorridorsAndHall")]
 

@@ -32,11 +32,11 @@ roughness = 0.9
 shader = ExtResource("Vinyl")
 
 [sub_resource type="BoxMesh" id="FloorMesh"]
-size = Vector3(5.04, 0.2, 5.2)
+size = Vector3(5.02, 0.2, 5.2)
 material = SubResource("Shell")
 
 [sub_resource type="BoxShape3D" id="FloorShape"]
-size = Vector3(5.04, 0.2, 5.2)
+size = Vector3(5.02, 0.2, 5.2)
 
 [sub_resource type="BoxMesh" id="CeilingMesh"]
 size = Vector3(5.04, 0.2, 5.2)
@@ -145,7 +145,7 @@ material = SubResource("Diffuser")
 [node name="Structure" type="Node3D" parent="."]
 
 [node name="Floor" type="StaticBody3D" parent="Structure"]
-position = Vector3(2.28, -0.14, 2.6)
+position = Vector3(2.29, -0.14, 2.6)
 
 [node name="Mesh" type="MeshInstance3D" parent="Structure/Floor"]
 mesh = SubResource("FloorMesh")

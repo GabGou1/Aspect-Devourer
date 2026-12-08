@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/interactables/light_switch_interactable.gd" id="SwitchScript"]
 
 [sub_resource type="StandardMaterial3D" id="FloorMat"]
-albedo_color = Color(0.62, 0.61, 0.58, 1)
+albedo_color = Color(0.54, 0.54, 0.52, 1)
 roughness = 0.85
 
 [sub_resource type="BoxMesh" id="LeftColFloorMesh"]

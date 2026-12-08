@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_double_door.tscn" id="Base"]
+[ext_resource type="ArrayMesh" path="res://assets/models/kitchen_porthole_leaf.obj" id="Leaf"]
+
+[sub_resource type="StandardMaterial3D" id="Enamel"]
+albedo_color = Color(0.93, 0.947, 0.94, 1)
+roughness = 0.37
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.63, 0.68, 0.69, 1)
+metallic = 0.72
+roughness = 0.28
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.48, 0.68, 0.70, 0.18)
+transparency = 1
+roughness = 0.12
+
+[sub_resource type="TorusMesh" id="Bezel"]
+material = SubResource("Steel")
+inner_radius = 0.167
+outer_radius = 0.198
+rings = 64
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="Pane"]
+material = SubResource("Glass")
+top_radius = 0.18
+bottom_radius = 0.18
+height = 0.006
+radial_segments = 64
+
+[node name="KitchenServiceDoor" instance=ExtResource("Base")]
+
+[node name="Mesh" parent="Frame/LeftJamb"]
+material_override = SubResource("Enamel")
+
+[node name="Mesh" parent="Frame/RightJamb"]
+material_override = SubResource("Enamel")
+
+[node name="TopTrim" parent="Frame"]
+material_override = SubResource("Enamel")
+
+[node name="LeftStop" parent="Frame"]
+material_override = SubResource("Enamel")
+
+[node name="RightStop" parent="Frame"]
+material_override = SubResource("Enamel")
+
+[node name="TopStop" parent="Frame"]
+material_override = SubResource("Enamel")
+
+[node name="Astragal" parent="Hinge"]
+material_override = SubResource("Enamel")
+
+[node name="Mesh" parent="Hinge"]
+position = Vector3(0.498, 1.54, 0)
+mesh = ExtResource("Leaf")
+material_override = SubResource("Enamel")
+
+[node name="VisionFrame" parent="Hinge"]
+position = Vector3(0.498, 1.54, 0.028)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Bezel")
+
+[node name="VisionGlass" parent="Hinge"]
+position = Vector3(0.498, 1.54, 0)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Pane")
+
+[node name="InsideBezel" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.498, 1.54, -0.028)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Bezel")
+
+[node name="Mesh" parent="SecondaryHinge"]
+position = Vector3(-0.498, 1.54, 0)
+mesh = ExtResource("Leaf")
+material_override = SubResource("Enamel")
+
+[node name="VisionFrame" parent="SecondaryHinge"]
+position = Vector3(-0.498, 1.54, 0.028)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Bezel")
+
+[node name="VisionGlass" parent="SecondaryHinge"]
+position = Vector3(-0.498, 1.54, 0)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Pane")
+
+[node name="InsideBezel" type="MeshInstance3D" parent="SecondaryHinge"]
+position = Vector3(-0.498, 1.54, -0.028)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Bezel")

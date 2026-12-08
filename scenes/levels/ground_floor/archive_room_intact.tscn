@@ -1,0 +1,222 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/hospital_door_right_hinged.tscn" id="HospitalDoorRightScene"]
+[ext_resource type="Script" path="res://scripts/interactables/light_switch_interactable.gd" id="SwitchScript"]
+
+[sub_resource type="StandardMaterial3D" id="FloorMat"]
+albedo_color = Color(0.51, 0.52, 0.5, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.78, 0.79, 0.77, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="BaseboardMat"]
+albedo_color = Color(0.5, 0.49, 0.46, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="TrimMat"]
+albedo_color = Color(0.46, 0.35, 0.25, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="LampFixtureMat"]
+albedo_color = Color(0.96, 0.95, 0.9, 1)
+emission_enabled = true
+emission = Color(1, 0.96, 0.89, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="StandardMaterial3D" id="SwitchPlateMat"]
+albedo_color = Color(0.86, 0.85, 0.81, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="SwitchRockerMat"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="LampFixtureMesh"]
+material = SubResource("LampFixtureMat")
+size = Vector3(0.9, 0.06, 0.34)
+
+[sub_resource type="BoxMesh" id="SwitchPlateMesh"]
+material = SubResource("SwitchPlateMat")
+size = Vector3(0.085, 0.13, 0.012)
+
+[sub_resource type="BoxMesh" id="SwitchRockerMesh"]
+material = SubResource("SwitchRockerMat")
+size = Vector3(0.028, 0.046, 0.018)
+
+[sub_resource type="BoxShape3D" id="SwitchInteractShape"]
+size = Vector3(0.2, 0.24, 0.08)
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("FloorMat")
+size = Vector3(7.4000, 0.2400, 3.2000)
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(7.4000, 0.2400, 3.2000)
+[sub_resource type="BoxMesh" id="NorthWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(7.6400, 3.2000, 0.2400)
+[sub_resource type="BoxShape3D" id="NorthWallShape"]
+size = Vector3(7.6400, 3.2000, 0.2400)
+[sub_resource type="BoxMesh" id="WestWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.2400, 3.2000, 3.2000)
+[sub_resource type="BoxShape3D" id="WestWallShape"]
+size = Vector3(0.2400, 3.2000, 3.2000)
+[sub_resource type="BoxMesh" id="SouthWallWMesh"]
+material = SubResource("WallMat")
+size = Vector3(5.8300, 3.2000, 0.1800)
+[sub_resource type="BoxShape3D" id="SouthWallWShape"]
+size = Vector3(5.8300, 3.2000, 0.1800)
+[sub_resource type="BoxMesh" id="SouthWallEMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.5300, 3.2000, 0.1800)
+[sub_resource type="BoxShape3D" id="SouthWallEShape"]
+size = Vector3(0.5300, 3.2000, 0.1800)
+[sub_resource type="BoxMesh" id="SouthHeaderMesh"]
+material = SubResource("WallMat")
+size = Vector3(1.0400, 1.0500, 0.1800)
+[sub_resource type="BoxShape3D" id="SouthHeaderShape"]
+size = Vector3(1.0400, 1.0500, 0.1800)
+[sub_resource type="BoxMesh" id="BBNorthMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(7.4000, 0.1000, 0.0240)
+[sub_resource type="BoxMesh" id="BBSideMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.0240, 0.1000, 3.0200)
+[sub_resource type="BoxMesh" id="BBSouthWMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(5.8300, 0.1000, 0.0240)
+[sub_resource type="BoxMesh" id="BBSouthEMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.5300, 0.1000, 0.0240)
+
+[node name="ArchiveRoomIntact" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Structure"]
+position = Vector3(3.7000, -0.1200, 1.6000)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/Floor"]
+mesh = SubResource("FloorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/Floor"]
+shape = SubResource("FloorShape")
+[node name="NorthWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(3.5800, 1.6000, -0.1200)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/NorthWall"]
+mesh = SubResource("NorthWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/NorthWall"]
+shape = SubResource("NorthWallShape")
+[node name="WestWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(-0.1200, 1.6000, 1.6000)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/WestWall"]
+mesh = SubResource("WestWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/WestWall"]
+shape = SubResource("WestWallShape")
+[node name="SouthWallW" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.9150, 1.6000, 3.1100)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/SouthWallW"]
+mesh = SubResource("SouthWallWMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthWallW"]
+shape = SubResource("SouthWallWShape")
+[node name="SouthWallE" type="StaticBody3D" parent="Structure"]
+position = Vector3(7.1350, 1.6000, 3.1100)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/SouthWallE"]
+mesh = SubResource("SouthWallEMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthWallE"]
+shape = SubResource("SouthWallEShape")
+[node name="SouthHeader" type="StaticBody3D" parent="Structure"]
+position = Vector3(6.3500, 2.6750, 3.1100)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/SouthHeader"]
+mesh = SubResource("SouthHeaderMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthHeader"]
+shape = SubResource("SouthHeaderShape")
+[node name="Baseboards" type="Node3D" parent="Structure"]
+[node name="North" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(3.7000, 0.0500, 0.0120)
+mesh = SubResource("BBNorthMesh")
+[node name="West" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(0.0120, 0.0500, 1.5100)
+mesh = SubResource("BBSideMesh")
+[node name="East" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(7.3880, 0.0500, 1.5100)
+mesh = SubResource("BBSideMesh")
+[node name="SouthInnerW" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(2.9150, 0.0500, 3.0080)
+mesh = SubResource("BBSouthWMesh")
+[node name="CorridorW" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(2.9150, 0.0500, 3.2120)
+mesh = SubResource("BBSouthWMesh")
+[node name="SouthInnerE" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(7.1350, 0.0500, 3.0080)
+mesh = SubResource("BBSouthEMesh")
+[node name="CorridorE" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(7.1350, 0.0500, 3.2120)
+mesh = SubResource("BBSouthEMesh")
+
+[node name="Doorway" type="Node3D" parent="."]
+
+[node name="ArchiveDoor" parent="Doorway" instance=ExtResource("HospitalDoorRightScene")]
+position = Vector3(6.35, 0, 3.11)
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="RoomFixtureWest" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(2.1, 3.115, 1.51)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="RoomLightWest" type="OmniLight3D" parent="Lighting"]
+position = Vector3(2.1, 2.9, 1.51)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 1.15
+shadow_enabled = true
+omni_range = 7.5
+
+[node name="RoomFixtureEast" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(5.3, 3.115, 1.51)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="RoomLightEast" type="OmniLight3D" parent="Lighting"]
+position = Vector3(5.3, 2.9, 1.51)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 1.15
+omni_range = 7.5
+
+[node name="LightSwitch" type="Node3D" parent="."]
+position = Vector3(5.63, 1.15, 3.02)
+rotation = Vector3(0, 3.1415927, 0)
+script = ExtResource("SwitchScript")
+target_light_path = NodePath("../Lighting/RoomLightWest")
+additional_light_paths = Array[NodePath]([NodePath("../Lighting/RoomLightEast")])
+fixture_mesh_path = NodePath("../Lighting/RoomFixtureWest")
+additional_fixture_paths = Array[NodePath]([NodePath("../Lighting/RoomFixtureEast")])
+
+[node name="Plate" type="MeshInstance3D" parent="LightSwitch"]
+position = Vector3(0, 0, 0.006)
+mesh = SubResource("SwitchPlateMesh")
+
+[node name="Rocker" type="MeshInstance3D" parent="LightSwitch"]
+position = Vector3(0, 0, 0.015)
+mesh = SubResource("SwitchRockerMesh")
+
+[node name="InteractionBody" type="StaticBody3D" parent="LightSwitch"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightSwitch/InteractionBody"]
+position = Vector3(0, 0, 0.04)
+shape = SubResource("SwitchInteractShape")

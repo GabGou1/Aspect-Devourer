@@ -1,0 +1,2044 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/kitchen_service_door.tscn" id="KitchenDoorScene"]
+[ext_resource type="Script" path="res://scripts/interactables/light_switch_interactable.gd" id="SwitchScript"]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/washer_housing.obj" id="Housing"]
+[ext_resource type="ArrayMesh" path="res://assets/models/washer_top_deck.obj" id="Deck"]
+
+[sub_resource type="StandardMaterial3D" id="FloorMat"]
+albedo_color = Color(0.54, 0.54, 0.52, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="CeilingMat"]
+albedo_color = Color(0.86, 0.86, 0.84, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.78, 0.79, 0.77, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="BaseboardMat"]
+albedo_color = Color(0.5, 0.49, 0.46, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="LampFixtureMat"]
+albedo_color = Color(0.96, 0.95, 0.9, 1)
+emission_enabled = true
+emission = Color(1, 0.96, 0.89, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="StandardMaterial3D" id="SwitchPlateMat"]
+albedo_color = Color(0.86, 0.85, 0.81, 1)
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="SwitchRockerMat"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="ApplianceWhiteMat"]
+albedo_color = Color(0.9, 0.91, 0.89, 1)
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="AppliancePanelMat"]
+albedo_color = Color(0.22, 0.24, 0.26, 1)
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="ApplianceTrimMat"]
+albedo_color = Color(0.72, 0.74, 0.75, 1)
+metallic = 0.45
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="DarkGlassMat"]
+albedo_color = Color(0.11, 0.14, 0.16, 1)
+metallic = 0.2
+roughness = 0.16
+
+[sub_resource type="StandardMaterial3D" id="StainlessMat"]
+albedo_color = Color(0.74, 0.77, 0.78, 1)
+metallic = 0.72
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StainlessDarkMat"]
+albedo_color = Color(0.46, 0.49, 0.51, 1)
+metallic = 0.65
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="ChromeMat"]
+albedo_color = Color(0.84, 0.86, 0.88, 1)
+metallic = 0.85
+roughness = 0.18
+
+[sub_resource type="StandardMaterial3D" id="DrainMat"]
+albedo_color = Color(0.14, 0.15, 0.16, 1)
+metallic = 0.4
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="ConcreteTubMat"]
+albedo_color = Color(0.76, 0.77, 0.75, 1)
+roughness = 0.74
+
+[sub_resource type="StandardMaterial3D" id="ConcreteTubInnerMat"]
+albedo_color = Color(0.68, 0.7, 0.69, 1)
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="ShelfMetalMat"]
+albedo_color = Color(0.44, 0.47, 0.49, 1)
+metallic = 0.5
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="ShelfBoardMat"]
+albedo_color = Color(0.68, 0.69, 0.67, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="BlankLabelMat"]
+albedo_color = Color(0.96, 0.95, 0.92, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="DetergentBlueMat"]
+albedo_color = Color(0.16, 0.44, 0.76, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="DetergentGreenMat"]
+albedo_color = Color(0.22, 0.58, 0.36, 1)
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="DetergentYellowMat"]
+albedo_color = Color(0.84, 0.68, 0.18, 1)
+roughness = 0.44
+
+[sub_resource type="StandardMaterial3D" id="SoftenerPinkMat"]
+albedo_color = Color(0.78, 0.48, 0.56, 1)
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="SoftenerSkyMat"]
+albedo_color = Color(0.48, 0.72, 0.86, 1)
+roughness = 0.42
+
+[sub_resource type="StandardMaterial3D" id="BleachWhiteMat"]
+albedo_color = Color(0.88, 0.89, 0.84, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="CapRedMat"]
+albedo_color = Color(0.72, 0.18, 0.16, 1)
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="CapBlueMat"]
+albedo_color = Color(0.14, 0.28, 0.54, 1)
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="SoapBoxMat"]
+albedo_color = Color(0.26, 0.48, 0.68, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="PantryBodyMat"]
+albedo_color = Color(0.82, 0.79, 0.72, 1)
+roughness = 0.74
+
+[sub_resource type="StandardMaterial3D" id="PantryDoorMat"]
+albedo_color = Color(0.87, 0.84, 0.77, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="PantryInteriorMat"]
+albedo_color = Color(0.68, 0.64, 0.57, 1)
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="PantryTrimMat"]
+albedo_color = Color(0.56, 0.49, 0.4, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="PantryGlassMat"]
+transparency = 1
+albedo_color = Color(0.82, 0.9, 0.92, 0.18)
+metallic_specular = 0.2
+roughness = 0.18
+
+[sub_resource type="StandardMaterial3D" id="FoodCanRedMat"]
+albedo_color = Color(0.7, 0.24, 0.2, 1)
+metallic = 0.25
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="FoodCanGreenMat"]
+albedo_color = Color(0.28, 0.52, 0.3, 1)
+metallic = 0.25
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="FoodBoxTanMat"]
+albedo_color = Color(0.76, 0.62, 0.38, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="FoodBoxBlueMat"]
+albedo_color = Color(0.32, 0.46, 0.64, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="FoodJarAmberMat"]
+albedo_color = Color(0.66, 0.44, 0.18, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="CuttingBoardMat"]
+albedo_color = Color(0.72, 0.58, 0.4, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="TrashCanMat"]
+albedo_color = Color(0.31, 0.34, 0.36, 1)
+metallic = 0.25
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="TrashCanInteriorMat"]
+albedo_color = Color(0.08, 0.09, 0.1, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="LedGreenMat"]
+albedo_color = Color(0.2, 0.85, 0.32, 1)
+emission_enabled = true
+emission = Color(0.2, 0.9, 0.35, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+material = SubResource("FloorMat")
+size = Vector3(5.51, 0.2, 10.82)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(5.51, 0.2, 10.82)
+
+[sub_resource type="BoxMesh" id="CeilingMesh"]
+material = SubResource("CeilingMat")
+size = Vector3(5.51, 0.2, 10.84)
+
+[sub_resource type="BoxShape3D" id="CeilingShape"]
+size = Vector3(5.51, 0.2, 10.84)
+
+[sub_resource type="BoxMesh" id="EastWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 2.9, 10.84)
+
+[sub_resource type="BoxShape3D" id="EastWallShape"]
+size = Vector3(0.24, 2.9, 10.84)
+
+[sub_resource type="BoxMesh" id="NorthSouthWallMesh"]
+material = SubResource("WallMat")
+size = Vector3(5.21, 2.9, 0.24)
+
+[sub_resource type="BoxShape3D" id="NorthSouthWallShape"]
+size = Vector3(5.21, 2.9, 0.24)
+
+[sub_resource type="BoxMesh" id="EntryNorthMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 2.9, 6.41)
+
+[sub_resource type="BoxShape3D" id="EntryNorthShape"]
+size = Vector3(0.24, 2.9, 6.41)
+
+[sub_resource type="BoxMesh" id="EntrySouthMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 2.9, 2.35)
+
+[sub_resource type="BoxShape3D" id="EntrySouthShape"]
+size = Vector3(0.24, 2.9, 2.35)
+
+[sub_resource type="BoxMesh" id="OverDoorMesh"]
+material = SubResource("WallMat")
+size = Vector3(0.24, 0.75, 2.08)
+
+[sub_resource type="BoxShape3D" id="OverDoorShape"]
+size = Vector3(0.24, 0.75, 2.08)
+
+[sub_resource type="BoxMesh" id="BaseboardNorthSouthMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(5.21, 0.1, 0.024)
+
+[sub_resource type="BoxMesh" id="BaseboardEastMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 10.36)
+
+[sub_resource type="BoxMesh" id="BaseboardWestNorthMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 6.17)
+
+[sub_resource type="BoxMesh" id="BaseboardWestSouthMesh"]
+material = SubResource("BaseboardMat")
+size = Vector3(0.024, 0.1, 2.11)
+
+[sub_resource type="BoxMesh" id="LampFixtureMesh"]
+material = SubResource("LampFixtureMat")
+size = Vector3(0.32, 0.06, 1.1)
+
+[sub_resource type="BoxMesh" id="SwitchPlateMesh"]
+material = SubResource("SwitchPlateMat")
+size = Vector3(0.085, 0.13, 0.012)
+
+[sub_resource type="BoxMesh" id="SwitchRockerMesh"]
+material = SubResource("SwitchRockerMat")
+size = Vector3(0.028, 0.046, 0.018)
+
+[sub_resource type="BoxShape3D" id="SwitchInteractShape"]
+size = Vector3(0.2, 0.24, 0.08)
+
+[sub_resource type="BoxMesh" id="ApplianceBodyMesh"]
+material = SubResource("ApplianceWhiteMat")
+size = Vector3(1.06, 0.94, 0.84)
+
+[sub_resource type="BoxShape3D" id="ApplianceShape"]
+size = Vector3(1.08, 1.06, 0.88)
+
+[sub_resource type="StandardMaterial3D" id="WasherGasket"]
+albedo_color = Color(0.055, 0.072, 0.078, 1)
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="WasherGlass"]
+albedo_color = Color(0.17, 0.34, 0.36, 0.41)
+transparency = 1
+roughness = 0.14
+
+[sub_resource type="StandardMaterial3D" id="WasherAccent"]
+albedo_color = Color(0.12, 0.39, 0.40, 1)
+
+
+[sub_resource type="TorusMesh" id="LidRim"]
+inner_radius = 0.255
+outer_radius = 0.287
+rings = 64
+ring_segments = 12
+
+[sub_resource type="CylinderMesh" id="Basket"]
+top_radius = 0.264
+bottom_radius = 0.205
+height = 0.16
+cap_top = false
+radial_segments = 64
+
+[sub_resource type="CylinderMesh" id="LidGlass"]
+top_radius = 0.269
+bottom_radius = 0.269
+height = 0.005
+radial_segments = 64
+
+[sub_resource type="CylinderMesh" id="Pulsator"]
+top_radius = 0.039
+bottom_radius = 0.073
+height = 0.095
+radial_segments = 32
+
+[sub_resource type="StandardMaterial3D" id="BasketSteel"]
+albedo_color = Color(0.46, 0.53, 0.54, 1)
+metallic = 0.56
+roughness = 0.38
+cull_mode = 2
+
+[sub_resource type="CylinderMesh" id="DialKnobMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.025
+radial_segments = 14
+
+[sub_resource type="BoxMesh" id="DryerFasciaMesh"]
+material = SubResource("AppliancePanelMat")
+size = Vector3(1.04, 0.14, 0.02)
+
+[sub_resource type="BoxMesh" id="DryerDrawerMesh"]
+material = SubResource("ApplianceTrimMat")
+size = Vector3(0.3, 0.1, 0.025)
+
+[sub_resource type="CylinderMesh" id="DryerDoorOuterMesh"]
+material = SubResource("ApplianceTrimMat")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.05
+radial_segments = 28
+
+[sub_resource type="CylinderMesh" id="DryerDoorGlassMesh"]
+material = SubResource("DarkGlassMat")
+top_radius = 0.24
+bottom_radius = 0.24
+height = 0.056
+radial_segments = 28
+
+[sub_resource type="BoxMesh" id="DryerDoorLatchMesh"]
+material = SubResource("AppliancePanelMat")
+size = Vector3(0.05, 0.14, 0.065)
+
+[sub_resource type="BoxMesh" id="DishwasherBodyMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(1.06, 0.94, 0.84)
+
+[sub_resource type="BoxMesh" id="DishwasherPlinthMesh"]
+material = SubResource("AppliancePanelMat")
+size = Vector3(1.04, 0.1, 0.8)
+
+[sub_resource type="BoxMesh" id="DishwasherControlBarMesh"]
+material = SubResource("AppliancePanelMat")
+size = Vector3(1.02, 0.1, 0.024)
+
+[sub_resource type="BoxMesh" id="DishwasherHandleBarMesh"]
+material = SubResource("ChromeMat")
+size = Vector3(0.68, 0.028, 0.04)
+
+[sub_resource type="BoxMesh" id="DishwasherHandlePostMesh"]
+material = SubResource("StainlessDarkMat")
+size = Vector3(0.03, 0.03, 0.045)
+
+[sub_resource type="BoxMesh" id="DishwasherSeamMesh"]
+material = SubResource("StainlessDarkMat")
+size = Vector3(1.02, 0.015, 0.015)
+
+[sub_resource type="BoxMesh" id="LedIndicatorMesh"]
+material = SubResource("LedGreenMat")
+size = Vector3(0.025, 0.016, 0.028)
+
+[sub_resource type="BoxMesh" id="ShelfPostMesh"]
+material = SubResource("ShelfMetalMat")
+size = Vector3(0.04, 1.86, 0.04)
+
+[sub_resource type="BoxMesh" id="ShelfDeckMesh"]
+material = SubResource("ShelfBoardMat")
+size = Vector3(0.46, 0.032, 1.82)
+
+[sub_resource type="BoxShape3D" id="ShelfShape"]
+size = Vector3(0.5, 1.88, 1.86)
+
+[sub_resource type="BoxMesh" id="JugBodyBlueMesh"]
+material = SubResource("DetergentBlueMat")
+size = Vector3(0.14, 0.25, 0.18)
+
+[sub_resource type="BoxMesh" id="JugBodyGreenMesh"]
+material = SubResource("DetergentGreenMat")
+size = Vector3(0.14, 0.25, 0.18)
+
+[sub_resource type="BoxMesh" id="JugBodyYellowMesh"]
+material = SubResource("DetergentYellowMat")
+size = Vector3(0.13, 0.24, 0.17)
+
+[sub_resource type="CylinderMesh" id="JugCapRedMesh"]
+material = SubResource("CapRedMat")
+top_radius = 0.024
+bottom_radius = 0.026
+height = 0.04
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="JugCapBlueMesh"]
+material = SubResource("CapBlueMat")
+top_radius = 0.024
+bottom_radius = 0.026
+height = 0.04
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="JugLabelMesh"]
+material = SubResource("BlankLabelMat")
+size = Vector3(0.008, 0.14, 0.12)
+
+[sub_resource type="CylinderMesh" id="SoftenerPinkMesh"]
+material = SubResource("SoftenerPinkMat")
+top_radius = 0.055
+bottom_radius = 0.068
+height = 0.24
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="SoftenerSkyMesh"]
+material = SubResource("SoftenerSkyMat")
+top_radius = 0.055
+bottom_radius = 0.068
+height = 0.24
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="BleachBottleMesh"]
+material = SubResource("BleachWhiteMat")
+top_radius = 0.05
+bottom_radius = 0.062
+height = 0.28
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="BottleLabelMesh"]
+material = SubResource("BlankLabelMat")
+size = Vector3(0.012, 0.12, 0.08)
+
+[sub_resource type="BoxMesh" id="SoapBoxMesh"]
+material = SubResource("SoapBoxMat")
+size = Vector3(0.12, 0.24, 0.22)
+
+[sub_resource type="BoxMesh" id="SoapBoxLabelMesh"]
+material = SubResource("BlankLabelMat")
+size = Vector3(0.008, 0.15, 0.16)
+
+[sub_resource type="BoxMesh" id="TubPedestalMesh"]
+material = SubResource("ConcreteTubMat")
+size = Vector3(0.76, 0.56, 0.1)
+
+[sub_resource type="BoxMesh" id="TubBottomMesh"]
+material = SubResource("ConcreteTubInnerMat")
+size = Vector3(0.84, 0.06, 1.14)
+
+[sub_resource type="BoxMesh" id="TubFrontBackWallMesh"]
+material = SubResource("ConcreteTubMat")
+size = Vector3(0.08, 0.34, 1.16)
+
+[sub_resource type="BoxMesh" id="TubSideWallMesh"]
+material = SubResource("ConcreteTubMat")
+size = Vector3(0.86, 0.34, 0.08)
+
+[sub_resource type="BoxMesh" id="TubBacksplashMesh"]
+material = SubResource("ConcreteTubMat")
+size = Vector3(0.06, 0.24, 1.16)
+
+[sub_resource type="BoxMesh" id="TubWashboardSlopeMesh"]
+material = SubResource("ConcreteTubInnerMat")
+size = Vector3(0.32, 0.04, 0.96)
+
+[sub_resource type="BoxMesh" id="TubWashboardRibMesh"]
+material = SubResource("ConcreteTubMat")
+size = Vector3(0.022, 0.018, 0.94)
+
+[sub_resource type="CylinderMesh" id="DrainHoleMesh"]
+material = SubResource("DrainMat")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.012
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="PipeVertMesh"]
+material = SubResource("StainlessDarkMat")
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.3
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="PipeHorizMesh"]
+material = SubResource("StainlessDarkMat")
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.44
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="TubFaucetPipeMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.014
+bottom_radius = 0.014
+height = 0.24
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="TubFaucetNozzleMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.014
+bottom_radius = 0.012
+height = 0.08
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="FaucetValveMesh"]
+material = SubResource("ChromeMat")
+size = Vector3(0.025, 0.022, 0.08)
+
+[sub_resource type="BoxShape3D" id="TubShape"]
+size = Vector3(0.88, 0.92, 1.18)
+
+[sub_resource type="BoxMesh" id="PrepLegMesh"]
+material = SubResource("StainlessDarkMat")
+size = Vector3(0.045, 0.86, 0.045)
+
+[sub_resource type="BoxMesh" id="PrepLowerShelfMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.76, 0.03, 2.54)
+
+[sub_resource type="BoxMesh" id="PrepDeckEndMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.84, 0.055, 0.44)
+
+[sub_resource type="BoxMesh" id="PrepDeckMidMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.84, 0.055, 0.3)
+
+[sub_resource type="BoxMesh" id="PrepDeckRimEdgeMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.14, 0.055, 2.66)
+
+[sub_resource type="BoxMesh" id="PrepBacksplashMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.04, 0.16, 2.66)
+
+[sub_resource type="BoxMesh" id="SinkBasinBottomMesh"]
+material = SubResource("StainlessDarkMat")
+size = Vector3(0.58, 0.03, 0.78)
+
+[sub_resource type="BoxMesh" id="SinkBasinSideXMesh"]
+material = SubResource("StainlessDarkMat")
+size = Vector3(0.025, 0.24, 0.78)
+
+[sub_resource type="BoxMesh" id="SinkBasinSideZMesh"]
+material = SubResource("StainlessDarkMat")
+size = Vector3(0.58, 0.24, 0.025)
+
+[sub_resource type="CylinderMesh" id="GooseneckStemMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.015
+bottom_radius = 0.018
+height = 0.28
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="GooseneckArmMesh"]
+material = SubResource("ChromeMat")
+top_radius = 0.013
+bottom_radius = 0.013
+height = 0.2
+radial_segments = 12
+
+[sub_resource type="BoxMesh" id="PrepTrayMesh"]
+material = SubResource("StainlessMat")
+size = Vector3(0.38, 0.04, 0.52)
+
+[sub_resource type="BoxMesh" id="CuttingBoardMesh"]
+material = SubResource("CuttingBoardMat")
+size = Vector3(0.34, 0.024, 0.36)
+
+[sub_resource type="BoxShape3D" id="PrepCounterShape"]
+size = Vector3(0.86, 0.92, 2.68)
+
+[sub_resource type="CylinderMesh" id="TrashCanMesh"]
+material = SubResource("TrashCanMat")
+top_radius = 0.21
+bottom_radius = 0.18
+height = 0.62
+radial_segments = 24
+
+[sub_resource type="TorusMesh" id="TrashCanRimMesh"]
+material = SubResource("TrashCanMat")
+inner_radius = 0.195
+outer_radius = 0.225
+
+[sub_resource type="CylinderMesh" id="TrashCanInteriorMesh"]
+material = SubResource("TrashCanInteriorMat")
+top_radius = 0.195
+bottom_radius = 0.195
+height = 0.006
+radial_segments = 24
+
+[sub_resource type="CylinderShape3D" id="TrashCanShape"]
+height = 0.62
+radius = 0.22
+
+[sub_resource type="BoxMesh" id="PantryPlinthMesh"]
+material = SubResource("PantryTrimMat")
+size = Vector3(3.56, 0.1, 0.66)
+
+[sub_resource type="BoxMesh" id="PantryBackMesh"]
+material = SubResource("PantryInteriorMat")
+size = Vector3(3.6, 2.12, 0.04)
+
+[sub_resource type="BoxMesh" id="PantrySideMesh"]
+material = SubResource("PantryBodyMat")
+size = Vector3(0.05, 2.12, 0.7)
+
+[sub_resource type="BoxMesh" id="PantryDividerMesh"]
+material = SubResource("PantryInteriorMat")
+size = Vector3(0.04, 2.1, 0.66)
+
+[sub_resource type="BoxMesh" id="PantryTopCrownMesh"]
+material = SubResource("PantryTrimMat")
+size = Vector3(3.66, 0.07, 0.74)
+
+[sub_resource type="BoxMesh" id="PantryShelfMesh"]
+material = SubResource("PantryInteriorMat")
+size = Vector3(3.52, 0.032, 0.64)
+
+[sub_resource type="BoxMesh" id="PantryLowerDoorMesh"]
+material = SubResource("PantryDoorMat")
+size = Vector3(0.85, 0.78, 0.03)
+
+[sub_resource type="BoxMesh" id="PantryGlassStileMesh"]
+material = SubResource("PantryDoorMat")
+size = Vector3(0.07, 1.24, 0.03)
+
+[sub_resource type="BoxMesh" id="PantryGlassRailMesh"]
+material = SubResource("PantryDoorMat")
+size = Vector3(0.71, 0.07, 0.03)
+
+[sub_resource type="BoxMesh" id="PantryGlassPaneMesh"]
+material = SubResource("PantryGlassMat")
+size = Vector3(0.71, 1.1, 0.012)
+
+[sub_resource type="BoxMesh" id="PantryHandleMesh"]
+material = SubResource("ChromeMat")
+size = Vector3(0.024, 0.15, 0.036)
+
+[sub_resource type="CylinderMesh" id="FoodCanRedMesh"]
+material = SubResource("FoodCanRedMat")
+top_radius = 0.052
+bottom_radius = 0.052
+height = 0.13
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="FoodCanGreenMesh"]
+material = SubResource("FoodCanGreenMat")
+top_radius = 0.052
+bottom_radius = 0.052
+height = 0.13
+radial_segments = 14
+
+[sub_resource type="CylinderMesh" id="FoodCanLabelMesh"]
+material = SubResource("BlankLabelMat")
+top_radius = 0.054
+bottom_radius = 0.054
+height = 0.075
+radial_segments = 14
+
+[sub_resource type="BoxMesh" id="FoodBoxTanMesh"]
+material = SubResource("FoodBoxTanMat")
+size = Vector3(0.18, 0.24, 0.11)
+
+[sub_resource type="BoxMesh" id="FoodBoxBlueMesh"]
+material = SubResource("FoodBoxBlueMat")
+size = Vector3(0.16, 0.22, 0.1)
+
+[sub_resource type="BoxMesh" id="FoodBoxLabelMesh"]
+material = SubResource("BlankLabelMat")
+size = Vector3(0.12, 0.12, 0.008)
+
+[sub_resource type="CylinderMesh" id="FoodJarMesh"]
+material = SubResource("FoodJarAmberMat")
+top_radius = 0.06
+bottom_radius = 0.068
+height = 0.21
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="FoodJarLidMesh"]
+material = SubResource("PantryTrimMat")
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.028
+radial_segments = 16
+
+[sub_resource type="BoxShape3D" id="PantryShape"]
+size = Vector3(3.66, 2.26, 0.74)
+
+[node name="KitchenIntact" type="Node3D"]
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.935, -0.1, 5.41)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/Floor"]
+mesh = SubResource("FloorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Ceiling" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.935, 3, 5.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/Ceiling"]
+mesh = SubResource("CeilingMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/Ceiling"]
+shape = SubResource("CeilingShape")
+
+[node name="EastWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(5.57, 1.45, 5.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EastWall"]
+mesh = SubResource("EastWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EastWall"]
+shape = SubResource("EastWallShape")
+
+[node name="NorthWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.845, 1.45, 0.12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/NorthWall"]
+mesh = SubResource("NorthSouthWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/NorthWall"]
+shape = SubResource("NorthSouthWallShape")
+
+[node name="SouthWall" type="StaticBody3D" parent="Structure"]
+position = Vector3(2.845, 1.45, 10.72)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/SouthWall"]
+mesh = SubResource("NorthSouthWallMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/SouthWall"]
+shape = SubResource("NorthSouthWallShape")
+
+[node name="EntryNorth" type="StaticBody3D" parent="Structure"]
+position = Vector3(0.12, 1.45, 3.205)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EntryNorth"]
+mesh = SubResource("EntryNorthMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EntryNorth"]
+shape = SubResource("EntryNorthShape")
+
+[node name="EntrySouth" type="StaticBody3D" parent="Structure"]
+position = Vector3(0.12, 1.45, 9.665)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/EntrySouth"]
+mesh = SubResource("EntrySouthMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/EntrySouth"]
+shape = SubResource("EntrySouthShape")
+
+[node name="OverDoor" type="StaticBody3D" parent="Structure"]
+position = Vector3(0.12, 2.525, 7.45)
+
+[node name="Mesh" type="MeshInstance3D" parent="Structure/OverDoor"]
+mesh = SubResource("OverDoorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Structure/OverDoor"]
+shape = SubResource("OverDoorShape")
+
+[node name="Baseboards" type="Node3D" parent="Structure"]
+
+[node name="North" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(2.845, 0.05, 0.252)
+mesh = SubResource("BaseboardNorthSouthMesh")
+
+[node name="South" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(2.845, 0.05, 10.588)
+mesh = SubResource("BaseboardNorthSouthMesh")
+
+[node name="East" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(5.438, 0.05, 5.42)
+mesh = SubResource("BaseboardEastMesh")
+
+[node name="WestNorth" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(0.252, 0.05, 3.325)
+mesh = SubResource("BaseboardWestNorthMesh")
+
+[node name="WestSouth" type="MeshInstance3D" parent="Structure/Baseboards"]
+position = Vector3(0.252, 0.05, 9.545)
+mesh = SubResource("BaseboardWestSouthMesh")
+
+[node name="Doorway" type="Node3D" parent="."]
+
+[node name="KitchenDoubleDoor" parent="Doorway" instance=ExtResource("KitchenDoorScene")]
+position = Vector3(0.12, 0, 7.45)
+rotation = Vector3(0, -1.5707963, 0)
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="KitchenFixtureNorth" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(2.85, 2.87, 3.0)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="KitchenLampNorth" type="OmniLight3D" parent="Lighting"]
+position = Vector3(2.85, 2.66, 3.0)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 8.5
+
+[node name="KitchenFixtureSouth" type="MeshInstance3D" parent="Lighting"]
+position = Vector3(2.85, 2.87, 7.6)
+cast_shadow = 0
+mesh = SubResource("LampFixtureMesh")
+
+[node name="KitchenLampSouth" type="OmniLight3D" parent="Lighting"]
+position = Vector3(2.85, 2.66, 7.6)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 8.5
+
+[node name="LightSwitch" type="Node3D" parent="."]
+position = Vector3(0.24, 1.15, 6.18)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("SwitchScript")
+target_light_path = NodePath("../Lighting/KitchenLampNorth")
+additional_light_paths = Array[NodePath]([NodePath("../Lighting/KitchenLampSouth")])
+fixture_mesh_path = NodePath("../Lighting/KitchenFixtureNorth")
+additional_fixture_paths = Array[NodePath]([NodePath("../Lighting/KitchenFixtureSouth")])
+
+[node name="Plate" type="MeshInstance3D" parent="LightSwitch"]
+position = Vector3(0, 0, 0.006)
+mesh = SubResource("SwitchPlateMesh")
+
+[node name="Rocker" type="MeshInstance3D" parent="LightSwitch"]
+position = Vector3(0, 0, 0.015)
+mesh = SubResource("SwitchRockerMesh")
+
+[node name="InteractionBody" type="StaticBody3D" parent="LightSwitch"]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LightSwitch/InteractionBody"]
+position = Vector3(0, 0, 0.04)
+shape = SubResource("SwitchInteractShape")
+
+[node name="Appliances" type="Node3D" parent="."]
+
+[node name="WashingMachine" type="StaticBody3D" parent="Appliances"]
+position = Vector3(1.42, 0, 0.72)
+
+[node name="Plinth" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.044, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 0.088, 0.78)
+mesh = ExtResource("Housing")
+material_override = SubResource("WasherGasket")
+
+[node name="Cabinet" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.397, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.055, 0.657, 0.83)
+mesh = ExtResource("Housing")
+material_override = SubResource("ApplianceWhiteMat")
+
+[node name="SideLeft" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(-0.512, 0.828, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.031, 0.212, 0.819)
+mesh = ExtResource("Housing")
+material_override = SubResource("ApplianceWhiteMat")
+
+[node name="SideRight" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0.512, 0.828, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.031, 0.212, 0.819)
+mesh = ExtResource("Housing")
+material_override = SubResource("ApplianceWhiteMat")
+
+[node name="FrontApron" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.828, 0.403)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.052, 0.212, 0.031)
+mesh = ExtResource("Housing")
+material_override = SubResource("ApplianceWhiteMat")
+
+[node name="RearApron" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.828, -0.403)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.052, 0.212, 0.031)
+mesh = ExtResource("Housing")
+material_override = SubResource("ApplianceWhiteMat")
+
+[node name="TopDeck" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.942, 0.073)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = ExtResource("Deck")
+material_override = SubResource("ApplianceWhiteMat")
+
+[node name="InnerBasket" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.852, 0.073)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Basket")
+material_override = SubResource("BasketSteel")
+
+[node name="WashPlate" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.821, 0.073)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("Pulsator")
+material_override = SubResource("ApplianceWhiteMat")
+
+[node name="WindowSeal" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.958, 0.073)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("LidRim")
+material_override = SubResource("WasherGasket")
+
+[node name="Lid" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.961, 0.073)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+mesh = SubResource("LidGlass")
+material_override = SubResource("WasherGlass")
+
+[node name="LipGrip" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.964, 0.357)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.195, 0.018, 0.034)
+mesh = ExtResource("Housing")
+material_override = SubResource("WasherGasket")
+
+[node name="Console" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 1.015, -0.309)
+rotation = Vector3(-0.26, 0, 0)
+scale = Vector3(1.045, 0.164, 0.18)
+mesh = ExtResource("Housing")
+material_override = SubResource("ApplianceWhiteMat")
+
+[node name="ControlFace" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 1.035, -0.226)
+rotation = Vector3(-0.26, 0, 0)
+scale = Vector3(0.97, 0.115, 0.019)
+mesh = ExtResource("Housing")
+material_override = SubResource("WasherGasket")
+
+[node name="Selector0" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(-0.35, 1.047, -0.206)
+rotation = Vector3(1.31, 0, 0)
+scale = Vector3(1.16, 1.1, 1.16)
+mesh = SubResource("DialKnobMesh")
+material_override = SubResource("ChromeMat")
+
+[node name="Pointer0" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(-0.35, 1.057, -0.189)
+rotation = Vector3(-0.26, 0, 0)
+scale = Vector3(0.005, 0.018, 0.003)
+mesh = ExtResource("Housing")
+material_override = SubResource("WasherGasket")
+
+[node name="Legend0" type="Label3D" parent="Appliances/WashingMachine"]
+position = Vector3(-0.261, 1.044, -0.209)
+rotation = Vector3(-0.26, 0, 0)
+text = "CICLO"
+font_size = 32
+pixel_size = 0.00049
+outline_size = 0
+
+[node name="Selector1" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(-0.12, 1.047, -0.206)
+rotation = Vector3(1.31, 0, 0)
+scale = Vector3(1.16, 1.1, 1.16)
+mesh = SubResource("DialKnobMesh")
+material_override = SubResource("ChromeMat")
+
+[node name="Pointer1" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(-0.12, 1.057, -0.189)
+rotation = Vector3(-0.26, 0, 0)
+scale = Vector3(0.005, 0.018, 0.003)
+mesh = ExtResource("Housing")
+material_override = SubResource("WasherGasket")
+
+[node name="Legend1" type="Label3D" parent="Appliances/WashingMachine"]
+position = Vector3(-0.031, 1.044, -0.209)
+rotation = Vector3(-0.26, 0, 0)
+text = "NÍVEL"
+font_size = 32
+pixel_size = 0.00049
+outline_size = 0
+
+[node name="Display" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0.193, 1.042, -0.21)
+rotation = Vector3(-0.26, 0, 0)
+scale = Vector3(0.14, 0.064, 0.011)
+mesh = ExtResource("Housing")
+material_override = SubResource("WasherAccent")
+
+[node name="Timer" type="Label3D" parent="Appliances/WashingMachine"]
+position = Vector3(0.193, 1.042, -0.201)
+rotation = Vector3(-0.26, 0, 0)
+text = "0:42"
+font_size = 36
+pixel_size = 0.0009
+outline_size = 0
+
+[node name="StartButton" type="MeshInstance3D" parent="Appliances/WashingMachine"]
+position = Vector3(0.37, 1.041, -0.212)
+rotation = Vector3(-0.26, 0, 0)
+scale = Vector3(0.073, 0.039, 0.021)
+mesh = ExtResource("Housing")
+material_override = SubResource("WasherAccent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Appliances/WashingMachine"]
+position = Vector3(0, 0.53, 0)
+shape = SubResource("ApplianceShape")
+
+[node name="DryerMachine" type="StaticBody3D" parent="Appliances"]
+position = Vector3(2.54, 0, 0.72)
+
+[node name="Body" type="MeshInstance3D" parent="Appliances/DryerMachine"]
+position = Vector3(0, 0.47, 0)
+mesh = SubResource("ApplianceBodyMesh")
+
+[node name="TopFascia" type="MeshInstance3D" parent="Appliances/DryerMachine"]
+position = Vector3(0, 0.85, 0.422)
+mesh = SubResource("DryerFasciaMesh")
+
+[node name="CondenserDrawer" type="MeshInstance3D" parent="Appliances/DryerMachine"]
+position = Vector3(-0.33, 0.85, 0.426)
+mesh = SubResource("DryerDrawerMesh")
+
+[node name="DialKnob" type="MeshInstance3D" parent="Appliances/DryerMachine"]
+position = Vector3(0.08, 0.85, 0.435)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("DialKnobMesh")
+
+[node name="LedStatus" type="MeshInstance3D" parent="Appliances/DryerMachine"]
+position = Vector3(0.32, 0.85, 0.428)
+mesh = SubResource("LedIndicatorMesh")
+
+[node name="DoorRing" type="MeshInstance3D" parent="Appliances/DryerMachine"]
+position = Vector3(0, 0.44, 0.425)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("DryerDoorOuterMesh")
+
+[node name="DoorGlass" type="MeshInstance3D" parent="Appliances/DryerMachine"]
+position = Vector3(0, 0.44, 0.43)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("DryerDoorGlassMesh")
+
+[node name="DoorLatch" type="MeshInstance3D" parent="Appliances/DryerMachine"]
+position = Vector3(0.29, 0.44, 0.445)
+mesh = SubResource("DryerDoorLatchMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Appliances/DryerMachine"]
+position = Vector3(0, 0.53, 0)
+shape = SubResource("ApplianceShape")
+
+[node name="Dishwasher" type="StaticBody3D" parent="Appliances"]
+position = Vector3(3.66, 0, 0.72)
+
+[node name="Body" type="MeshInstance3D" parent="Appliances/Dishwasher"]
+position = Vector3(0, 0.47, 0)
+mesh = SubResource("DishwasherBodyMesh")
+
+[node name="Plinth" type="MeshInstance3D" parent="Appliances/Dishwasher"]
+position = Vector3(0, 0.05, 0.01)
+mesh = SubResource("DishwasherPlinthMesh")
+
+[node name="ControlBar" type="MeshInstance3D" parent="Appliances/Dishwasher"]
+position = Vector3(0, 0.88, 0.42)
+mesh = SubResource("DishwasherControlBarMesh")
+
+[node name="LedIndicator" type="MeshInstance3D" parent="Appliances/Dishwasher"]
+position = Vector3(0.36, 0.88, 0.428)
+mesh = SubResource("LedIndicatorMesh")
+
+[node name="DoorSeam" type="MeshInstance3D" parent="Appliances/Dishwasher"]
+position = Vector3(0, 0.81, 0.42)
+mesh = SubResource("DishwasherSeamMesh")
+
+[node name="HandleBar" type="MeshInstance3D" parent="Appliances/Dishwasher"]
+position = Vector3(0, 0.74, 0.46)
+mesh = SubResource("DishwasherHandleBarMesh")
+
+[node name="HandlePostL" type="MeshInstance3D" parent="Appliances/Dishwasher"]
+position = Vector3(-0.28, 0.74, 0.435)
+mesh = SubResource("DishwasherHandlePostMesh")
+
+[node name="HandlePostR" type="MeshInstance3D" parent="Appliances/Dishwasher"]
+position = Vector3(0.28, 0.74, 0.435)
+mesh = SubResource("DishwasherHandlePostMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Appliances/Dishwasher"]
+position = Vector3(0, 0.53, 0)
+shape = SubResource("ApplianceShape")
+
+[node name="Furniture" type="Node3D" parent="."]
+
+[node name="CleaningShelf" type="StaticBody3D" parent="Furniture"]
+position = Vector3(0.54, 0, 2.7)
+
+[node name="PostNW" type="MeshInstance3D" parent="Furniture/CleaningShelf"]
+position = Vector3(-0.22, 0.93, -0.89)
+mesh = SubResource("ShelfPostMesh")
+
+[node name="PostNE" type="MeshInstance3D" parent="Furniture/CleaningShelf"]
+position = Vector3(0.22, 0.93, -0.89)
+mesh = SubResource("ShelfPostMesh")
+
+[node name="PostSW" type="MeshInstance3D" parent="Furniture/CleaningShelf"]
+position = Vector3(-0.22, 0.93, 0.89)
+mesh = SubResource("ShelfPostMesh")
+
+[node name="PostSE" type="MeshInstance3D" parent="Furniture/CleaningShelf"]
+position = Vector3(0.22, 0.93, 0.89)
+mesh = SubResource("ShelfPostMesh")
+
+[node name="Shelf1" type="MeshInstance3D" parent="Furniture/CleaningShelf"]
+position = Vector3(0, 0.16, 0)
+mesh = SubResource("ShelfDeckMesh")
+
+[node name="Shelf2" type="MeshInstance3D" parent="Furniture/CleaningShelf"]
+position = Vector3(0, 0.68, 0)
+mesh = SubResource("ShelfDeckMesh")
+
+[node name="Shelf3" type="MeshInstance3D" parent="Furniture/CleaningShelf"]
+position = Vector3(0, 1.22, 0)
+mesh = SubResource("ShelfDeckMesh")
+
+[node name="Shelf4" type="MeshInstance3D" parent="Furniture/CleaningShelf"]
+position = Vector3(0, 1.76, 0)
+mesh = SubResource("ShelfDeckMesh")
+
+[node name="Products" type="Node3D" parent="Furniture/CleaningShelf"]
+
+[node name="DetergentBlue1" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.02, 1.236, -0.62)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentBlue1"]
+position = Vector3(0, 0.125, 0)
+mesh = SubResource("JugBodyBlueMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentBlue1"]
+position = Vector3(0, 0.27, -0.04)
+mesh = SubResource("JugCapRedMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentBlue1"]
+position = Vector3(0.072, 0.125, 0)
+mesh = SubResource("JugLabelMesh")
+
+[node name="DetergentBlue2" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.01, 1.236, -0.36)
+rotation = Vector3(0, 0.12, 0)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentBlue2"]
+position = Vector3(0, 0.125, 0)
+mesh = SubResource("JugBodyBlueMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentBlue2"]
+position = Vector3(0, 0.27, -0.04)
+mesh = SubResource("JugCapRedMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentBlue2"]
+position = Vector3(0.072, 0.125, 0)
+mesh = SubResource("JugLabelMesh")
+
+[node name="DetergentGreen1" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.03, 1.236, -0.04)
+rotation = Vector3(0, -0.08, 0)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentGreen1"]
+position = Vector3(0, 0.125, 0)
+mesh = SubResource("JugBodyGreenMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentGreen1"]
+position = Vector3(0, 0.27, 0.03)
+mesh = SubResource("JugCapBlueMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentGreen1"]
+position = Vector3(0.072, 0.125, 0)
+mesh = SubResource("JugLabelMesh")
+
+[node name="SoapBox1" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.02, 1.236, 0.34)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoapBox1"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("SoapBoxMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoapBox1"]
+position = Vector3(0.062, 0.12, 0)
+mesh = SubResource("SoapBoxLabelMesh")
+
+[node name="SoapBox2" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.01, 1.236, 0.62)
+rotation = Vector3(0, -0.1, 0)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoapBox2"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("SoapBoxMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoapBox2"]
+position = Vector3(0.062, 0.12, 0)
+mesh = SubResource("SoapBoxLabelMesh")
+
+[node name="SoftenerPink1" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.04, 0.696, -0.66)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoftenerPink1"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("SoftenerPinkMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoftenerPink1"]
+position = Vector3(0, 0.255, 0)
+mesh = SubResource("JugCapRedMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoftenerPink1"]
+position = Vector3(0.062, 0.115, 0)
+mesh = SubResource("BottleLabelMesh")
+
+[node name="SoftenerSky1" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.02, 0.696, -0.46)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoftenerSky1"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("SoftenerSkyMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoftenerSky1"]
+position = Vector3(0, 0.255, 0)
+mesh = SubResource("JugCapBlueMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoftenerSky1"]
+position = Vector3(0.062, 0.115, 0)
+mesh = SubResource("BottleLabelMesh")
+
+[node name="SoftenerSky2" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.03, 0.696, -0.26)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoftenerSky2"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("SoftenerSkyMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoftenerSky2"]
+position = Vector3(0, 0.255, 0)
+mesh = SubResource("JugCapBlueMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/SoftenerSky2"]
+position = Vector3(0.062, 0.115, 0)
+mesh = SubResource("BottleLabelMesh")
+
+[node name="Bleach1" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.04, 0.696, 0.12)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/Bleach1"]
+position = Vector3(0, 0.14, 0)
+mesh = SubResource("BleachBottleMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/Bleach1"]
+position = Vector3(0, 0.295, 0)
+mesh = SubResource("JugCapRedMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/Bleach1"]
+position = Vector3(0.056, 0.13, 0)
+mesh = SubResource("BottleLabelMesh")
+
+[node name="Bleach2" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.02, 0.696, 0.32)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/Bleach2"]
+position = Vector3(0, 0.14, 0)
+mesh = SubResource("BleachBottleMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/Bleach2"]
+position = Vector3(0, 0.295, 0)
+mesh = SubResource("JugCapRedMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/Bleach2"]
+position = Vector3(0.056, 0.13, 0)
+mesh = SubResource("BottleLabelMesh")
+
+[node name="DetergentYellow1" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.02, 0.696, 0.62)
+rotation = Vector3(0, 0.16, 0)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentYellow1"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("JugBodyYellowMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentYellow1"]
+position = Vector3(0, 0.255, -0.03)
+mesh = SubResource("JugCapBlueMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/DetergentYellow1"]
+position = Vector3(0.068, 0.12, 0)
+mesh = SubResource("JugLabelMesh")
+
+[node name="LowerJug1" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.02, 0.176, -0.52)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/LowerJug1"]
+position = Vector3(0, 0.125, 0)
+mesh = SubResource("JugBodyGreenMesh")
+
+[node name="Cap" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/LowerJug1"]
+position = Vector3(0, 0.27, 0.03)
+mesh = SubResource("JugCapBlueMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/LowerJug1"]
+position = Vector3(0.072, 0.125, 0)
+mesh = SubResource("JugLabelMesh")
+
+[node name="LowerBox1" type="Node3D" parent="Furniture/CleaningShelf/Products"]
+position = Vector3(0.02, 0.176, 0.45)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/LowerBox1"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("SoapBoxMesh")
+
+[node name="BlankLabel" type="MeshInstance3D" parent="Furniture/CleaningShelf/Products/LowerBox1"]
+position = Vector3(0.062, 0.12, 0)
+mesh = SubResource("SoapBoxLabelMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CleaningShelf"]
+position = Vector3(0, 0.94, 0)
+shape = SubResource("ShelfShape")
+
+[node name="LaundryTub" type="StaticBody3D" parent="Furniture"]
+position = Vector3(5.0, 0, 2.54)
+
+[node name="PedestalNorth" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.02, 0.28, -0.46)
+mesh = SubResource("TubPedestalMesh")
+
+[node name="PedestalSouth" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.02, 0.28, 0.46)
+mesh = SubResource("TubPedestalMesh")
+
+[node name="BasinBottom" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0, 0.59, 0)
+mesh = SubResource("TubBottomMesh")
+
+[node name="FrontWall" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(-0.39, 0.73, 0)
+mesh = SubResource("TubFrontBackWallMesh")
+
+[node name="BackWall" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.39, 0.73, 0)
+mesh = SubResource("TubFrontBackWallMesh")
+
+[node name="NorthWall" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0, 0.73, -0.54)
+mesh = SubResource("TubSideWallMesh")
+
+[node name="SouthWall" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0, 0.73, 0.54)
+mesh = SubResource("TubSideWallMesh")
+
+[node name="Backsplash" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.41, 1.0, 0)
+mesh = SubResource("TubBacksplashMesh")
+
+[node name="WashboardSlope" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(-0.21, 0.72, 0)
+rotation = Vector3(0, 0, -0.62)
+mesh = SubResource("TubWashboardSlopeMesh")
+
+[node name="WashboardRib1" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(-0.31, 0.805, 0)
+rotation = Vector3(0, 0, -0.62)
+mesh = SubResource("TubWashboardRibMesh")
+
+[node name="WashboardRib2" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(-0.26, 0.77, 0)
+rotation = Vector3(0, 0, -0.62)
+mesh = SubResource("TubWashboardRibMesh")
+
+[node name="WashboardRib3" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(-0.21, 0.735, 0)
+rotation = Vector3(0, 0, -0.62)
+mesh = SubResource("TubWashboardRibMesh")
+
+[node name="WashboardRib4" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(-0.16, 0.7, 0)
+rotation = Vector3(0, 0, -0.62)
+mesh = SubResource("TubWashboardRibMesh")
+
+[node name="WashboardRib5" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(-0.11, 0.665, 0)
+rotation = Vector3(0, 0, -0.62)
+mesh = SubResource("TubWashboardRibMesh")
+
+[node name="Drain" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.14, 0.622, 0)
+mesh = SubResource("DrainHoleMesh")
+
+[node name="DrainPipeVert" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.14, 0.42, 0)
+mesh = SubResource("PipeVertMesh")
+
+[node name="DrainPipeWall" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.32, 0.28, 0)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("PipeHorizMesh")
+
+[node name="FaucetPipe" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.31, 1.04, 0)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("TubFaucetPipeMesh")
+
+[node name="FaucetNozzle" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.2, 1.01, 0)
+mesh = SubResource("TubFaucetNozzleMesh")
+
+[node name="FaucetValve" type="MeshInstance3D" parent="Furniture/LaundryTub"]
+position = Vector3(0.35, 1.075, 0)
+mesh = SubResource("FaucetValveMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/LaundryTub"]
+position = Vector3(0, 0.46, 0)
+shape = SubResource("TubShape")
+
+[node name="KitchenTrashCan" type="StaticBody3D" parent="Furniture"]
+position = Vector3(5.08, 0, 5.45)
+
+[node name="Body" type="MeshInstance3D" parent="Furniture/KitchenTrashCan"]
+position = Vector3(0, 0.31, 0)
+mesh = SubResource("TrashCanMesh")
+
+[node name="Rim" type="MeshInstance3D" parent="Furniture/KitchenTrashCan"]
+position = Vector3(0, 0.62, 0)
+mesh = SubResource("TrashCanRimMesh")
+
+[node name="InteriorTop" type="MeshInstance3D" parent="Furniture/KitchenTrashCan"]
+position = Vector3(0, 0.621, 0)
+mesh = SubResource("TrashCanInteriorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/KitchenTrashCan"]
+position = Vector3(0, 0.31, 0)
+shape = SubResource("TrashCanShape")
+
+[node name="PrepSinkCounter" type="StaticBody3D" parent="Furniture"]
+position = Vector3(5.0, 0, 7.35)
+
+[node name="LegNW" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(-0.37, 0.43, -1.26)
+mesh = SubResource("PrepLegMesh")
+
+[node name="LegNE" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.37, 0.43, -1.26)
+mesh = SubResource("PrepLegMesh")
+
+[node name="LegMidW" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(-0.37, 0.43, 0)
+mesh = SubResource("PrepLegMesh")
+
+[node name="LegMidE" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.37, 0.43, 0)
+mesh = SubResource("PrepLegMesh")
+
+[node name="LegSW" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(-0.37, 0.43, 1.26)
+mesh = SubResource("PrepLegMesh")
+
+[node name="LegSE" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.37, 0.43, 1.26)
+mesh = SubResource("PrepLegMesh")
+
+[node name="LowerShelf" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("PrepLowerShelfMesh")
+
+[node name="DeckNorthEnd" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.875, -1.11)
+mesh = SubResource("PrepDeckEndMesh")
+
+[node name="DeckCenterDivider" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.875, 0)
+mesh = SubResource("PrepDeckMidMesh")
+
+[node name="DeckSouthEnd" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.875, 1.11)
+mesh = SubResource("PrepDeckEndMesh")
+
+[node name="DeckFrontRim" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(-0.35, 0.875, 0)
+mesh = SubResource("PrepDeckRimEdgeMesh")
+
+[node name="DeckBackRim" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.35, 0.875, 0)
+mesh = SubResource("PrepDeckRimEdgeMesh")
+
+[node name="Backsplash" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.41, 0.98, 0)
+mesh = SubResource("PrepBacksplashMesh")
+
+[node name="NorthBasinBottom" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.64, -0.52)
+mesh = SubResource("SinkBasinBottomMesh")
+
+[node name="NorthBasinFront" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(-0.28, 0.76, -0.52)
+mesh = SubResource("SinkBasinSideXMesh")
+
+[node name="NorthBasinBack" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.28, 0.76, -0.52)
+mesh = SubResource("SinkBasinSideXMesh")
+
+[node name="NorthBasinN" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.76, -0.9)
+mesh = SubResource("SinkBasinSideZMesh")
+
+[node name="NorthBasinS" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.76, -0.14)
+mesh = SubResource("SinkBasinSideZMesh")
+
+[node name="NorthDrain" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.05, 0.658, -0.52)
+mesh = SubResource("DrainHoleMesh")
+
+[node name="SouthBasinBottom" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.64, 0.52)
+mesh = SubResource("SinkBasinBottomMesh")
+
+[node name="SouthBasinFront" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(-0.28, 0.76, 0.52)
+mesh = SubResource("SinkBasinSideXMesh")
+
+[node name="SouthBasinBack" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.28, 0.76, 0.52)
+mesh = SubResource("SinkBasinSideXMesh")
+
+[node name="SouthBasinN" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.76, 0.14)
+mesh = SubResource("SinkBasinSideZMesh")
+
+[node name="SouthBasinS" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.76, 0.9)
+mesh = SubResource("SinkBasinSideZMesh")
+
+[node name="SouthDrain" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.05, 0.658, 0.52)
+mesh = SubResource("DrainHoleMesh")
+
+[node name="FaucetNorthStem" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.35, 1.03, -0.52)
+mesh = SubResource("GooseneckStemMesh")
+
+[node name="FaucetNorthArm" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.26, 1.16, -0.52)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("GooseneckArmMesh")
+
+[node name="FaucetNorthNozzle" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.17, 1.12, -0.52)
+mesh = SubResource("TubFaucetNozzleMesh")
+
+[node name="FaucetSouthStem" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.35, 1.03, 0.52)
+mesh = SubResource("GooseneckStemMesh")
+
+[node name="FaucetSouthArm" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.26, 1.16, 0.52)
+rotation = Vector3(0, 0, 1.5707963)
+mesh = SubResource("GooseneckArmMesh")
+
+[node name="FaucetSouthNozzle" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0.17, 1.12, 0.52)
+mesh = SubResource("TubFaucetNozzleMesh")
+
+[node name="CuttingBoard" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(-0.04, 0.915, 1.12)
+rotation = Vector3(0, 0.08, 0)
+mesh = SubResource("CuttingBoardMesh")
+
+[node name="LowerTray1" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.255, -0.58)
+mesh = SubResource("PrepTrayMesh")
+
+[node name="LowerTray2" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.305, -0.56)
+mesh = SubResource("PrepTrayMesh")
+
+[node name="LowerTray3" type="MeshInstance3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.255, 0.55)
+mesh = SubResource("PrepTrayMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/PrepSinkCounter"]
+position = Vector3(0, 0.46, 0)
+shape = SubResource("PrepCounterShape")
+
+[node name="PantryCabinet" type="StaticBody3D" parent="Furniture"]
+position = Vector3(2.85, 0, 10.2)
+
+[node name="Plinth" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0, 0.05, 0.01)
+mesh = SubResource("PantryPlinthMesh")
+
+[node name="BackPanel" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0, 1.16, 0.33)
+mesh = SubResource("PantryBackMesh")
+
+[node name="LeftSide" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(-1.775, 1.16, 0)
+mesh = SubResource("PantrySideMesh")
+
+[node name="RightSide" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(1.775, 1.16, 0)
+mesh = SubResource("PantrySideMesh")
+
+[node name="CenterDivider" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0, 1.16, 0)
+mesh = SubResource("PantryDividerMesh")
+
+[node name="TopCrown" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0, 2.24, 0)
+mesh = SubResource("PantryTopCrownMesh")
+
+[node name="ShelfBottom" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0, 0.115, 0)
+mesh = SubResource("PantryShelfMesh")
+
+[node name="ShelfMidCounter" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0, 0.92, 0)
+mesh = SubResource("PantryShelfMesh")
+
+[node name="ShelfUpper1" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0, 1.34, 0)
+mesh = SubResource("PantryShelfMesh")
+
+[node name="ShelfUpper2" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0, 1.76, 0)
+mesh = SubResource("PantryShelfMesh")
+
+[node name="LowerDoor1" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(-1.32, 0.51, -0.355)
+mesh = SubResource("PantryLowerDoorMesh")
+
+[node name="LowerDoor2" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(-0.45, 0.51, -0.355)
+mesh = SubResource("PantryLowerDoorMesh")
+
+[node name="LowerDoor3" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0.45, 0.51, -0.355)
+mesh = SubResource("PantryLowerDoorMesh")
+
+[node name="LowerDoor4" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(1.32, 0.51, -0.355)
+mesh = SubResource("PantryLowerDoorMesh")
+
+[node name="LowerHandle1" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(-0.96, 0.72, -0.38)
+mesh = SubResource("PantryHandleMesh")
+
+[node name="LowerHandle2" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(-0.81, 0.72, -0.38)
+mesh = SubResource("PantryHandleMesh")
+
+[node name="LowerHandle3" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0.81, 0.72, -0.38)
+mesh = SubResource("PantryHandleMesh")
+
+[node name="LowerHandle4" type="MeshInstance3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0.96, 0.72, -0.38)
+mesh = SubResource("PantryHandleMesh")
+
+[node name="UpperDoor1" type="Node3D" parent="Furniture/PantryCabinet"]
+position = Vector3(-1.32, 1.57, -0.355)
+
+[node name="StileL" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor1"]
+position = Vector3(-0.39, 0, 0)
+mesh = SubResource("PantryGlassStileMesh")
+
+[node name="StileR" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor1"]
+position = Vector3(0.39, 0, 0)
+mesh = SubResource("PantryGlassStileMesh")
+
+[node name="RailTop" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor1"]
+position = Vector3(0, 0.585, 0)
+mesh = SubResource("PantryGlassRailMesh")
+
+[node name="RailBot" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor1"]
+position = Vector3(0, -0.585, 0)
+mesh = SubResource("PantryGlassRailMesh")
+
+[node name="Glass" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor1"]
+cast_shadow = 0
+mesh = SubResource("PantryGlassPaneMesh")
+
+[node name="Handle" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor1"]
+position = Vector3(0.36, -0.32, -0.025)
+mesh = SubResource("PantryHandleMesh")
+
+[node name="UpperDoor2" type="Node3D" parent="Furniture/PantryCabinet"]
+position = Vector3(-0.45, 1.57, -0.355)
+
+[node name="StileL" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor2"]
+position = Vector3(-0.39, 0, 0)
+mesh = SubResource("PantryGlassStileMesh")
+
+[node name="StileR" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor2"]
+position = Vector3(0.39, 0, 0)
+mesh = SubResource("PantryGlassStileMesh")
+
+[node name="RailTop" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor2"]
+position = Vector3(0, 0.585, 0)
+mesh = SubResource("PantryGlassRailMesh")
+
+[node name="RailBot" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor2"]
+position = Vector3(0, -0.585, 0)
+mesh = SubResource("PantryGlassRailMesh")
+
+[node name="Glass" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor2"]
+cast_shadow = 0
+mesh = SubResource("PantryGlassPaneMesh")
+
+[node name="Handle" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor2"]
+position = Vector3(-0.36, -0.32, -0.025)
+mesh = SubResource("PantryHandleMesh")
+
+[node name="UpperDoor3" type="Node3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0.45, 1.57, -0.355)
+
+[node name="StileL" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor3"]
+position = Vector3(-0.39, 0, 0)
+mesh = SubResource("PantryGlassStileMesh")
+
+[node name="StileR" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor3"]
+position = Vector3(0.39, 0, 0)
+mesh = SubResource("PantryGlassStileMesh")
+
+[node name="RailTop" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor3"]
+position = Vector3(0, 0.585, 0)
+mesh = SubResource("PantryGlassRailMesh")
+
+[node name="RailBot" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor3"]
+position = Vector3(0, -0.585, 0)
+mesh = SubResource("PantryGlassRailMesh")
+
+[node name="Glass" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor3"]
+cast_shadow = 0
+mesh = SubResource("PantryGlassPaneMesh")
+
+[node name="Handle" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor3"]
+position = Vector3(0.36, -0.32, -0.025)
+mesh = SubResource("PantryHandleMesh")
+
+[node name="UpperDoor4" type="Node3D" parent="Furniture/PantryCabinet"]
+position = Vector3(1.32, 1.57, -0.355)
+
+[node name="StileL" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor4"]
+position = Vector3(-0.39, 0, 0)
+mesh = SubResource("PantryGlassStileMesh")
+
+[node name="StileR" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor4"]
+position = Vector3(0.39, 0, 0)
+mesh = SubResource("PantryGlassStileMesh")
+
+[node name="RailTop" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor4"]
+position = Vector3(0, 0.585, 0)
+mesh = SubResource("PantryGlassRailMesh")
+
+[node name="RailBot" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor4"]
+position = Vector3(0, -0.585, 0)
+mesh = SubResource("PantryGlassRailMesh")
+
+[node name="Glass" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor4"]
+cast_shadow = 0
+mesh = SubResource("PantryGlassPaneMesh")
+
+[node name="Handle" type="MeshInstance3D" parent="Furniture/PantryCabinet/UpperDoor4"]
+position = Vector3(-0.36, -0.32, -0.025)
+mesh = SubResource("PantryHandleMesh")
+
+[node name="FoodSupplies" type="Node3D" parent="Furniture/PantryCabinet"]
+
+[node name="CanRow1A" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-1.46, 0.936, -0.1)
+
+[node name="Can" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/CanRow1A"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanRedMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/CanRow1A"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanLabelMesh")
+
+[node name="CanRow1B" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-1.31, 0.936, -0.12)
+
+[node name="Can" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/CanRow1B"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanRedMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/CanRow1B"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanLabelMesh")
+
+[node name="CanRow1C" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-1.16, 0.936, -0.09)
+
+[node name="Can" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/CanRow1C"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanGreenMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/CanRow1C"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanLabelMesh")
+
+[node name="CanRow1D" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-1.01, 0.936, -0.11)
+
+[node name="Can" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/CanRow1D"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanGreenMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/CanRow1D"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanLabelMesh")
+
+[node name="FoodBox1" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-0.66, 0.936, -0.08)
+
+[node name="Box" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/FoodBox1"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("FoodBoxTanMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/FoodBox1"]
+position = Vector3(0, 0.13, -0.058)
+mesh = SubResource("FoodBoxLabelMesh")
+
+[node name="FoodBox2" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-0.42, 0.936, -0.1)
+rotation = Vector3(0, 0.08, 0)
+
+[node name="Box" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/FoodBox2"]
+position = Vector3(0, 0.11, 0)
+mesh = SubResource("FoodBoxBlueMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/FoodBox2"]
+position = Vector3(0, 0.12, -0.053)
+mesh = SubResource("FoodBoxLabelMesh")
+
+[node name="Jar1" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(0.32, 0.936, -0.1)
+
+[node name="Jar" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/Jar1"]
+position = Vector3(0, 0.105, 0)
+mesh = SubResource("FoodJarMesh")
+
+[node name="Lid" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/Jar1"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("FoodJarLidMesh")
+
+[node name="Jar2" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(0.54, 0.936, -0.08)
+
+[node name="Jar" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/Jar2"]
+position = Vector3(0, 0.105, 0)
+mesh = SubResource("FoodJarMesh")
+
+[node name="Lid" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/Jar2"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("FoodJarLidMesh")
+
+[node name="FoodBox3" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(1.12, 0.936, -0.09)
+
+[node name="Box" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/FoodBox3"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("FoodBoxTanMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/FoodBox3"]
+position = Vector3(0, 0.13, -0.058)
+mesh = SubResource("FoodBoxLabelMesh")
+
+[node name="FoodBox4" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(1.38, 0.936, -0.1)
+
+[node name="Box" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/FoodBox4"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("FoodBoxTanMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/FoodBox4"]
+position = Vector3(0, 0.13, -0.058)
+mesh = SubResource("FoodBoxLabelMesh")
+
+[node name="UpperFoodBox1" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-1.38, 1.356, -0.08)
+
+[node name="Box" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperFoodBox1"]
+position = Vector3(0, 0.11, 0)
+mesh = SubResource("FoodBoxBlueMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperFoodBox1"]
+position = Vector3(0, 0.12, -0.053)
+mesh = SubResource("FoodBoxLabelMesh")
+
+[node name="UpperFoodBox2" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-1.14, 1.356, -0.1)
+
+[node name="Box" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperFoodBox2"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("FoodBoxTanMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperFoodBox2"]
+position = Vector3(0, 0.13, -0.058)
+mesh = SubResource("FoodBoxLabelMesh")
+
+[node name="UpperJar1" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-0.56, 1.356, -0.09)
+
+[node name="Jar" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperJar1"]
+position = Vector3(0, 0.105, 0)
+mesh = SubResource("FoodJarMesh")
+
+[node name="Lid" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperJar1"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("FoodJarLidMesh")
+
+[node name="UpperCan1" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(0.36, 1.356, -0.1)
+
+[node name="Can" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperCan1"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanGreenMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperCan1"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanLabelMesh")
+
+[node name="UpperCan2" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(0.52, 1.356, -0.12)
+
+[node name="Can" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperCan2"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanRedMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperCan2"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanLabelMesh")
+
+[node name="UpperCan3" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(0.68, 1.356, -0.09)
+
+[node name="Can" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperCan3"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanRedMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperCan3"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanLabelMesh")
+
+[node name="UpperJar2" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(1.25, 1.356, -0.09)
+
+[node name="Jar" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperJar2"]
+position = Vector3(0, 0.105, 0)
+mesh = SubResource("FoodJarMesh")
+
+[node name="Lid" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/UpperJar2"]
+position = Vector3(0, 0.22, 0)
+mesh = SubResource("FoodJarLidMesh")
+
+[node name="TopShelfBox1" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-1.26, 1.776, -0.09)
+
+[node name="Box" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfBox1"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("FoodBoxTanMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfBox1"]
+position = Vector3(0, 0.13, -0.058)
+mesh = SubResource("FoodBoxLabelMesh")
+
+[node name="TopShelfBox2" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(-0.48, 1.776, -0.09)
+
+[node name="Box" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfBox2"]
+position = Vector3(0, 0.11, 0)
+mesh = SubResource("FoodBoxBlueMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfBox2"]
+position = Vector3(0, 0.12, -0.053)
+mesh = SubResource("FoodBoxLabelMesh")
+
+[node name="TopShelfBox3" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(0.48, 1.776, -0.09)
+
+[node name="Box" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfBox3"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("FoodBoxTanMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfBox3"]
+position = Vector3(0, 0.13, -0.058)
+mesh = SubResource("FoodBoxLabelMesh")
+
+[node name="TopShelfCan1" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(1.26, 1.776, -0.1)
+
+[node name="Can" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfCan1"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanGreenMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfCan1"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanLabelMesh")
+
+[node name="TopShelfCan2" type="Node3D" parent="Furniture/PantryCabinet/FoodSupplies"]
+position = Vector3(1.42, 1.776, -0.1)
+
+[node name="Can" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfCan2"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanRedMesh")
+
+[node name="Label" type="MeshInstance3D" parent="Furniture/PantryCabinet/FoodSupplies/TopShelfCan2"]
+position = Vector3(0, 0.065, 0)
+mesh = SubResource("FoodCanLabelMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/PantryCabinet"]
+position = Vector3(0, 1.13, 0)
+shape = SubResource("PantryShape")

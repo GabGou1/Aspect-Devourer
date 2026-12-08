@@ -6,9 +6,9 @@
 
 ## Estado Atual
 
-* **Última atualização:** 2026-12-07
+* **Última atualização:** 2026-12-08
 * **Último agente ativo:** Antigravity
-* **Fase atual:** Fase 2 em andamento — Tarefa #6 (Safe Room, salão comum, ambos os corredores e Quarto do Pai conectados na planta intacta).
+* **Fase atual:** Fase 2 em andamento — Tarefa #6 (2º andar intacto concluído + 1º andar/térreo estruturalmente completo com recepção, bancos de espera, corredores fechados, consultórios A-D, Sala de Arquivos, Sala dos Funcionários, Salas de Repouso Oeste/Leste e Banheiros Oeste/Leste sem rodapé interno).
 * **Repositório Git:** Ativo na branch dev
 * **Engine alvo:** Godot 4.x (GDScript 2.0 tipado, Forward+)
 
@@ -16,8 +16,8 @@
 
 ## Fila de Tarefas
 
-* **Em andamento:** Tarefa #6 — Blocagem Greybox da Ala Norte (Presente) *(planta intacta conectada aguardando revisão do usuário)*.
-* **Próxima tarefa:** Concluir Tarefa #6 após revisão da ala intacta (`wing_north_controller.tscn`, variação `wing_north_present.tscn` sombria, `NavigationRegion3D` excluindo a Safe Room e waypoints de patrulha).
+* **Em andamento:** Tarefa #6 — Blocagem Greybox da Ala Norte (Presente) *(casca estrutural completa de todos os ambientes do 1º andar/térreo finalizada, incluindo os dois banheiros sem rodapé interno; pronta para detalhamento com Codex CLI e testes do usuário)*.
+* **Próxima tarefa:** Após revisão do carrinho de limpeza e da varanda interna, concluir a Tarefa #6 (`wing_north_controller.tscn`, variação `wing_north_present.tscn` sombria, `NavigationRegion3D` excluindo a Safe Room e waypoints de patrulha) e avançar para a Tarefa #6.1 (manipulação física de objetos).
 
 ---
 
@@ -521,3 +521,311 @@
   * `ROTEIRO_MVP.md` — criada a **Tarefa #6.1 — Manipulação Física de Objetos do Cenário (Lixeiras, Cadeiras e Carrinho/Maca)** com checklist completo de verificação e critério de aceite.
   * `STATUS.md` — atualizado encerrando a sessão do dia com **Tarefa #6** ainda em aberto.
 * **Próximo passo ao retomar:** Concluir a Tarefa #6 (eventuais cômodos laterais restantes conforme decisão do usuário, `wing_north_controller.tscn`, variação sombria `wing_north_present.tscn`, `NavigationRegion3D` excluindo a Safe Room e waypoints) e, em seguida, implementar a **Tarefa #6.1** (manipulação física de lixeiras, cadeiras e maca).
+
+### [2026-12-08] — Tarefa #6 (Depósito do 1º Andar): `storage_room_intact.tscn` Conectado à Ala Intacta (Antigravity)
+
+* **Resumo:** Construída a cena modular do **Depósito** no quadrante centro-oeste do 1º andar (ao norte do quarto acolchoado e com acesso pelo corredor esquerdo), seguindo fielmente a planta atualizada (`C:\Users\death\Desktop\Quick\Webtoon\Planta interna HP.clip`) e os itens solicitados pelo usuário, conectando-o diretamente à cena integrada da ala intacta.
+* **Arquivos criados / modificados:**
+  * `scenes/levels/wing_north/storage_room_intact.tscn` — cena modular do depósito posicionada em `(0, 0, 9.25)` (`4,56 × 4,92 m` internos, `2,90 m` de pé-direito, paredes `0,24 m` fechando a divisória sul atrás do revestimento norte do `PaddedRoomIntact`), contendo:
+    * **Porta e iluminação:** `Doorway/StorageDoor` (`hospital_door.tscn`, dobradiça sul abrindo `90°` para dentro em direção a oeste conforme a planta, preservando `LeftCorridorLightSwitch` no trecho norte externo do corredor), luminária de teto `RoomFixture` + `RoomLight` e interruptor interno `LightSwitch` (`light_switch_interactable.gd`) na parede leste ao lado da maçaneta;
+    * **Mobiliário e itens solicitados (todos com colisão sólida):**
+      * `LargeDoubleCabinet` — armário grande duplo de depósito (`0,82 × 2,18 × 1,56 m`) com venezianas e puxadores duplos no canto NO (parede oeste);
+      * `StorageStretcher` — maca hospitalar com 4 rodinhas, bandeja inferior, grades laterais, colchão, cobertor e travesseiro ao norte na parede oeste (canto SO);
+      * `BlueWasteBin` — lixeira/contentor industrial grande azul (`0,84 × 0,94 × 0,56 m`) com nervuras, tampa abaulada, alças laterais e rodinhas traseiras no canto NE (parede norte, livre do arco da porta);
+      * `Dustpan1` e `Dustpan2` — duas pazinhas de recolher lixo de cabo longo apoiadas na parede norte à esquerda do contentor azul;
+      * `Broom`, `Squeegee` e `PushBroom` — vassoura, rodo e vassourão encostados na parede sul no setor SE;
+    * Rodapés internos contornando todas as paredes e respeitando os batentes da `StorageDoor`.
+  * `scenes/levels/wing_north/corridors_intact.tscn` — removido o volume provisório `WestStorageBlock` e dividido o rodapé oeste do corredor esquerdo (`LeftCorridorWestNorth` e `LeftCorridorWestMid`) no vão da nova porta do depósito.
+  * `scenes/levels/wing_north/wing_north_intact_review.tscn` — instanciado `StorageRoomIntact` em `(0, 0, 9.25)`.
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` concluído com código `0`.
+  * Script automatizado (`verify_storage_room.gd`, Forward+/D3D12 na GeForce RTX 4060 Ti, saída `0`, `ALL_STORAGE_ROOM_CHECKS_PASSED`) validou detecção e abertura da `StorageDoor` (`[F] Abrir porta`, giro de `90°` para dentro), travessia real do `Player` pelo corredor até o interior, alternância do `LightSwitch` (`RoomLight` off/on), colisão sólida nos 8 itens/móveis do depósito e integridade estrutural da parede sul atrás do `PaddedRoomIntact`.
+  * Inspeção visual em 4 capturas Forward+ confirmou encaixe limpo da porta/rodapés no corredor esquerdo, alinhamento dos cabos das ferramentas contra as paredes e ausência de erros ou avisos no console.
+* **Próximo passo:** Aguardando revisão do depósito em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn) para eventuais ajustes e, em seguida, construir a **cozinha** na ala intacta antes de fechar a **Tarefa #6**.
+
+### [2026-12-08] — Conferência de retomada (Codex CLI)
+
+* Conferidos os documentos do projeto, as cenas da Ala Norte e a presença de `Planta interna HP.clip` e `Planta do HP.clip` na pasta Webtoon. Na abertura da consulta, a branch `dev` acompanhava `origin/dev` e a árvore de trabalho estava limpa.
+* Apenas este diário foi atualizado. A Tarefa #6 aguarda revisão da ala intacta pelo usuário. Após a revisão, seguem a montagem do Presente e o aceite do percurso e da navegação. A manipulação de objetos (#6.1) vem em seguida.
+
+### [2026-12-08] — Revisão dos utensílios do depósito (Codex CLI)
+
+* Em `storage_room_intact.tscn`, substituídos os visuais das cinco ferramentas por modelos estáticos. Mantidos os corpos físicos, suas posições e colisores. Criados em `assets/models` os modelos `angle_broom.glb`, `push_broom.glb`, `floor_squeegee.glb`, `metal_dustpan.glb` e `molded_dustpan.glb`, com metadados de importação. Atualizada a referência em `ARQUITETURA.md`.
+* Validados os cinco modelos e a presença de seus colisores na ala integrada em Godot 4.6.1 Forward+/D3D12. Duas capturas conferidas no depósito, saída 0 e console gráfico sem erros. A importação headless na sessão restrita registrou os avisos de acesso aos certificados e às preferências globais do editor.
+* A Tarefa #6 permanece aberta. Após a revisão do depósito pelo usuário, o próximo cômodo previsto é a cozinha.
+
+### [2026-12-08] — Tarefa #6 (Cozinha e Área de Serviço do 1º Andar): `kitchen_intact.tscn` Conectada à Ala Intacta (Antigravity)
+
+* **Resumo:** Construída a cena modular da **Cozinha / Área de Serviço** no bloco leste do 1º andar (antigo volume provisório `LaundryBlock`, com acesso por porta dupla pelo corredor direito), seguindo a planta enviada pelo usuário e conectando-a à cena integrada da ala intacta — encerrando todos os ambientes internos da planta do 1º andar.
+* **Arquivos criados / modificados:**
+  * `scenes/levels/wing_north/kitchen_intact.tscn` — cena modular posicionada em `(20.15, 0, 9.25)` (`5,21 × 10,36 m` internos, `2,90 m` de pé-direito, piso/teto sem sobreposição com `RightCorridorFloor`/`Ceiling`), contendo:
+    * **Porta dupla e iluminação:** `Doorway/KitchenDoubleDoor` (`hospital_double_door.tscn`, sem trava na ala intacta, abrindo ambas as folhas `±90°` para dentro da cozinha em `+X`), duas luminárias de teto (`KitchenFixtureNorth`/`South` + `KitchenLampNorth`/`South`) e interruptor interno `LightSwitch` (`light_switch_interactable.gd`) na parede oeste ao lado norte da porta dupla controlando ambas as luzes;
+    * **Parte norte (eletrodomésticos):** `WashingMachine` (máquina de lavar roupa de abertura superior com painel traseiro e visor circular), `DryerMachine` (secadora frontal com visor circular escuro e seletor) e `Dishwasher` (lava-louça inox com barra de puxador e indicador);
+    * **Parede oeste (norte):** `CleaningShelf` — estante metálica de 4 prateleiras com galões de sabão líquido, amaciantes, água sanitária e caixas de sabão em pó, todos com **rótulos em branco**;
+    * **Parede leste (norte):** `LaundryTub` — tanque de lavar roupa à mão sobre pedestais com cuba funda, esfregador inclinado com nervuras, sifão e torneira cromada de parede;
+    * **Parede leste (em frente à porta dupla):** `KitchenTrashCan` (lixeira redonda) e `PrepSinkCounter` — bancada inox comercial de preparo de alimentos com duas cubas fundas, duas torneiras pescoço-de-ganso, tábua de corte e bandejas empilhadas na prateleira inferior;
+    * **Parede sul:** `PantryCabinet` — armário alto de despensa (`3,60 × 2,25 × 0,72 m`) com portas inferiores fechadas e 4 portas superiores com vidro translúcido exibindo mantimentos nas prateleiras internas (latas, caixas e potes com rótulos em branco);
+    * Rodapés internos contornando todo o perímetro e respeitando o vão da porta dupla.
+  * `scenes/levels/wing_north/corridors_intact.tscn` — removido o bloco provisório `LaundryBlock` e dividido o rodapé leste do corredor direito (`RightCorridorEastNorth` e `RightCorridorEastSouth`) ao redor do vão da `KitchenDoubleDoor`.
+  * `scenes/levels/wing_north/wing_north_intact_review.tscn` — instanciado `KitchenIntact` em `(20.15, 0, 9.25)`.
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` concluído com código `0` e zero erros.
+  * Script automatizado (`verify_kitchen.gd`, Forward+/D3D12 na GeForce RTX 4060 Ti, saída `0`, `ALL_KITCHEN_CHECKS_PASSED`) validou detecção e abertura simétrica das duas folhas da `KitchenDoubleDoor` (`+90° / -90°`), travessia real do `Player` pelo corredor direito até o interior, alternância do `LightSwitch` apagando e acendendo as duas luminárias e colisão sólida em todos os 8 equipamentos/móveis.
+  * Inspeção visual em 6 capturas Forward+ confirmou encaixe da porta dupla e rodapés no corredor direito, eletrodomésticos norte, prateleira com rótulos em branco, tanque com esfregador, pia dupla de preparo + lixeira e armário alto com mantimentos visíveis, sem erros no console.
+* **Próximo passo:** Aguardando revisão da cozinha em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn); com a ala intacta aprovada, seguir para o fechamento da **Tarefa #6** (`wing_north_controller.tscn`, variação sombria `wing_north_present.tscn`, `NavigationRegion3D` excluindo a Safe Room e waypoints de patrulha).
+
+### [2026-12-08] — Acabamento da lavadora e da porta da cozinha (Codex CLI)
+
+* Em `kitchen_intact.tscn`, refinada a lavadora esquerda de abertura superior, com gabinete esmaltado, cesto visível pela tampa fumê, puxador e painel inclinado. A entrada usa `kitchen_service_door.tscn`, variante da porta dupla com esmalte branco e uma vigia circular envidraçada em cada folha.
+* Adicionados em `assets/models` os modelos OBJ `washer_housing`, `washer_top_deck` e `kitchen_porthole_leaf` e seus metadados de importação. Atualizada a árvore em `ARQUITETURA.md`.
+* Importação e teste da ala integrada na Godot 4.6.1 Forward+/D3D12 concluídos. Conferidas as capturas da lavadora e da porta pelo corredor e a abertura das duas folhas até 90 graus. Console sem erros. A Tarefa #6 segue aberta para revisão da ala intacta antes da montagem do Presente e da navegação.
+
+### [2026-12-08] — Tarefa #6 (Salão Comum + Varanda Interna): Carrinho de Limpeza e `stairwell_balcony_intact.tscn` (Antigravity)
+
+* **Resumo:** Adicionado o carrinho de limpeza hospitalar na lateral sudeste do salão comum (lado direito da vista voltada à porta dupla) e construída a cena modular completa da **Varanda Interna** conectada além da `Act1EntranceDoubleDoor`, com escada curva grande caminhável entre os dois pavimentos, parapeitos de vidro, fachadas envidraçadas de pé-direito duplo, dois elevadores e lixeira ao lado do parapeito.
+* **Arquivos criados / modificados:**
+  * `scenes/levels/wing_north/corridors_intact.tscn` —
+    * Adicionado `RecreationFurniture/CleaningCart` (`(23.3, 0, 8.65)`): carrinho de limpeza hospitalar com 4 rodinhas, estrutura azul/cinza com 2 prateleiras, saco amarelo de resíduos com tampa, balde espremedor amarelo com esfregão/cabo, placa amarela dobrada de piso molhado, frascos com rótulos em branco, panos dobrados e colisão sólida;
+    * Liberada `Doorway/Act1EntranceDoubleDoor` (`required_flag` removida na cena intacta de abertura/revisão para permitir acesso livre à varanda interna).
+  * `assets/models/grand_stair_steps.obj`, `grand_stair_glass.obj`, `grand_stair_handrails.obj` (e `.import`) — malhas 3D da escada curva elíptica de 20 degraus (`y = 0,00` ↔ `y = -3,40 m`), painéis curvos de vidro temperado e corrimãos/montantes em aço inox.
+  * `scenes/levels/wing_north/stairwell_balcony_intact.tscn` — cena modular posicionada em `(25.84, 0, 0)` (`10,40 × 19,85 m` internos, dois pavimentos conectados `y = 0,00` e `y = -3,40 m`), contendo:
+    * **Fachada Norte 100% envidraçada (`NorthGlassWall`):** cortina de vidro do piso inferior ao teto (`y = -3,40 .. 2,90 m`, `10,40 m` de largura) com montantes metálicos e vista direta para o mar/pôr do sol;
+    * **Fachada Leste mista (`EastGlassWall` + `EastSolidWall`):** vidro de pé-direito duplo do canto nordeste até exatamente o parapeito da escada (`z = 0,00 .. 12,45 m`), seguido de parede sólida hospitalar até a parede sul (`z = 12,45 .. 20,09 m`);
+    * **Parapeitos de vidro (`BalconyGlassRailings`):** contornando o vão norte (`RailingNorthVoid`), o vão interno oeste (`RailingInnerWest`) e a borda sul do vão da escada (`RailingSouthVoid`), com vidro temperado, corrimão/base inox e colisão sólida;
+    * **Escada curva grande (`GrandStaircase`):** 20 degraus curvos com rampa de colisão contínua (`ConcavePolygonShape3D` com `backface_collision = true`) + guarda-corpos curvos de colisão para descer e subir suavemente entre os dois andares;
+    * **Dois elevadores (`Elevators`):** pórticos hospitalares duplos com portas inox de abertura central, painel central de chamada e indicadores luminosos reproduzidos nos dois andares (`y = 0,00` e `y = -3,40 m`);
+    * **Lixeira (`AtriumTrashCan`):** posicionada em `(9.92, 0, 13.05)` junto à parede leste logo ao lado do parapeito da escada;
+    * Rodapés, iluminação nos dois pavimentos e interruptor interno (`LightSwitch`) ao lado sul da porta dupla.
+  * `scenes/levels/wing_north/wing_north_intact_review.tscn` — instanciado `StairwellBalconyIntact` em `(25.84, 0, 0)`.
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` importou os três `.obj` da escada com código `0` e zero erros.
+  * Script automatizado (`verify_cart_and_balcony.gd`, Forward+/D3D12 na GeForce RTX 4060 Ti, saída `0`, `ALL_CART_AND_BALCONY_CHECKS_PASSED`) validou colisão do `CleaningCart`, abertura livre da `Act1EntranceDoubleDoor`, alternância do `LightSwitch` da varanda, colisões em `NorthGlassWall`, `EastGlassWall`, `EastSolidWall`, todos os parapeitos, `AtriumTrashCan` e `ElevatorShaftMass`, além de caminhada física completa do `Player` descendo até o pavimento inferior (`y = -3,40 m`) e subindo de volta ao superior (`y = 0,00 m`) pela escada curva.
+  * Inspeção visual em 6 capturas Forward+ confirmou o carrinho de limpeza no salão, as paredes envidraçadas norte e leste (até o parapeito), a escada curva de ambos os pavimentos, os parapeitos de vidro, a lixeira e os dois elevadores sem erros no console.
+* **Próximo passo:** Aguardando revisão do carrinho de limpeza e da varanda interna em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn) para seguir ao fechamento da **Tarefa #6** (`wing_north_controller.tscn`, variação sombria `wing_north_present.tscn`, `NavigationRegion3D` excluindo a Safe Room e waypoints de patrulha).
+
+### [2026-12-08] — Tarefa #6 (Polimento do Salão Comum): Borrifadores Detalhados no Carrinho e Redução para 3 Lâmpadas (Antigravity)
+
+* **Resumo:** Refinados os dois produtos de limpeza no topo do carrinho de limpeza (`CleaningCart`) para borrifadores detalhados com frasco translúcido, líquido interno em níveis diferentes, canudo pescador, rótulo envolvente em branco com faixa colorida e gatilho/bico completos, e removida a 4ª luminária excedente do salão de recreação (`HallLamp4` / `HallLamp4Fixture`), deixando exatamente 3 lâmpadas bem distribuídas.
+* **Arquivos modificados:**
+  * `scenes/levels/wing_north/corridors_intact.tscn` — substituídos `Bottle1`/`Bottle2` por `SprayBottleGreen` e `SprayBottleRed` em `RecreationFurniture/CleaningCart` e removidos `Lighting/HallLamp4` e `Lighting/HallLamp4Fixture`.
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, Forward+/D3D12):**
+  * Script automatizado (`verify_bottles_lamps.gd`, saída `0`, `ALL_POLISH_CHECKS_PASSED hall_lamps=3`) confirmou exatamente 3 `OmniLight3D` no salão comum, integridade dos dois novos borrifadores (`SprayBottleGreen` e `SprayBottleRed`) e colisão preservada em `CleaningCart`.
+  * Inspeção visual em 3 capturas Forward+ (close frontal, close lateral e vista panorâmica do salão) confirmou acabamento limpo dos borrifadores e iluminação equilibrada com 3 luminárias, sem erros no console.
+* **Próximo passo:** Com a ala intacta revisada, avançar para o fechamento da **Tarefa #6** (`wing_north_controller.tscn`, variação sombria `wing_north_present.tscn`, `NavigationRegion3D` excluindo a Safe Room e waypoints de patrulha).
+
+### [2026-12-08] — Planejamento da visita inicial (Codex CLI)
+
+* O usuário informou que concluiu o primeiro andar intacto com o Antigravity. Conferidos a abertura do GDD e o escopo da Tarefa #6. Recomendada uma passagem jogável da visita com encontros provisórios antes de produzir o trecho correspondente no Presente. A ordem de produção do prólogo aguarda decisão do usuário.
+* Apenas este diário foi atualizado. A fila formal continua no fechamento da Tarefa #6.
+
+### [2026-12-08] — Leitura do roteiro de abertura (Codex CLI)
+
+* Lido `Aspect Devourer.docx` e conferidos GDD, arquitetura e roteiro do MVP. A visita começa na estrada, passa pela portaria, recepção e escada e chega à ala de internação no andar de cima. A fala de Mary após deixar o buquê antecede os ruídos; o toque na maçaneta dispara o incidente e o despertar ocorre horas depois.
+* Recomendada a blocagem da chegada e do percurso entre estacionamento, recepção e base da escada existente, seguida do ensaio da visita e da passagem ao Presente. Ordem proposta para decisão do usuário. Apenas este diário foi atualizado; a Tarefa #6 continua aberta.
+
+### [2026-12-08] — Tarefa #6 (1º Andar / Térreo — Base): Piso da Recepção e Corredores Conectado à Escada (Antigravity)
+
+* **Resumo:** Lido o novo roteiro de abertura (`Aspect Devourer.docx`) e construída a base inicial do **1º andar (térreo)** seguindo o painel esquerdo de `Planta interna HP.clip` (`934 × 530 px`, mesma projeção exata do 2º andar), com o piso da recepção e dos corredores conectado sem emendas ao pé da escada curva existente (`y = -3,40 m`).
+* **Arquivos criados / modificados:**
+  * `scenes/levels/ground_floor/ground_floor_corridors_intact.tscn` — nova cena modular posicionada em `(0, -3.4, 0)` contendo apenas as lajes de piso com colisão sólida e `Marker3D`s de referência, sem sobreposição:
+    * `ReceptionFloor` (`x = 15,90 .. 25,84 m`, `z = 0,00 .. 19,85 m`) emendando exatamente na `LowerFloor` da `StairwellBalconyIntact` (`x = 25,84 .. 36,48 m`);
+    * `NorthCorridorFloor` (`x = 0,00 .. 15,90 m`, `z = 3,20 .. 5,70 m`);
+    * `SouthCorridorFloor` (`x = 0,00 .. 15,90 m`, `z = 9,45 .. 12,10 m`);
+    * `WestCorridorFloor` (`x = 0,00 .. 2,10 m`, `z = 5,70 .. 9,45 m`), deixando livres os recortes exatos para a Sala de Arquivos, consultórios, enfermaria central e banheiros do 1º andar.
+  * `scenes/levels/wing_north/stairwell_balcony_intact.tscn` — removidos o fechamento provisório `WestLowerWall` e o rodapé `Baseboards/LowerWest` para abrir a passagem livre entre a base da escada curva e a recepção.
+  * `scenes/levels/wing_north/wing_north_intact_review.tscn` — instanciado `GroundFloorCorridorsIntact` em `(0, -3.4, 0)`.
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` concluído com código `0` e zero erros.
+  * Script automatizado (`verify_ground_floor_base.gd`, Forward+/D3D12 na GeForce RTX 4060 Ti, saída `0`, `ALL_GROUND_FLOOR_BASE_CHECKS_PASSED`) validou travessia contínua do `Player` saindo da base da escada curva (`x = 29,0`) para a `ReceptionFloor`, percorrendo `SouthCorridorFloor` → `WestCorridorFloor` → `NorthCorridorFloor` → ponto da entrada principal sul (`y = -3,40 m`) sem quedas nem travamentos.
+  * Inspeção visual em 3 capturas Forward+ confirmou encaixe limpo com a base da escada e os recortes dos corredores sem sobreposição nem erros no console.
+* **Próximo passo:** Aguardando revisão do piso da recepção e corredores do 1º andar em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn) para seguir por partes (paredes externas/entradas, recepção circular e salas do 1º andar conforme o roteiro).
+
+### [2026-12-08] — Tarefa #6 (1º Andar / Térreo — Recepção): Entrada Principal, Pilastra com Lixeira e Balcão Circular (Antigravity)
+
+* **Resumo:** Construída a área livre da recepção do **1º andar (térreo)** em `ground_floor_corridors_intact.tscn` conforme o painel esquerdo de `Planta interna HP.clip`, incluindo a parede frontal sul com porta dupla de entrada principal, a pilastra redonda central com bancos e lixeira ao lado e o balcão circular das recepcionistas com dois postos de atendimento.
+* **Arquivos criados / modificados:**
+  * `assets/models/reception_desk_body.obj`, `reception_desk_plinth.obj`, `reception_desk_top.obj`, `reception_desk_inner.obj` (e `.import`) — malhas curvas de 48 segmentos para o balcão circular da recepção (`r = 3,30 m`, com passagem discreta de acesso para funcionários no lado leste-sudeste).
+  * `scenes/levels/ground_floor/ground_floor_corridors_intact.tscn` — adicionados:
+    * **Parede frontal sul + porta dupla (`FrontWallWest`/`East`/`Header`, `Baseboards`, `EntranceMat`, `Doorway/MainEntranceDoubleDoor`):** trecho de `x = 15,90 .. 25,84 m` (`h = 3,20 m` encostando no fundo da laje do 2º andar) com porta dupla hospitalar centralizada em `x = 22,35 m` abrindo para fora (`+Z`);
+    * **Pilastra redonda + bancos + lixeira (`ReceptionPillar` em `(20.45, 0, 12.10)`, `PillarTrashCan` em `(18.60, 0, 10.45)`):** coluna estrutural cilíndrica (`r = 2,00 m`, `h = 3,20 m`) com rodapé e capitel escuros, dois bancos de espera nas faces norte e sul e a lixeira redonda na lateral noroeste;
+    * **Balcão circular das recepcionistas (`ReceptionDesk` em `(26.50, 0, 7.10)`):** corpo curvo em madeira com frisos escuros, tampo superior claro, bancada interna inferior, colisão curva (`ConcavePolygonShape3D` com `backface_collision = true`), duas cadeiras giratórias (`ChairNorth` / `ChairSouth`), dois postos com monitor, teclado, telefone e pastas em branco (`WorkstationNorth` / `WorkstationSouth`) e lixeira interna (`DeskTrashCan`) no lado leste;
+    * **Iluminação da recepção (`Lighting`):** 3 luminárias de teto (`ReceptionLampEntrance`, `ReceptionLampWest`, `ReceptionLampDesk`).
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` importou os quatro `.obj` do balcão com código `0` e zero erros.
+  * Script automatizado (`verify_reception_elements.gd`, Forward+/D3D12 na GeForce RTX 4060 Ti, saída `0`, `ALL_RECEPTION_CHECKS_PASSED`) validou abertura simétrica da `MainEntranceDoubleDoor`, travessia real do `Player` vindo do lado externo para a recepção e colisões sólidas em parede frontal, pilastra, bancos, lixeiras, balcão circular e cadeiras.
+  * Inspeção visual em 5 capturas Forward+ confirmou alinhamento com a escada curva e vista do pôr do sol, sem sobreposições nem erros no console.
+* **Próximo passo:** Aguardando revisão da entrada, pilastra e balcão da recepção em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn) para seguir com a próxima etapa do 1º andar ou da abertura.
+
+### [2026-12-08] — Tarefa #6 (1º Andar / Térreo — Recepção): Entrada Principal Norte e Bancos de Espera à Direita (Antigravity)
+
+* **Resumo:** Reclassificada a porta dupla sul como saída dos fundos para a floresta do Ato 3 (`RearForestDoubleDoor`) e adicionadas a parede de entrada principal norte com sua porta dupla abrindo para dentro (`MainEntranceDoubleDoor`) e os bancos de espera hospitalares na lateral direita da recepção (área envidraçada ao lado da escada curva).
+* **Arquivos modificados:**
+  * `scenes/levels/ground_floor/ground_floor_corridors_intact.tscn` —
+    * **Parede de entrada principal norte (`NorthEntranceWallWest`/`East`/`Header`, `Baseboards/NorthWest`/`NorthEast`, `MainEntranceMat`, `Doorway/MainEntranceDoubleDoor`):** trecho de `x = 15,90 .. 25,84 m` em `z = -0,12 m` com porta dupla centralizada em `x = 23,90 m` abrindo para dentro da recepção (`+Z`), além da luminária `ReceptionLampNorthEntrance`;
+    * **Saída dos fundos (floresta do Ato 3):** renomeada para `SouthRearWall*` / `Doorway/RearForestDoubleDoor` preservando o acesso sul;
+    * **Área de espera à direita (`WaitingArea`):** dois bancos hospitalares estofados de 4 lugares com mesa lateral central ao longo da fachada de vidro norte (`WaitingBenchNorthWest`, `WaitingSideTable`, `WaitingBenchNorthEast` em `z = 0,48 m`, voltados para o sul) e um banco de 5 lugares frente a eles junto à curva da escada (`WaitingBenchStair` em `x = 32,80, z = 3,65 m`, voltado para o norte, com folga livre sob a escada).
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, Forward+/D3D12):**
+  * Script automatizado (`verify_north_entrance_benches.gd`, saída `0`, `ALL_NORTH_ENTRANCE_AND_BENCHES_CHECKS_PASSED`) validou detecção e abertura para dentro da `MainEntranceDoubleDoor` norte, entrada real do `Player` pelo exterior até o saguão, prompt da `RearForestDoubleDoor` sul e colisões sólidas na parede norte, nos 3 bancos de espera e na mesa lateral.
+  * Inspeção visual em 4 capturas Forward+ confirmou a chegada pela entrada norte voltada ao balcão/escada/elevadores e os bancos de espera sem interseção sob a escada curva, sem erros no console.
+* **Próximo passo:** Aguardando revisão da recepção completa em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn) para seguir com as salas do 1º andar ou a parte externa da abertura.
+
+### [2026-12-08] — Continuidade das superfícies da recepção (Codex CLI)
+
+* Em `ground_floor_corridors_intact.tscn`, criado forro plano sob as lajes da ala e dos trechos cobertos da varanda, respeitando o vazio da escada. Recepção e corredores agora compartilham uma superfície de piso com bordas soldadas e um material. Novo modelo `assets/models/reception_corridor_floor.obj` e metadados de importação, registrado em `ARQUITETURA.md`. Os quatro colisores nivelados do térreo foram preservados.
+* Conferidas capturas da ala integrada antes e depois em Forward+/D3D12. Testes de colisão em dez pontos das duas junções confirmaram o piso a -3,40 m, e em três pontos do pavimento superior confirmaram a altura original de 0 m. Execução sem erros. A iluminação de pôr do sol projeta sombra transversal nos corredores ainda abertos.
+* A Tarefa #6 permanece em andamento. Próximo passo da abertura aguarda revisão do térreo e definição entre salas e exterior.
+
+### [2026-12-08] — Tarefa #6 (1º Andar / Térreo — Consultórios Médicos): Estrutura Base de A, B, C e D Sem Móveis (Antigravity)
+
+* **Resumo:** Extraída a planta atualizada (`Planta interna HP.clip`) identificando os consultórios **A, B, C e D** no 1º andar (térreo) e criadas 4 cenas modulares individuais (sem móveis, apenas piso, paredes de `3,20 m` vedando o forro, porta hospitalar interativa, rodapés internos/externos, luminária de teto e interruptor), conectando todas à cena integrada de revisão.
+* **Arquivos criados / modificados:**
+  * `scenes/levels/ground_floor/consult_room_a_intact.tscn` — **Consultório A** em `(7.40, -3.40, 12.10)` (`4,25 × 2,90 m`, corredor sul, porta norte abrindo para dentro com dobradiça leste, interruptor à direita da entrada por dentro).
+  * `scenes/levels/ground_floor/consult_room_b_intact.tscn` — **Consultório B** em `(11.65, -3.40, 12.10)` (`4,25 × 2,90 m`, corredor sul, compartilhando a divisória oeste com A e incluindo rodapé externo voltado à recepção).
+  * `scenes/levels/ground_floor/consult_room_c_intact.tscn` — **Consultório C** em `(11.65, -3.40, 0.00)` (`4,25 × 3,20 m`, corredor norte, porta sul abrindo para dentro com dobradiça oeste, compartilhando divisória oeste com D e incluindo rodapé externo voltado à recepção).
+  * `scenes/levels/ground_floor/consult_room_d_intact.tscn` — **Consultório D** em `(7.40, -3.40, 0.00)` (`4,25 × 3,20 m`, corredor norte, ao lado da futura Sala de Arquivos).
+  * `scenes/levels/wing_north/wing_north_intact_review.tscn` — instanciados `ConsultRoomAIntact`, `ConsultRoomBIntact`, `ConsultRoomCIntact` e `ConsultRoomDIntact`.
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` concluído com código `0`.
+  * Script automatizado (`verify_consult_rooms.gd`, Forward+/D3D12 na GeForce RTX 4060 Ti, saída `0`, `ALL_CONSULT_ROOMS_CHECKS_PASSED`) validou detecção e abertura das 4 portas pelos corredores norte/sul, entrada física real do `Player` nos 4 consultórios e alternância de todos os 4 `LightSwitch` (`RoomLight` off/on).
+  * Inspeção visual em 4 capturas Forward+ detectou e corrigiu fresta de luz de `5 cm` no topo da parede norte elevando as paredes de `3,15 m` para `3,20 m`, confirmando vedação total sem vazamento de luz nem erros no console.
+* **Próximo passo:** Aguardando revisão dos 4 consultórios em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn) para seguir com o mobiliário ou as demais salas do 1º andar.
+
+### [2026-12-08] — Tarefa #6 (1º Andar / Térreo): Sala de Arquivos, Sala dos Funcionários e Salas de Repouso (Sem Móveis) (Antigravity)
+
+* **Resumo:** Criadas 4 cenas modulares sem móveis (apenas estrutura de `3,20 m`, portas/arcos, rodapés internos e externos, luminárias de teto e interruptores) para a **Sala de Arquivos**, a **Sala dos Funcionários** e as duas **Salas de Repouso** centrais, além do fechamento da parede oeste do corredor e iluminação dos corredores norte/sul do térreo.
+* **Arquivos criados / modificados:**
+  * `scenes/levels/ground_floor/archive_room_intact.tscn` — **Sala de Arquivos** em `(0, -3.40, 0)` (`7,40 × 3,20 m`, futura Safe Room do Ato 2), porta `ArchiveDoor` (`hospital_door_right_hinged.tscn`) em `x = 6,35 m` abrindo para dentro com dobradiça leste, 2 luminárias e interruptor interno.
+  * `scenes/levels/ground_floor/staff_room_intact.tscn` — **Sala dos Funcionários** em `(7.40, -3.40, 15.00)` (`8,50 × 4,85 m`, abaixo dos consultórios A e B), porta dupla `StaffDoubleDoor` (`hospital_double_door.tscn`) voltada à recepção abrindo para fora (`+X`), 2 luminárias e interruptor interno.
+  * `scenes/levels/ground_floor/rest_ward_west_intact.tscn` e `rest_ward_east_intact.tscn` — **Salas de Repouso Oeste e Leste** em `(2.10, -3.40, 5.70)` e `(9.00, -3.40, 5.70)` (`6,90 × 3,75 m` cada), cada uma com dois vãos abertos emoldurados (`1,80 × 2,25 m`) ligando diretamente os corredores norte e sul, rodapés internos/externos, 2 luminárias e interruptor interno.
+  * `scenes/levels/ground_floor/ground_floor_corridors_intact.tscn` — adicionada a parede externa oeste do corredor (`WestCorridorOuterWall` + rodapé) e 4 luminárias nos corredores norte e sul (preservando o forro e piso contínuo do Codex CLI).
+  * `scenes/levels/wing_north/wing_north_intact_review.tscn` — instanciadas as 4 novas cenas no 1º andar.
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` concluído com código `0`.
+  * Script automatizado (`verify_gf_rooms.gd`, Forward+/D3D12 na GeForce RTX 4060 Ti, saída `0`, `ALL_GF_ROOMS_CHECKS_PASSED`) validou abertura e entrada em `ArchiveRoomIntact` e `StaffRoomIntact`, travessia contínua do `Player` pelo vão norte→sul de ambas as `RestWardWestIntact` e `RestWardEastIntact`, e alternância de todos os 4 `LightSwitch` apagando e acendendo seus pares de luminárias.
+  * Inspeção visual em 4 capturas Forward+ confirmou acabamento limpo sem frestas nem erros no console.
+* **Próximo passo:** Aguardando revisão das novas salas do 1º andar em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn); restam apenas os banheiros do 1º andar e o mobiliário das salas conforme prioridade do usuário.
+
+### [2026-12-08] — Tarefa #6 (1º Andar / Térreo): Estrutura Base dos Dois Banheiros Sem Rodapé Interno (Antigravity)
+
+* **Resumo:** Criadas as duas cenas modulares finais para fechar toda a planta estrutural do 1º andar (térreo): **Banheiro Oeste (Masculino)** e **Banheiro Leste (Feminino)** no canto sudoeste (`X = 0,00..7,40 m`, `Z = 12,10..19,85 m`), apenas com piso, paredes de `3,20 m`, porta hospitalar interativa, 2 luminárias de teto e interruptor funcional — **sem rodapé interno** para receber revestimento em ladrilho como no 2º andar (mantendo apenas o rodapé externo na face voltada ao corredor sul).
+* **Arquivos criados / modificados:**
+  * `scenes/levels/ground_floor/restroom_west_intact.tscn` — **Banheiro Oeste (Masculino)** em `(0.00, -3.40, 12.10)` (`3,79 × 7,75 m`, vão interno `3,61 × 7,57 m`, dono da divisória central em `X = 3,61..3,79 m`), porta `EntranceDoor` (`hospital_door.tscn`, dobradiça leste abrindo para dentro em `x = 1,32 m`), 2 luminárias (`RoomLightNorth`/`South`), interruptor interno em `(0.67, 1.15, 0.18)` e apenas rodapé voltado ao corredor.
+  * `scenes/levels/ground_floor/restroom_east_intact.tscn` — **Banheiro Leste (Feminino)** em `(3.79, -3.40, 12.10)` (`3,61 × 7,75 m`, vão interno idêntico de `3,61 × 7,57 m`, apoiado na divisória oeste de `RestroomWestIntact` e nas paredes leste de `ConsultRoomAIntact`/`StaffRoomIntact`), porta `EntranceDoor` (`hospital_door.tscn`, dobradiça leste abrindo para dentro em `world X = 5,11 m`), 2 luminárias, interruptor interno e apenas rodapé voltado ao corredor.
+  * `scenes/levels/wing_north/wing_north_intact_review.tscn` — instanciados `RestroomWestIntact` e `RestroomEastIntact`.
+  * `ARQUITETURA.md` e `STATUS.md` — atualizados mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` concluído com código `0`.
+  * Script automatizado (`verify_gf_restrooms.gd`, Forward+/D3D12 na GeForce RTX 4060 Ti, saída `0`, `ALL_GF_RESTROOMS_CHECKS_PASSED`) validou ausência de qualquer rodapé interno em ambos os banheiros, detecção/abertura das duas portas, piso sólido até o fundo (`z = 19,2 m`) e alternância de ambos os `LightSwitch` controlando seus pares de luminárias.
+  * Inspeção visual em 3 capturas Forward+ confirmou alinhamento limpo com o corredor sul, consultório A e sala dos funcionários, paredes internas limpas para ladrilhos e zero vazamentos de luz ou erros no console.
+* **Próximo passo:** Toda a planta estrutural do 1º andar está completa e pronta para detalhamento (ladrilhos, divisórias/louças dos banheiros, mobiliário das salas) com o **Codex CLI** e revisão/playtest do usuário em [wing_north_intact_review.tscn](file:///c:/Users/death/Desktop/Aspect-Devourer/scenes/levels/wing_north/wing_north_intact_review.tscn).
+
+### [2026-12-08] — Revisão de prioridades do mapa intacto (Codex CLI)
+
+* Inspecionadas a cena integrada e três vistas atuais na Godot 4.6.1 Forward+: entrada da recepção, corredor norte do térreo e varanda superior. O balcão e a escada servem de referências visuais; as portas laterais têm pouca diferenciação. A planta estrutural do térreo inclui os quatro consultórios, arquivos, funcionários, repousos e banheiros.
+* Recomendada como próxima etapa de produção uma visita jogável provisória da recepção ao quarto de Nicholas e ao incidente, seguida do teste do corredor no Presente. Mobiliário principal e sinalização conforme o percurso; acabamento após playtest. Apenas o diário foi editado. A fila formal segue na Tarefa #6.
+
+### [2026-12-08] — Tarefa #6 (Ajustes de Circulação, Iluminação e Interruptores nos Dois Andares) (Antigravity)
+
+* **Resumo:** Aplicados três ajustes finos solicitados após a revisão visual nos dois andares: abertura oposta no balcão circular da recepção (eliminando beco sem saída), alinhamento das luminárias da varanda superior e reposicionamento/criação dos interruptores dos corredores nas paredes frontais externas em ambos os andares.
+* **Arquivos modificados:**
+  * `assets/models/reception_desk_body.obj`, `reception_desk_plinth.obj`, `reception_desk_top.obj`, `reception_desk_inner.obj` (e `.import`) + `scenes/levels/ground_floor/ground_floor_corridors_intact.tscn` — balcão circular da recepção dividido em dois arcos simétricos de `160°` com duas passagens opostas de `20°` (`11°..31°` a ESE e `191°..211°` a ONO) e `ConcavePolygonShape3D` regenerado, permitindo atravessar o anel sem ficar preso; adicionados `NorthCorridorLightSwitch` em `(15.9, 1.15, 2.75)` e `SouthCorridorLightSwitch` em `(15.9, 1.15, 12.55)` voltados para `+X` nas paredes frontais fora dos corredores controlando os respectivos pares de luminárias do térreo.
+  * `scenes/levels/wing_north/stairwell_balcony_intact.tscn` — `AtriumFixtureNW` e `AtriumLampNW` alinhadas de `(2.4, 2.87/2.66, 4.5)` para `(2.6, 2.87/2.66, 6.2)`, formando grade retangular exata com `AtriumFixtureSW`, `AtriumFixtureSE` e `AtriumFixtureStair`.
+  * `scenes/levels/wing_north/corridors_intact.tscn` — `LeftCorridorLightSwitch` movido de `(4.8, 1.15, 9.85)` para `(4.35, 1.15, 9.25)` (`rotation.y = PI`) e `RightCorridorLightSwitch` movido de `(20.15, 1.15, 9.85)` para `(20.6, 1.15, 9.25)` (`rotation.y = PI`), ficando ambos nas paredes frontais do salão fora dos corredores; alinhado também o eixo `Z` de `HallLamp2` e `HallLamp3` em `4.5`.
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):**
+  * `--headless --import` reimportou os 4 `.obj` do balcão com saída `0`.
+  * Script automatizado (`verify_fixes_batch.gd`, Forward+/D3D12 na GeForce RTX 4060 Ti, saída `0`, `ALL_FIXES_BATCH_CHECKS_PASSED`) validou travessia física contínua do `Player` entrando pela abertura leste e saindo pela nova abertura oeste do balcão circular, bloqueio físico dos arcos norte/sul, grade retangular exata das 4 luminárias da varanda superior e alternância off/on de todos os 4 interruptores de corredor (2 no 2º andar + 2 no 1º andar).
+  * Inspeção visual em 4 capturas Forward+ confirmou acabamento limpo e zero erros no console.
+* **Próximo passo:** Pronto para detalhamento/playtest do usuário com Codex CLI ou próxima etapa da **Tarefa #6**.
+
+### [2026-12-08] — Tarefa #6 (Padronização da Cor dos Pisos nos Dois Andares) (Antigravity)
+
+* **Resumo:** Padronizado o material `FloorMat` de todos os cômodos para coincidir exatamente com o piso principal de cada andar, eliminando as diferenças de tonalidade nas soleiras e vãos abertos.
+* **Arquivos modificados:**
+  * **1º andar / térreo** (`Color(0.51, 0.52, 0.5, 1)`, `roughness = 0.84`, igual a `ReceptionFloorMat` e `LowerFloorMat`): `archive_room_intact.tscn`, `consult_room_a/b/c/d_intact.tscn`, `rest_ward_west/east_intact.tscn`, `restroom_west/east_intact.tscn` e `staff_room_intact.tscn`.
+  * **2º andar** (`Color(0.54, 0.54, 0.52, 1)`, `roughness = 0.85`, igual a `HallFloorMat`, mantendo intactos o ladrilho dos banheiros e o quarto acolchoado): `father_room_intact.tscn`, `patient_room_a/b/c_intact.tscn`, `safe_room_intact.tscn`, `storage_room_intact.tscn`, `kitchen_intact.tscn` e `stairwell_balcony_intact.tscn`.
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):** `--headless --import` e `verify_gf_restrooms.gd` (`ALL_GF_RESTROOMS_CHECKS_PASSED`) concluídos com código `0` e conferência visual em capturas Forward+ confirmando transição contínua sem degrau de cor nas soleiras.
+* **Próximo passo:** Pronto para o usuário seguir para a próxima parte com o Codex CLI.
+
+### [2026-12-08] — Blocagem externa da garagem e do estacionamento (Codex CLI)
+
+* Conferida a prévia da planta externa em `Planta do HP.clip`. Criada `scenes/levels/ground_floor/hospital_parking_intact.tscn` e integrada a `wing_north_intact_review.tscn` na cota do térreo. Atualizada `ARQUITETURA.md`.
+* Construídos acesso curvo a oeste, guarita acessível com botão para o portão de giro, dois blocos de vagas duplas (26 vagas), faixa para pedestres e passeio até a entrada norte. O galpão a leste foi interpretado como garagem de uma baia para revisão, com vão aberto, porta recolhida, iluminação, faixa de piso e limitador.
+* Na Godot 4.6.1 Forward+/D3D12, conferidas três vistas na ala integrada. Teste confirmou piso contínuo em amostras do acesso, estacionamento, garagem, guarita/passeio e recepção, além da liberação e bloqueio da passagem pelo portão ao acionar o botão duas vezes. Execução final sem erros.
+* Próximo passo: revisão da garagem pelo usuário antes de mobiliar ou detalhar. Tarefa #6 continua aberta.
+
+### [2026-12-08] — Portão duplo, grade e depósito exterior (Codex CLI)
+
+* Atualizada `hospital_parking_intact.tscn` com duas folhas de ferro arqueadas, grade perimetral até a fachada e depósito quadrado fechado nos fundos. Criados `estate_gate_leaf.obj` e `parking_fence_panel.obj` com metadados de importação. Atualizada `ARQUITETURA.md`.
+* O botão da guarita agora é o único alvo de interação do portão. Em `door_interactable.gd` a dobradiça primária aceita um caminho exportado, com o padrão Hinge para as portas existentes. As duas folhas conservam colisões próprias e giram em sentidos opostos.
+* Validação na ala integrada (Godot 4.6.1 Forward+/D3D12): a resolução de alvo do jogador não encontrou interação nas duas folhas e encontrou o botão na guarita. Acioná-lo abriu e fechou os dois lados, com liberação e bloqueio físicos confirmados. Testados os seis trechos da grade e linhas de visão para o depósito a partir das fachadas envidraçadas. Capturas conferidas e console sem erros.
+* Aguardando revisão do exterior pelo usuário; Tarefa #6 permanece aberta.
+
+### [2026-12-08] — Acesso a pé ao depósito externo (Codex CLI)
+
+* Em `hospital_parking_intact.tscn`, estendido o passeio de concreto da entrada principal para o lado da fachada de vidro. Um caminho no mesmo asfalto do estacionamento atravessa uma abertura de 2,48 m na grade lateral, contorna o hospital e chega à face leste do depósito.
+* Teste na ala integrada com o Player em caminhada contínua da frente da recepção até o depósito, passando pela grade e fazendo a curva nos fundos. Godot 4.6.1 Forward+/D3D12, sem desnível nos trechos testados, saída 0 e console sem erros. Conferidas capturas da passagem e da chegada.
+* Aguardando revisão do usuário no exterior; Tarefa #6 permanece aberta.
+
+### [2026-12-08] — Depósito conforme a planta revisada e três correções de piso (Codex CLI)
+
+* Comparadas a planta externa atualizada e as capturas 172359, 172426 e 172438. Em `hospital_parking_intact.tscn`, o depósito fechado passou para o extremo sul da lateral leste, com a face frontal no eixo da abertura da grade e acesso reto pelo asfalto. Atualizada a descrição em `ARQUITETURA.md`.
+* Completados o concreto entre a guarita e a grade, a ligação entre calçada e recepção sob a porta principal e o asfalto no canto da grade leste. Malhas e colisores nivelados com os pisos vizinhos.
+* Na ala integrada, verificados 121 pontos por área corrigida e o trajeto real do Player entre entrada e depósito. Capturas revisadas nos três locais e na passagem lateral, Forward+/D3D12, saída 0 e console sem erros.
+* Aguardando revisão do exterior pelo usuário. Tarefa #6 continua aberta.
+
+### [2026-12-08] — Portão de pedestres e soleira da entrada (Codex CLI)
+
+* Em `hospital_parking_intact.tscn`, a faixa de acesso ao depósito recebeu o cinza do passeio e uma folha de grade de 1,22 m com trinco, acionável diretamente por F. Em `ground_floor_corridors_intact.tscn`, a soleira ocupa a espessura do vão, encosta na calçada e usa o próprio material do piso interno da recepção.
+* Conferência antes/depois com a porta principal aberta. Na ala integrada em Godot 4.6.1 Forward+/D3D12, confirmada a identidade do material da soleira com o da recepção, além da mira, abertura por F, travessia física e fechamento por F do lado do depósito. Validação final sem erros.
+* Aguardando revisão do acesso externo pelo usuário. Tarefa #6 segue aberta.
+
+### [2026-12-08] — Ajuste do acesso ao depósito conforme imagem numerada (Codex CLI)
+
+* Em `hospital_parking_intact.tscn`, o trecho 1 junto à grade passou a usar o mesmo material de concreto do trecho 3. No vão 2, o painel fixo virou a segunda folha do portão de pedestres.
+* Na ala integrada, conferidos o material compartilhado, a abertura e o fechamento simultâneos das duas folhas em sentidos opostos por F e a travessia do jogador. Godot 4.6.1 Forward+/D3D12, sem erros no console. A Tarefa #6 continua aberta para revisão do usuário.
+
+### [2026-12-08] — Mureta de Concreto Sob Todas as Grades Fixas do Estacionamento (Antigravity)
+
+* **Resumo:** Revisada a área externa/garagem criada pelo Codex CLI (`hospital_parking_intact.tscn`) e completada a base/mureta de concreto (`Concrete`, `0,15 m` altura × `0,16 m` largura) sob todos os trechos fixos da grade perimetral, mantendo totalmente livres os vãos do portão duplo de veículos (`VehicleGate`) e do portãozinho duplo de pedestres (`PedestrianGate`).
+* **Arquivo modificado:**
+  * `scenes/levels/ground_floor/hospital_parking_intact.tscn` —
+    * Estendido `CurbEast` até o canto sudeste (`Z = -23,34..-0,10 m`, `length = 23,24 m`);
+    * Centralizado `CurbWest` no eixo da grade `WestNorth` (`X = -2,52 m`, `Z = -23,34..-8,91 m`) e ajustado `CurbNorth` (`X = -2,60..44,00 m`) para fechar o canto noroeste;
+    * Adicionados `CurbWestSouth` (entre `ReceiverPost` do portão e o canto sudoeste), `CurbSouthWest` (entre o canto sudoeste e a fachada oeste do hospital), `CurbSouthEastWest` (sob `SouthEast/Panel01`, entre a fachada de vidro e o portãozinho) e `CurbSouthEastEast` (sob `SouthEast/Panel03`, entre o portãozinho e `CurbEast`).
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):** `verify_parking_curbs.gd` (`ALL_PARKING_CURBS_CHECKS_PASSED`, saída `0`, console limpo) validou abertura e travessia plana (`y = -3,40 m`, sem bloqueio) tanto pelo `PedestrianGate` quanto pelo `VehicleGate` via `GateButton`; 3 capturas Forward+ conferidas confirmando muretas contínuas sob todas as grades fixas e vãos livres nos dois portões.
+* **Próximo passo:** Aguardando próximo direcionamento do usuário para a **Tarefa #6**.
+
+### [2026-12-08] — Portaria Rente à Parede do Hospital e Remoção da Grade Traseira (Antigravity)
+
+* **Resumo:** Reposicionada a cabine da `PORTARIA` (`OfficerBooth`) rente ao canto noroeste do hospital (`X = -0,24 m`, `Z = -0,24 m`, fiel à planta externa `Planta do HP.clip`) e removida a grade traseira (`PerimeterFence/SouthWest`) junto com sua mureta (`CurbSouthWest`), liberando o vão da futura passagem lateral oeste sem criar a passagem ainda.
+* **Arquivo modificado:**
+  * `scenes/levels/ground_floor/hospital_parking_intact.tscn` —
+    * `OfficerBooth` movida de `(0, 0, -1.43)` para `(1.085, 0, -1.335)`, deixando a parede traseira colada na fachada norte (`Z = -0,24 m`) e a lateral oeste alinhada ao canto oeste do hospital (`X = -0,24 m`);
+    * Ajustados `Foundation`, `BoothWalk` (piso contínuo sem sobreposição até `X = -2,52 m`) e profundidade da cobertura (`Roof` `z = 2,36 m`) para manter folga livre quando o portão duplo de veículos abre `90°` para dentro;
+    * Removidos `PerimeterFence/SouthWest` (`SouthWestFenceShape`) e `Parking/CurbSouthWest` (`CurbSouthWestMesh`/`Shape`), mantendo `WestSouth` e `CurbWestSouth` na divisa externa oeste.
+  * `STATUS.md` — atualizado mantendo a **Tarefa #6 em aberto**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):** `verify_booth_move.gd` (`ALL_BOOTH_MOVE_CHECKS_PASSED`, saída `0`, console limpo) confirmou abertura do portão via `GateButton` sem colisão/clipping com a portaria, ausência da grade traseira e passagem física desimpedida no vão lateral oeste. Conferidas 3 capturas Forward+.
+* **Próximo passo:** Aguardando próximo direcionamento do usuário para a **Tarefa #6**.
+
+### [2026-12-08] — Remoção da Faixa Exposta da Laje do 2º Andar nas Fachadas Externas (Antigravity)
+
+* **Resumo:** Removida a linha horizontal escura que aparecia em toda a fachada externa (`Y = -0,20..0,00 m`) causada pelas bordas expostas das lajes de piso do 2º andar, sem alterar em nada o piso interno nem a colisão útil do pavimento superior.
+* **Arquivos modificados:**
+  * `scenes/levels/wing_north/safe_room_intact.tscn`, `corridors_intact.tscn`, `storage_room_intact.tscn`, `padded_room_intact.tscn`, `patient_room_c_intact.tscn`, `father_room_intact.tscn` e `kitchen_intact.tscn` — recuadas em `2 cm` apenas as bordas externas das lajes de piso dentro das paredes externas de `24 cm` (`-0,24 → -0,22 m` em N/O e `20,09 → 20,07 m` em S), preservando `22 cm` de apoio sob a parede e `100%` do vão interno.
+  * `scenes/levels/ground_floor/ground_floor_corridors_intact.tscn` — adicionadas as faixas de revestimento externo niveladas (`ExteriorSlabBandNorth`, `ExteriorSlabBandWest` e `ExteriorSlabBandSouth`, `0,02 m` de espessura em `Y = -0,20..0,00 m`) usando o mesmo `WallMat` (`Color(0.78, 0.79, 0.77, 1)`).
+  * `scenes/levels/ground_floor/archive_room_intact.tscn`, `consult_room_c_intact.tscn`, `consult_room_d_intact.tscn`, `restroom_west_intact.tscn`, `restroom_east_intact.tscn`, `staff_room_intact.tscn` e `safe_room_intact.tscn` — `WallMat` equalizado para `Color(0.78, 0.79, 0.77, 1)`, eliminando também qualquer emenda vertical de cor na fachada externa.
+  * `STATUS.md` — atualizado encerrando a sessão do dia com a **Tarefa #6 em andamento**.
+* **Validação executada (Godot 4.6.1, headless `--import` e Forward+/D3D12):** `verify_facade_clean.gd` (`ALL_FACADE_CLEAN_CHECKS_PASSED`, saída `0`, console limpo) confirmou piso superior sólido (`y = 0,00 m`) junto às bordas internas em 6 ambientes do 2º andar; 3 capturas Forward+ das fachadas Norte, Oeste e Sul confirmaram superfície externa contínua sem linha horizontal nem emendas de cor.
+* **Próximo passo:** Retomar na próxima sessão a partir da **Tarefa #6** (detalhamento/playtest do térreo e preparação da variação escura `wing_north_present.tscn`).
